@@ -52,9 +52,16 @@ SPEC_SETS = {"shoe": ["class", "standard", "toe", "midsole", "upper", "sole", "c
 def spec_set(p):  # which spec rows a product shows, so a CMS edit can't add irrelevant empty rows
     if p["cut"]: return "shoe"
     return {"welding-gloves": "gloves", "safety-jacket": "jacket", "safety-goggles": "goggles", "safety-helmet": "helmet"}.get(p["slug"], "garment")
-for p in P:  # pictures from extra-photos/ are square: show them in square cards, not the tall 4:5 garment cards (which crop their sides)
-    # "square": true in products.json also forces it (e.g. the welding-glove flat lays, which are wide)
-    p["square"] = bool(p.get("square")) or (bool(p["photos"]) and all(os.path.exists(os.path.join(EXTRA, ph + ".png")) for ph in p["photos"]))
+# Square pictures (from extra-photos/) get square cards. extra-photos/ is outside the repo, so the list is saved into docs/
+# and a build without that folder (GitHub Action) reads the saved list instead.
+SQUARE_LIST = os.path.join(OUT, "img", "p", "square.json")
+if os.path.isdir(EXTRA):
+    _sq = sorted(p["slug"] for p in P if p["photos"] and all(os.path.exists(os.path.join(EXTRA, ph + ".png")) for ph in p["photos"]))
+    os.makedirs(os.path.dirname(SQUARE_LIST), exist_ok=True); json.dump(_sq, open(SQUARE_LIST, "w", encoding="utf-8"))
+else:
+    _sq = json.load(open(SQUARE_LIST, encoding="utf-8")) if os.path.exists(SQUARE_LIST) else []
+for p in P:  # "square": true in products.json also forces it (e.g. the welding-glove flat lays, which are wide)
+    p["square"] = bool(p.get("square")) or p["slug"] in _sq
 for p in P:
     p["spec_rows"] = [(k, (p.get("specs") or {}).get(k)) for k in SPEC_SETS[spec_set(p)]]
 
@@ -120,7 +127,7 @@ def make_env(lang):
     def label(p): b = p.get("brand") or "RUN"; return f"{b} {p['code']} {L(p['name'])}" if p["code"] else f"{b} {L(p['name'])}"  # brand: for products we resell (e.g. Vaultex)
     def wa(msg=None): return f"https://wa.me/{site['whatsapp']['number']}?text={quote(msg or t('wa_hi'))}"
     def img(p, i, w): return f"/img/p/{p['slug']}-{i}-{w}.webp"
-    def fac(name): return f"/img/factory/factory-{name}" if os.path.exists(os.path.join(FACTORY, f"factory-{name}.jpg")) else ""  # "" = slot still empty
+    def fac(name): return f"/img/factory/factory-{name}" if os.path.exists(os.path.join(OUT, "img", "factory", f"factory-{name}-1600.webp")) else ""  # built photo in docs/ (works without factory-photos/); "" = slot still empty
     nav = [(u("/safety-shoes.html"), t("nav_shoes")), (u("/workwear.html"), t("nav_workwear")), (u("/welding.html"), t("nav_welding")), (u("/tools.html"), t("nav_tools")), (u("/ppe.html"), t("nav_ppe")),
            (u("/kit.html"), t("nav_kit")), (u("/printing.html"), t("nav_printing")), (u("/about.html"), t("nav_about")), (u("/contact.html"), t("nav_contact"))]
     nav_groups = [(t("side_shop"), nav[:5]), (t("side_plan"), nav[5:7]), (t("side_help"), nav[7:] + [(u("/standards.html"), t("nav_standards"))])]
