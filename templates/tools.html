@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "parts.html" import tools_block, wa_icon, sidebar %}
+{% block main %}
+<section class="sec">
+  <div class="wrap with-side">
+    {{ sidebar(current) }}
+    <div class="side-main">
+    <div class="sec-head"><h1>{{ t('tools_head') }}</h1><p>{{ t('tools_intro') }}</p></div>
+    {{ tools_block(tools) }}
+    </div>
+  </div>
+</section>
+<section class="also-band"><div class="wrap"><p>{{ t('sample_line') }}</p><a class="btn" href="{{ wa(t('sample_msg') ~ ' ') }}">{{ wa_icon() }} {{ t('sample_btn') }}</a></div></section>
+<section class="sec tint">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ t('contact_head') }}</h2><p>{{ t('contact_sub') }}</p></div>
+    {% include "contact_cards.html" %}
+  </div>
+</section>
+{% endblock %}

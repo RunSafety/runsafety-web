@@ -1,0 +1,21 @@
+<div class="contact">
+  <div class="ccard">
+    <h3>{{ t('c_phone') }}</h3>
+    {% for ph in site.phones %}
+      {% if ph.shown %}<span class="lbl">{{ L(ph.label) }}</span><a dir="ltr" href="{% if loop.first %}{{ wa() }}{% else %}tel:{{ ph.tel }}{% endif %}">{{ ph.shown }}</a>
+      {% elif site.draft %}<div class="slot">{{ t('to_add') }}: {{ L(ph.label) }}</div>{% endif %}
+    {% endfor %}
+  </div>
+  <div class="ccard">
+    <h3>{{ t('c_email') }}</h3>
+    {% for em in site.emails %}<span class="lbl">{{ L(em.label) }}</span><a dir="ltr" href="mailto:{{ em.address }}">{{ em.address }}</a>{% endfor %}
+  </div>
+  {% for ad in site.addresses %}
+  <div class="ccard">
+    <h3>{{ L(ad.label) }}</h3>
+    {% if L(ad.lines) %}<span>{{ L(ad.lines) }}</span>{% if ad.map %}<a href="{{ ad.map }}" target="_blank" rel="noopener noreferrer">{{ t('c_map') }}</a>{% endif %}
+    {% elif site.draft %}<div class="slot">{{ t('to_add') }}: {{ L(ad.label) }}, {{ t('add_address') }}</div>{% endif %}
+    {% if L(ad.hours) %}<span class="lbl">{{ L(ad.hours) }}</span>{% elif site.draft %}<div class="slot">{{ t('to_add') }}: {{ t('add_hours') }}</div>{% endif %}
+  </div>
+  {% endfor %}
+</div>

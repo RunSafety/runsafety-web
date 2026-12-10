@@ -1,0 +1,93 @@
+{
+ "_note": "Terms and Privacy pages. Simple words on purpose. Have a lawyer check them before the site goes live. 'updated' = date shown on both pages.",
+ "updated": "2026-12-10",
+ "terms": [
+  {
+   "h": {"en": "Who we are", "ar": "من نحن"},
+   "p": {"en": ["RUN Safety is a brand of Sanaa, a trading company in Ajman, UAE. In these terms, \"we\" means Sanaa and \"you\" means the company that orders from us.", "Our address, phone and email are on the Contact page."],
+         "ar": ["RUN Safety علامة تجارية لشركة صنعاء، وهي شركة تجارية في عجمان، الإمارات. في هذه الشروط، \"نحن\" تعني شركة صنعاء، و\"أنت\" تعني الشركة التي تطلب منا.", "عنواننا وهاتفنا وبريدنا في صفحة التواصل."]}
+  },
+  {
+   "h": {"en": "Who can order", "ar": "من يمكنه الطلب"},
+   "p": {"en": ["We sell wholesale to companies and resellers. You need a company name, a 15-digit TRN and a phone number to order."],
+         "ar": ["نبيع بالجملة للشركات والموزعين. تحتاج إلى اسم الشركة ورقم ضريبي من 15 رقمًا ورقم هاتف لتطلب."]}
+  },
+  {
+   "h": {"en": "Prices", "ar": "الأسعار"},
+   "p": {"en": ["Prices on the website are in UAE dirhams (AED) and do not include 5% VAT. VAT is added on the invoice.", "Prices can change. The price we confirm with you before delivery is the final price. Big quantities can get a better price."],
+         "ar": ["الأسعار في الموقع بالدرهم الإماراتي ولا تشمل ضريبة القيمة المضافة 5%. تُضاف الضريبة في الفاتورة.", "قد تتغير الأسعار. السعر الذي نؤكده معك قبل التوصيل هو السعر النهائي. الكميات الكبيرة قد تحصل على سعر أفضل."]}
+  },
+  {
+   "h": {"en": "Orders", "ar": "الطلبات"},
+   "p": {"en": ["Sending an order on the website is a request, not a final sale. Your order is final when we confirm the items, price and delivery date with you (on WhatsApp, by phone or by email).", "Our minimum order is shown on the website. We can refuse or cancel an order, for example if an item is out of stock or a price on the website was wrong.", "Photos show the product as well as we can. The real colour can look a little different."],
+         "ar": ["إرسال الطلب عبر الموقع هو طلب، وليس بيعًا نهائيًا. يصبح طلبك نهائيًا عندما نؤكد معك المنتجات والسعر وموعد التوصيل (عبر واتساب أو الهاتف أو البريد).", "الحد الأدنى للطلب موضح في الموقع. يحق لنا رفض أو إلغاء طلب، مثلًا إذا نفد منتج أو كان سعر في الموقع خطأ.", "الصور تعرض المنتج بأفضل شكل ممكن. قد يبدو اللون الحقيقي مختلفًا قليلًا."]}
+  },
+  {
+   "h": {"en": "Payment", "ar": "الدفع"},
+   "p": {"en": ["You can pay cash on delivery, by bank transfer after you get our invoice, or online by card.", "Invoice by email is only for a logged-in account with a checked email.", "Card payments are handled by a payment company. We never see or keep your card number."],
+         "ar": ["يمكنك الدفع نقدًا عند الاستلام، أو بتحويل بنكي بعد استلام فاتورتنا، أو أونلاين بالبطاقة.", "الفاتورة بالبريد متاحة فقط لحساب مسجّل الدخول وبريده مؤكَّد.", "تتم مدفوعات البطاقات عبر شركة دفع. نحن لا نرى رقم بطاقتك ولا نحتفظ به."]}
+  },
+  {
+   "h": {"en": "Delivery", "ar": "التوصيل"},
+   "p": {"en": ["We deliver in the UAE. Most orders arrive in 2–3 days. This is a normal time, not a promise. Please check the goods when they arrive and tell us about any problem within 3 days.", "From delivery, you are responsible for the goods. They belong to you once they are fully paid."],
+         "ar": ["نوصّل داخل الإمارات. معظم الطلبات تصل خلال 2–3 أيام. هذه مدة عادية وليست وعدًا. يرجى فحص البضاعة عند وصولها وإخبارنا بأي مشكلة خلال 3 أيام.", "من لحظة التوصيل تصبح مسؤولًا عن البضاعة. وتصبح ملكك بعد دفع ثمنها كاملًا."]}
+  },
+  {
+   "h": {"en": "Returns", "ar": "الإرجاع"},
+   "p": {"en": ["Items with your logo (printing or embroidery) are made for you. They cannot be returned unless they are faulty.", "Other items can be returned only if we agree in writing (for example on WhatsApp)."],
+         "ar": ["المنتجات التي عليها شعارك (طباعة أو تطريز) تُصنع لك خصيصًا. لا يمكن إرجاعها إلا إذا كان فيها عيب.", "المنتجات الأخرى يمكن إرجاعها فقط إذا وافقنا كتابيًا (مثلًا عبر واتساب)."]}
+  },
+  {
+   "h": {"en": "Warranty and replacement", "ar": "الضمان والاستبدال"},
+   "p": {"en": ["If a product has a warranty, it is shown on its page. For a warranty problem, send us a photo of the damage. If it is covered, we send a replacement with your next delivery.", "The warranty does not cover normal wear, wrong use or damage after delivery."],
+         "ar": ["إذا كان للمنتج ضمان، فهو موضح في صفحته. لمشكلة في الضمان، أرسل لنا صورة للتلف. إذا كانت مشمولة، نرسل البديل مع توصيلك التالي.", "لا يشمل الضمان الاستهلاك العادي أو الاستخدام الخاطئ أو التلف بعد التوصيل."]}
+  },
+  {
+   "h": {"en": "Safety information", "ar": "معلومات السلامة"},
+   "p": {"en": ["The safety information on this website is to help you choose. You are responsible for choosing the right protection for each job and for following the safety rules at your site."],
+         "ar": ["معلومات السلامة في هذا الموقع لمساعدتك في الاختيار. أنت مسؤول عن اختيار الحماية المناسبة لكل عمل واتباع قواعد السلامة في موقعك."]}
+  },
+  {
+   "h": {"en": "Our responsibility", "ar": "مسؤوليتنا"},
+   "p": {"en": ["If something goes wrong with an order, the most we pay is the price of the items in question. We do not pay for indirect loss, such as lost work or lost profit. This does not remove any right that UAE law says cannot be removed."],
+         "ar": ["إذا حدثت مشكلة في طلب، فأقصى ما ندفعه هو سعر المنتجات المعنية. لا ندفع عن الخسائر غير المباشرة، مثل توقف العمل أو خسارة الأرباح. هذا لا يلغي أي حق يمنع قانون الإمارات إلغاءه."]}
+  },
+  {
+   "h": {"en": "Accounts", "ar": "الحسابات"},
+   "p": {"en": ["If you make an account, keep your password safe. You are responsible for what is done with your account. You can order without an account."],
+         "ar": ["إذا أنشأت حسابًا، احفظ كلمة المرور بأمان. أنت مسؤول عما يتم بحسابك. يمكنك الطلب بدون حساب."]}
+  },
+  {
+   "h": {"en": "Law", "ar": "القانون"},
+   "p": {"en": ["These terms follow the laws of the United Arab Emirates. The courts of Ajman decide any dispute.", "We can change these terms. The date at the top shows the last change. Questions: write to us at the email on the Contact page."],
+         "ar": ["تخضع هذه الشروط لقوانين دولة الإمارات العربية المتحدة. تختص محاكم عجمان بأي نزاع.", "يحق لنا تغيير هذه الشروط. التاريخ في الأعلى يوضح آخر تغيير. للأسئلة: راسلنا على البريد في صفحة التواصل."]}
+  }
+ ],
+ "privacy": [
+  {
+   "h": {"en": "What we collect", "ar": "ما نجمعه"},
+   "p": {"en": ["When you send an order: company name, TRN, phone, emirate, and anything else you type in the form (name, email, PO number, notes).", "When you make an account: your name, email and password (the password is kept by Google Firebase, not by us; we never see it).", "If you click Accept on the cookie banner: how you use the website (pages you open, your device type, the city you visit from). We use Google Analytics for this.", "If you log in with Google: Google gives us your name and email.", "If you pay by card: the payment company gets your order number and email from us, and your card details from you."],
+         "ar": ["عند إرسال طلب: اسم الشركة، الرقم الضريبي، الهاتف، الإمارة، وأي شيء آخر تكتبه في النموذج (الاسم، البريد، رقم أمر الشراء، الملاحظات).", "عند إنشاء حساب: اسمك وبريدك وكلمة المرور (تحفظ Google Firebase كلمة المرور، وليس نحن؛ ولا نراها أبدًا).", "إذا ضغطت «موافق» على شريط الكوكيز: كيف تستخدم الموقع (الصفحات التي تفتحها، نوع جهازك، المدينة التي تزورنا منها). نستخدم Google Analytics لذلك.", "إذا سجّلت الدخول عبر Google: تعطينا Google اسمك وبريدك.", "إذا دفعت بالبطاقة: تحصل شركة الدفع منا على رقم طلبك وبريدك، ومنك على بيانات بطاقتك."]}
+  },
+  {
+   "h": {"en": "Why", "ar": "لماذا"},
+   "p": {"en": ["To handle your order, send you the price, invoice and delivery, and to answer you. Website statistics help us make the website better. We do not sell your data and we do not use it for ads."],
+         "ar": ["لمعالجة طلبك، وإرسال السعر والفاتورة والتوصيل، والرد عليك. إحصاءات الموقع تساعدنا على تحسينه. لا نبيع بياناتك ولا نستخدمها للإعلانات."]}
+  },
+  {
+   "h": {"en": "Where it is kept", "ar": "أين تُحفظ"},
+   "p": {"en": ["Orders go to our WhatsApp and to our Google Workspace (Google Sheets and Gmail). Accounts are kept by Google Firebase. Card payments are kept by the payment company. Our website host (GitHub) and Google Fonts see your internet address (IP) when a page loads. These services may keep data outside the UAE. We keep order records as long as UAE tax law asks us to (at least 5 years)."],
+         "ar": ["تصل الطلبات إلى واتساب الخاص بنا وإلى Google Workspace (جداول Google وGmail). تحفظ Google Firebase الحسابات. تحفظ شركة الدفع مدفوعات البطاقات. يرى مستضيف موقعنا (GitHub) وGoogle Fonts عنوان الإنترنت الخاص بك (IP) عند تحميل الصفحة. قد تحفظ هذه الخدمات البيانات خارج الإمارات. نحتفظ بسجلات الطلبات المدة التي يطلبها قانون الضريبة في الإمارات (5 سنوات على الأقل)."]}
+  },
+  {
+   "h": {"en": "Cookies and your browser", "ar": "الكوكيز ومتصفحك"},
+   "p": {"en": ["Google Analytics cookies are set only after you click Accept. You can change your choice any time with \"Cookie settings\" at the bottom of every page.", "Your browser also keeps your order list, sound choice and similar settings on your own device. They are not sent to us until you send an order."],
+         "ar": ["لا تُضاف كوكيز Google Analytics إلا بعد الضغط على «موافق». يمكنك تغيير اختيارك في أي وقت من «إعدادات الكوكيز» أسفل كل صفحة.", "يحفظ متصفحك أيضًا قائمة طلبك واختيار الصوت وإعدادات مشابهة على جهازك. لا تُرسل إلينا إلا عند إرسال طلب."]}
+  },
+  {
+   "h": {"en": "Your rights", "ar": "حقوقك"},
+   "p": {"en": ["You can ask us to show, correct or delete your data (except records we must keep by law). You can delete your account at any time by writing to us. Write to the email on the Contact page.", "This policy follows the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021)."],
+         "ar": ["يمكنك أن تطلب منا عرض بياناتك أو تصحيحها أو حذفها (باستثناء السجلات التي يجب أن نحتفظ بها قانونًا). يمكنك حذف حسابك في أي وقت بمراسلتنا. راسلنا على البريد في صفحة التواصل.", "تتبع هذه السياسة قانون حماية البيانات الشخصية في الإمارات (المرسوم بقانون اتحادي رقم 45 لسنة 2021)."]}
+  }
+ ]
+}

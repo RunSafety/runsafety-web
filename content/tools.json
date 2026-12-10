@@ -1,0 +1,57 @@
+{
+ "_note": "Tool groups shown on the home page and the Tools page. Leave price empty to show 'Price on WhatsApp'. icon = hand | dig | measure | power (the drawing on the card). Photo is optional: upload to img/tools/.",
+ "tools": [
+  {
+   "icon": "hand",
+   "name": {
+    "en": "Hand tools",
+    "ar": "عدد يدوية"
+   },
+   "items": {
+    "en": "Hammers, spanners, pliers, screwdrivers, knives",
+    "ar": "مطارق، مفاتيح ربط، كماشات، مفكات، سكاكين"
+   },
+   "price": null,
+   "photo": "/img/tools/hand-640.webp"
+  },
+  {
+   "icon": "dig",
+   "name": {
+    "en": "Digging and concrete",
+    "ar": "الحفر والخرسانة"
+   },
+   "items": {
+    "en": "Shovels, wheelbarrows, trowels, buckets",
+    "ar": "مجارف، عربات يد، مالج، دلاء"
+   },
+   "price": null,
+   "photo": "/img/tools/dig-640.webp"
+  },
+  {
+   "icon": "measure",
+   "name": {
+    "en": "Measuring",
+    "ar": "أدوات القياس"
+   },
+   "items": {
+    "en": "Measuring tapes, spirit levels, chalk lines",
+    "ar": "أشرطة قياس، موازين ماء، خيوط تخطيط"
+   },
+   "price": null,
+   "photo": "/img/tools/measure-640.webp"
+  },
+  {
+   "icon": "power",
+   "name": {
+    "en": "Power-tool items",
+    "ar": "ملحقات العدد الكهربائية"
+   },
+   "items": {
+    "en": "Cutting and grinding discs, drill bits, small power tools",
+    "ar": "أقراص قطع وجلخ، رؤوس مثاقب، عدد كهربائية صغيرة"
+   },
+   "price": null,
+   "photo": "/img/tools/power-640.webp"
+  }
+ ]
+}

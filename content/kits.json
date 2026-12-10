@@ -1,0 +1,101 @@
+{
+ "_note": "Starting kits for the kit builder. qty = per worker. Prices come from products.json, so kit totals update by themselves. Welding gloves are priced per dozen; the builder counts 1 pair = 1/12 dozen.",
+ "kits": [
+  {
+   "id": "construction",
+   "name": {
+    "en": "Construction",
+    "ar": "البناء"
+   },
+   "items": [
+    {
+     "slug": "sgr-34",
+     "qty": 1
+    },
+    {
+     "slug": "srd-66",
+     "qty": 1
+    },
+    {
+     "slug": "safety-jacket",
+     "qty": 1
+    },
+    {
+     "slug": "safety-goggles",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "welding",
+   "name": {
+    "en": "Welding",
+    "ar": "اللحام"
+   },
+   "items": [
+    {
+     "slug": "sgr-79",
+     "qty": 1
+    },
+    {
+     "slug": "welding-coverall-royal-blue",
+     "qty": 1
+    },
+    {
+     "slug": "welding-gloves",
+     "qty": 1
+    },
+    {
+     "slug": "safety-goggles",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "facility",
+   "name": {
+    "en": "Supervisors",
+    "ar": "المشرفون"
+   },
+   "items": [
+    {
+     "slug": "smb-48",
+     "qty": 1
+    },
+    {
+     "slug": "hd-pant-shirt",
+     "qty": 1
+    },
+    {
+     "slug": "safety-jacket",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "heavy",
+   "name": {
+    "en": "Heavy work",
+    "ar": "الأعمال الشاقة"
+   },
+   "items": [
+    {
+     "slug": "srf-666",
+     "qty": 1
+    },
+    {
+     "slug": "welding-coverall-navy",
+     "qty": 1
+    },
+    {
+     "slug": "safety-jacket",
+     "qty": 1
+    },
+    {
+     "slug": "safety-goggles",
+     "qty": 1
+    }
+   ]
+  }
+ ]
+}

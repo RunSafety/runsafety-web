@@ -1,0 +1,2085 @@
+{
+ "_note": "Every word on the site that isn't product data. key = don't change; en/ar = edit freely.",
+ "strings": [
+  {
+   "key": "lang_name",
+   "en": "English",
+   "ar": "العربية"
+  },
+  {
+   "key": "switch_to",
+   "en": "العربية",
+   "ar": "English"
+  },
+  {
+   "key": "skip",
+   "en": "Skip to content",
+   "ar": "انتقل إلى المحتوى"
+  },
+  {
+   "key": "menu_open",
+   "en": "Open menu",
+   "ar": "فتح القائمة"
+  },
+  {
+   "key": "menu_close",
+   "en": "Close menu",
+   "ar": "إغلاق القائمة"
+  },
+  {
+   "key": "nav_shoes",
+   "en": "Safety shoes",
+   "ar": "أحذية السلامة"
+  },
+  {
+   "key": "nav_workwear",
+   "en": "Workwear",
+   "ar": "ملابس العمل"
+  },
+  {
+   "key": "nav_welding",
+   "en": "Welding",
+   "ar": "اللحام"
+  },
+  {
+   "key": "nav_ppe",
+   "en": "PPE",
+   "ar": "معدات الوقاية"
+  },
+  {
+   "key": "nav_kit",
+   "en": "Price calculator",
+   "ar": "حاسبة الأسعار"
+  },
+  {
+   "key": "nav_printing",
+   "en": "Printing & embroidery",
+   "ar": "الطباعة والتطريز"
+  },
+  {
+   "key": "nav_about",
+   "en": "About",
+   "ar": "من نحن"
+  },
+  {
+   "key": "nav_contact",
+   "en": "Contact",
+   "ar": "تواصل معنا"
+  },
+  {
+   "key": "nav_order",
+   "en": "Your order",
+   "ar": "طلبك"
+  },
+  {
+   "key": "nav_standards",
+   "en": "Safety standards",
+   "ar": "معايير السلامة"
+  },
+  {
+   "key": "util_delivery",
+   "en": "Delivery",
+   "ar": "التوصيل"
+  },
+  {
+   "key": "util_min",
+   "en": "Minimum order",
+   "ar": "الحد الأدنى للطلب"
+  },
+  {
+   "key": "util_wholesale",
+   "en": "Wholesale prices, without VAT",
+   "ar": "أسعار الجملة، بدون الضريبة"
+  },
+  {
+   "key": "util_stock",
+   "en": "In stock in Ajman",
+   "ar": "متوفر في مخزن عجمان"
+  },
+  {
+   "key": "cta_quote",
+   "en": "Get a quote",
+   "ar": "اطلب عرض سعر"
+  },
+  {
+   "key": "cta_whatsapp",
+   "en": "WhatsApp",
+   "ar": "واتساب"
+  },
+  {
+   "key": "aed",
+   "en": "AED",
+   "ar": "درهم"
+  },
+  {
+   "key": "per",
+   "en": "/",
+   "ar": "/"
+  },
+  {
+   "key": "unit_pair",
+   "en": "pair",
+   "ar": "زوج"
+  },
+  {
+   "key": "unit_pairs",
+   "en": "pairs",
+   "ar": "أزواج"
+  },
+  {
+   "key": "unit_piece",
+   "en": "piece",
+   "ar": "قطعة"
+  },
+  {
+   "key": "unit_pieces",
+   "en": "pieces",
+   "ar": "قطع"
+  },
+  {
+   "key": "unit_set",
+   "en": "set",
+   "ar": "طقم"
+  },
+  {
+   "key": "unit_sets",
+   "en": "sets",
+   "ar": "أطقم"
+  },
+  {
+   "key": "unit_dozen",
+   "en": "dozen",
+   "ar": "دزينة"
+  },
+  {
+   "key": "unit_dozens",
+   "en": "dozen",
+   "ar": "دزينة"
+  },
+  {
+   "key": "price_ask",
+   "en": "Price on WhatsApp",
+   "ar": "السعر عبر واتساب"
+  },
+  {
+   "key": "excl_vat",
+   "en": "without VAT",
+   "ar": "بدون الضريبة"
+  },
+  {
+   "key": "vat_note",
+   "en": "All prices are without VAT. We add 5% VAT on the invoice.",
+   "ar": "جميع الأسعار بدون ضريبة القيمة المضافة. نضيف 5% ضريبة في الفاتورة."
+  },
+  {
+   "key": "bulk_note",
+   "en": "Better price for big quantities on WhatsApp",
+   "ar": "سعر أفضل للكميات الكبيرة عبر واتساب"
+  },
+  {
+   "key": "in_stock",
+   "en": "In stock in Ajman",
+   "ar": "متوفر في عجمان"
+  },
+  {
+   "key": "photos_soon",
+   "en": "Photos coming soon",
+   "ar": "الصور قريبًا"
+  },
+  {
+   "key": "see_all",
+   "en": "See all",
+   "ar": "عرض الكل"
+  },
+  {
+   "key": "home_title",
+   "en": "RUN Safety | Wholesale safety shoes & workwear, UAE",
+   "ar": "RUN Safety | أحذية السلامة وملابس العمل بالجملة في الإمارات"
+  },
+  {
+   "key": "home_desc",
+   "en": "Wholesale safety shoes, coveralls and welding items for companies in the UAE. Prices on every product. Stock in Ajman. Delivery in 2–3 days.",
+   "ar": "أحذية سلامة وأفرولات ومستلزمات لحام بالجملة للشركات في الإمارات. الأسعار على كل منتج. المخزون في عجمان. التوصيل خلال 2–3 أيام."
+  },
+  {
+   "key": "hero1_kicker",
+   "en": "Our best-selling safety shoe",
+   "ar": "حذاء السلامة الأكثر مبيعًا لدينا"
+  },
+  {
+   "key": "hero1_head",
+   "en": "Strong. Comfortable. Good price.",
+   "ar": "قوي. مريح. بسعر مناسب."
+  },
+  {
+   "key": "hero1_line",
+   "en": "Thick leather, double stitching, strong PU sole.",
+   "ar": "جلد سميك، خياطة مزدوجة، نعل PU قوي."
+  },
+  {
+   "key": "hero2_kicker",
+   "en": "Our best-quality safety shoe",
+   "ar": "حذاء السلامة الأعلى جودة لدينا"
+  },
+  {
+   "key": "hero2_head",
+   "en": "For heavy work and long hours.",
+   "ar": "للأعمال الشاقة والساعات الطويلة."
+  },
+  {
+   "key": "hero2_line",
+   "en": "Double-density sole and best-quality leather.",
+   "ar": "نعل مزدوج الكثافة وجلد عالي الجودة."
+  },
+  {
+   "key": "quote_x",
+   "en": "Quote",
+   "ar": "عرض سعر"
+  },
+  {
+   "key": "specs_sizes",
+   "en": "Specs & sizes",
+   "ar": "المواصفات والمقاسات"
+  },
+  {
+   "key": "featured_model",
+   "en": "Featured model",
+   "ar": "الموديل المعروض"
+  },
+  {
+   "key": "fable_note",
+   "en": "3D exploded-shoe area (Fable)",
+   "ar": "مساحة الحذاء ثلاثي الأبعاد (Fable)"
+  },
+  {
+   "key": "ladder_head",
+   "en": "Choose your safety shoe.",
+   "ar": "اختر حذاء السلامة."
+  },
+  {
+   "key": "ladder_sub",
+   "en": "Cheapest to best. Most companies choose SGR 34.",
+   "ar": "من الأرخص إلى الأفضل. معظم الشركات تختار SGR 34."
+  },
+  {
+   "key": "high_ankle",
+   "en": "High ankle",
+   "ar": "رقبة مرتفعة"
+  },
+  {
+   "key": "low_ankle",
+   "en": "Low ankle",
+   "ar": "رقبة منخفضة"
+  },
+  {
+   "key": "ankle_height",
+   "en": "Ankle height",
+   "ar": "ارتفاع الرقبة"
+  },
+  {
+   "key": "ladder_note",
+   "en": "Prices are per pair, without VAT. You can mix models in one order.",
+   "ar": "الأسعار للزوج الواحد بدون الضريبة. يمكنك طلب أكثر من موديل في طلب واحد."
+  },
+  {
+   "key": "best_for",
+   "en": "Good for",
+   "ar": "مناسب لـ"
+  },
+  {
+   "key": "high_only",
+   "en": "Only available in high ankle.",
+   "ar": "متوفر برقبة مرتفعة فقط."
+  },
+  {
+   "key": "order_x",
+   "en": "Order",
+   "ar": "اطلب"
+  },
+  {
+   "key": "see_x",
+   "en": "See",
+   "ar": "عرض"
+  },
+  {
+   "key": "kit_head",
+   "en": "See the price for your workers.",
+   "ar": "اعرف السعر لعمالك."
+  },
+  {
+   "key": "kit_sub",
+   "en": "Pick a set, change the items, enter the number of workers.",
+   "ar": "اختر طقمًا، غيّر المنتجات، وأدخل عدد العمال."
+  },
+  {
+   "key": "kit_start",
+   "en": "Choose a set",
+   "ar": "اختر مجموعة"
+  },
+  {
+   "key": "kit_per_worker",
+   "en": "Per worker",
+   "ar": "لكل عامل"
+  },
+  {
+   "key": "kit_workers",
+   "en": "Workers",
+   "ar": "عدد العمال"
+  },
+  {
+   "key": "kit_total",
+   "en": "Total",
+   "ar": "الإجمالي"
+  },
+  {
+   "key": "kit_add_order",
+   "en": "Add all to order",
+   "ar": "أضف الكل إلى الطلب"
+  },
+  {
+   "key": "kit_open",
+   "en": "Open the price calculator",
+   "ar": "افتح حاسبة الأسعار"
+  },
+  {
+   "key": "kit_qty_worker",
+   "en": "per worker",
+   "ar": "لكل عامل"
+  },
+  {
+   "key": "kit_pairs_note",
+   "en": "Gloves: 1 pair per worker (sold by the dozen).",
+   "ar": "القفازات: زوج واحد لكل عامل (تُباع بالدزينة)."
+  },
+  {
+   "key": "kit_title",
+   "en": "Price calculator | RUN Safety",
+   "ar": "حاسبة الأسعار | RUN Safety"
+  },
+  {
+   "key": "kit_add_item",
+   "en": "Add an item",
+   "ar": "أضف منتجًا"
+  },
+  {
+   "key": "kit_pick_hint",
+   "en": "Tap a product to add it to the set.",
+   "ar": "اضغط على المنتج لإضافته إلى المجموعة."
+  },
+  {
+   "key": "kit_pick_done",
+   "en": "Done",
+   "ar": "تم"
+  },
+  {
+   "key": "kit_pick_none",
+   "en": "All products are in your set.",
+   "ar": "كل المنتجات موجودة في مجموعتك."
+  },
+  {
+   "key": "kit_add_x",
+   "en": "Add",
+   "ar": "أضف"
+  },
+  {
+   "key": "kit_intro",
+   "en": "See the price for one worker and for all your workers.",
+   "ar": "اعرف السعر لعامل واحد ولكل عمالك."
+  },
+  {
+   "key": "remove",
+   "en": "Remove",
+   "ar": "إزالة"
+  },
+  {
+   "key": "range_head",
+   "en": "All products",
+   "ar": "كل المنتجات"
+  },
+  {
+   "key": "also_sell",
+   "en": "We also sell sanitary items, electronics and software.",
+   "ar": "نبيع أيضًا الأدوات الصحية والإلكترونيات والبرمجيات."
+  },
+  {
+   "key": "also_ask",
+   "en": "Ask us",
+   "ar": "اسألنا"
+  },
+  {
+   "key": "print_live",
+   "en": "Available now",
+   "ar": "متوفر الآن"
+  },
+  {
+   "key": "print_head",
+   "en": "Your company name on every coverall.",
+   "ar": "اسم شركتك على كل أفرول."
+  },
+  {
+   "key": "print_line",
+   "en": "Your logo, printed or embroidered on coveralls, pant-shirts and jackets.",
+   "ar": "شعارك مطبوع أو مطرّز على الأفرولات وأطقم القميص والبنطلون والسترات."
+  },
+  {
+   "key": "print_send",
+   "en": "Send your logo",
+   "ar": "أرسل شعارك"
+  },
+  {
+   "key": "print_how",
+   "en": "How it works",
+   "ar": "كيف تعمل"
+  },
+  {
+   "key": "print_wip",
+   "en": "Price calculator for printing: coming soon",
+   "ar": "حاسبة أسعار الطباعة: قريبًا"
+  },
+  {
+   "key": "your_logo",
+   "en": "YOUR LOGO",
+   "ar": "شعارك"
+  },
+  {
+   "key": "why_head",
+   "en": "Why companies buy from us.",
+   "ar": "لماذا تشتري الشركات منا."
+  },
+  {
+   "key": "terms_head",
+   "en": "Send your list. Get the price today.",
+   "ar": "أرسل قائمتك. احصل على السعر اليوم."
+  },
+  {
+   "key": "terms_line",
+   "en": "Send codes, sizes and quantities. We reply with the price and delivery date.",
+   "ar": "أرسل الأكواد والمقاسات والكميات. نرد بالسعر وموعد التوصيل."
+  },
+  {
+   "key": "t_delivery",
+   "en": "Delivery",
+   "ar": "التوصيل"
+  },
+  {
+   "key": "t_min",
+   "en": "Minimum order",
+   "ar": "الحد الأدنى للطلب"
+  },
+  {
+   "key": "t_min_v",
+   "en": "you can mix any products",
+   "ar": "يمكنك الجمع بين أي منتجات"
+  },
+  {
+   "key": "t_vat",
+   "en": "VAT",
+   "ar": "الضريبة"
+  },
+  {
+   "key": "t_vat_v",
+   "en": "Prices are without VAT. We add 5% on the invoice.",
+   "ar": "الأسعار بدون الضريبة. نضيف 5% في الفاتورة."
+  },
+  {
+   "key": "t_stock",
+   "en": "Stock",
+   "ar": "المخزون"
+  },
+  {
+   "key": "t_stock_v",
+   "en": "All orders go out from our store in Ajman",
+   "ar": "كل الطلبات تخرج من مخزننا في عجمان"
+  },
+  {
+   "key": "t_printing",
+   "en": "Printing & embroidery",
+   "ar": "الطباعة والتطريز"
+  },
+  {
+   "key": "t_printing_v",
+   "en": "Made to order. The cost is added to the item price.",
+   "ar": "حسب الطلب. تُضاف التكلفة إلى سعر القطعة."
+  },
+  {
+   "key": "certs_head",
+   "en": "Certificates",
+   "ar": "الشهادات"
+  },
+  {
+   "key": "certs_sub",
+   "en": "For your safety and purchase files.",
+   "ar": "لملفات السلامة والمشتريات لديكم."
+  },
+  {
+   "key": "contact_head",
+   "en": "Contact us.",
+   "ar": "تواصل معنا."
+  },
+  {
+   "key": "contact_sub",
+   "en": "WhatsApp is fastest. Or visit our shop.",
+   "ar": "واتساب هو الأسرع. أو زر محلنا."
+  },
+  {
+   "key": "c_phone",
+   "en": "Phone & WhatsApp",
+   "ar": "الهاتف وواتساب"
+  },
+  {
+   "key": "c_email",
+   "en": "Email",
+   "ar": "البريد الإلكتروني"
+  },
+  {
+   "key": "c_map",
+   "en": "Open in Google Maps",
+   "ar": "افتح في خرائط جوجل"
+  },
+  {
+   "key": "to_add",
+   "en": "To add",
+   "ar": "للإضافة"
+  },
+  {
+   "key": "to_confirm",
+   "en": "To confirm",
+   "ar": "للتأكيد"
+  },
+  {
+   "key": "add_hours",
+   "en": "opening hours",
+   "ar": "ساعات العمل"
+  },
+  {
+   "key": "add_address",
+   "en": "address",
+   "ar": "العنوان"
+  },
+  {
+   "key": "home",
+   "en": "Home",
+   "ar": "الرئيسية"
+  },
+  {
+   "key": "cat_price_note",
+   "en": "Wholesale prices without VAT. Better prices for big quantities on WhatsApp.",
+   "ar": "أسعار الجملة بدون الضريبة. أسعار أفضل للكميات الكبيرة عبر واتساب."
+  },
+  {
+   "key": "all",
+   "en": "All",
+   "ar": "الكل"
+  },
+  {
+   "key": "f_high",
+   "en": "High ankle",
+   "ar": "رقبة مرتفعة"
+  },
+  {
+   "key": "f_low",
+   "en": "Low ankle",
+   "ar": "رقبة منخفضة"
+  },
+  {
+   "key": "find_by_use",
+   "en": "Find by use",
+   "ar": "ابحث حسب الاستخدام"
+  },
+  {
+   "key": "filter",
+   "en": "Filter",
+   "ar": "تصفية"
+  },
+  {
+   "key": "not_sure",
+   "en": "Which one should I choose?",
+   "ar": "أي حذاء أختار؟"
+  },
+  {
+   "key": "compare_grades",
+   "en": "Compare our safety shoes",
+   "ar": "قارن أحذية السلامة"
+  },
+  {
+   "key": "send_list",
+   "en": "Send your list.",
+   "ar": "أرسل قائمتك."
+  },
+  {
+   "key": "send_list_sub",
+   "en": "Send codes, sizes and quantities.",
+   "ar": "أرسل الأكواد والمقاسات والكميات."
+  },
+  {
+   "key": "low_x",
+   "en": "Low ankle",
+   "ar": "رقبة منخفضة"
+  },
+  {
+   "key": "high_x",
+   "en": "High ankle",
+   "ar": "رقبة مرتفعة"
+  },
+  {
+   "key": "add_to_order",
+   "en": "Add to order",
+   "ar": "أضف إلى الطلب"
+  },
+  {
+   "key": "added",
+   "en": "Added to your order",
+   "ar": "أُضيف إلى طلبك"
+  },
+  {
+   "key": "view_order",
+   "en": "View order",
+   "ar": "عرض الطلب"
+  },
+  {
+   "key": "quick_wa",
+   "en": "Or send this item on WhatsApp",
+   "ar": "أو أرسل هذا المنتج عبر واتساب"
+  },
+  {
+   "key": "qty",
+   "en": "Quantity",
+   "ar": "الكمية"
+  },
+  {
+   "key": "sizes_label",
+   "en": "Sizes and quantity of each size (optional)",
+   "ar": "المقاسات وكمية كل مقاس (اختياري)"
+  },
+  {
+   "key": "sizes_ph",
+   "en": "e.g. 40 × 10, 41 × 15, 42 × 15",
+   "ar": "مثال: 40 × 10، 41 × 15، 42 × 15"
+  },
+  {
+   "key": "add_logo",
+   "en": "Add your company logo (printing / embroidery)",
+   "ar": "أضف شعار شركتك (طباعة / تطريز)"
+  },
+  {
+   "key": "spec_sheet",
+   "en": "Save spec sheet (PDF)",
+   "ar": "حفظ ورقة المواصفات (PDF)"
+  },
+  {
+   "key": "compare_range_high",
+   "en": "Compare the high-ankle range",
+   "ar": "قارن تشكيلة الرقبة المرتفعة"
+  },
+  {
+   "key": "compare_range_low",
+   "en": "Compare the low-ankle range",
+   "ar": "قارن تشكيلة الرقبة المنخفضة"
+  },
+  {
+   "key": "high_only_short",
+   "en": "High ankle only.",
+   "ar": "رقبة مرتفعة فقط."
+  },
+  {
+   "key": "you_are_here",
+   "en": "This shoe",
+   "ar": "هذا الحذاء"
+  },
+  {
+   "key": "specifications",
+   "en": "Specifications",
+   "ar": "المواصفات"
+  },
+  {
+   "key": "documents",
+   "en": "Documents",
+   "ar": "المستندات"
+  },
+  {
+   "key": "doc_sheet",
+   "en": "product data sheet (PDF)",
+   "ar": "ورقة بيانات المنتج (PDF)"
+  },
+  {
+   "key": "doc_cert",
+   "en": "test certificate / approval",
+   "ar": "شهادة الاختبار / الاعتماد"
+  },
+  {
+   "key": "standard_line",
+   "en": "safety standard and class",
+   "ar": "معيار السلامة والفئة"
+  },
+  {
+   "key": "pair_with",
+   "en": "Buy it with",
+   "ar": "يُشترى معه"
+  },
+  {
+   "key": "order_now",
+   "en": "Order now",
+   "ar": "اطلب الآن"
+  },
+  {
+   "key": "list_price",
+   "en": "List price",
+   "ar": "السعر"
+  },
+  {
+   "key": "add_more_pre",
+   "en": "Add",
+   "ar": "أضف"
+  },
+  {
+   "key": "add_more_post",
+   "en": "more (any products) to reach the minimum order.",
+   "ar": "إضافية (من أي منتجات) للوصول إلى الحد الأدنى للطلب."
+  },
+  {
+   "key": "s_class",
+   "en": "Safety class",
+   "ar": "فئة السلامة"
+  },
+  {
+   "key": "s_standard",
+   "en": "Standard",
+   "ar": "المعيار"
+  },
+  {
+   "key": "s_toe",
+   "en": "Toe cap",
+   "ar": "مقدمة الحماية"
+  },
+  {
+   "key": "s_midsole",
+   "en": "Nail-proof midsole",
+   "ar": "نعل أوسط ضد المسامير"
+  },
+  {
+   "key": "s_upper",
+   "en": "Upper",
+   "ar": "الجزء العلوي"
+  },
+  {
+   "key": "s_sole",
+   "en": "Sole",
+   "ar": "النعل"
+  },
+  {
+   "key": "s_cut",
+   "en": "Ankle height",
+   "ar": "ارتفاع الرقبة"
+  },
+  {
+   "key": "s_sizes",
+   "en": "Sizes",
+   "ar": "المقاسات"
+  },
+  {
+   "key": "s_fabric",
+   "en": "Fabric",
+   "ar": "القماش"
+  },
+  {
+   "key": "s_colours",
+   "en": "Colours",
+   "ar": "الألوان"
+  },
+  {
+   "key": "s_material",
+   "en": "Material",
+   "ar": "الخامة"
+  },
+  {
+   "key": "s_length",
+   "en": "Length",
+   "ar": "الطول"
+  },
+  {
+   "key": "s_lens",
+   "en": "Lens",
+   "ar": "العدسة"
+  },
+  {
+   "key": "s_weight",
+   "en": "Weight",
+   "ar": "الوزن"
+  },
+  {
+   "key": "s_guarantee",
+   "en": "Guarantee",
+   "ar": "الضمان"
+  },
+  {
+   "key": "s_pack",
+   "en": "Packing",
+   "ar": "التعبئة"
+  },
+  {
+   "key": "s_origin",
+   "en": "Made in",
+   "ar": "بلد الصنع"
+  },
+  {
+   "key": "o_title",
+   "en": "Your order | RUN Safety",
+   "ar": "طلبك | RUN Safety"
+  },
+  {
+   "key": "o_head",
+   "en": "Your order",
+   "ar": "طلبك"
+  },
+  {
+   "key": "o_intro",
+   "en": "Check your items, add your details, send.",
+   "ar": "راجع المنتجات، أضف بياناتك، ثم أرسل."
+  },
+  {
+   "key": "o_empty",
+   "en": "Your order is empty.",
+   "ar": "طلبك فارغ."
+  },
+  {
+   "key": "o_browse",
+   "en": "See safety shoes",
+   "ar": "شاهد أحذية السلامة"
+  },
+  {
+   "key": "o_item",
+   "en": "Item",
+   "ar": "المنتج"
+  },
+  {
+   "key": "o_subtotal",
+   "en": "Total without VAT",
+   "ar": "الإجمالي بدون الضريبة"
+  },
+  {
+   "key": "o_vat",
+   "en": "VAT 5% (added on invoice)",
+   "ar": "ضريبة 5% (تُضاف في الفاتورة)"
+  },
+  {
+   "key": "o_total",
+   "en": "Total with VAT (estimate)",
+   "ar": "الإجمالي مع الضريبة (تقديري)"
+  },
+  {
+   "key": "o_details",
+   "en": "Company details",
+   "ar": "بيانات الشركة"
+  },
+  {
+   "key": "o_company",
+   "en": "Company name",
+   "ar": "اسم الشركة"
+  },
+  {
+   "key": "o_trn",
+   "en": "TRN (VAT number)",
+   "ar": "الرقم الضريبي (TRN)"
+  },
+  {
+   "key": "o_trn_hint",
+   "en": "15 digits, for your tax invoice",
+   "ar": "15 رقمًا، للفاتورة الضريبية"
+  },
+  {
+   "key": "o_phone",
+   "en": "Mobile / WhatsApp",
+   "ar": "الجوال / واتساب"
+  },
+  {
+   "key": "o_location",
+   "en": "Delivery emirate",
+   "ar": "إمارة التوصيل"
+  },
+  {
+   "key": "o_area",
+   "en": "Area or site (optional)",
+   "ar": "المنطقة أو الموقع (اختياري)"
+  },
+  {
+   "key": "o_name",
+   "en": "Your name (optional)",
+   "ar": "اسمك (اختياري)"
+  },
+  {
+   "key": "o_email",
+   "en": "Email (optional)",
+   "ar": "البريد الإلكتروني (اختياري)"
+  },
+  {
+   "key": "o_po",
+   "en": "PO number (optional)",
+   "ar": "رقم أمر الشراء (اختياري)"
+  },
+  {
+   "key": "o_notes",
+   "en": "Notes (optional)",
+   "ar": "ملاحظات (اختياري)"
+  },
+  {
+   "key": "o_required",
+   "en": "required",
+   "ar": "مطلوب"
+  },
+  {
+   "key": "o_choose",
+   "en": "Choose",
+   "ar": "اختر"
+  },
+  {
+   "key": "o_send",
+   "en": "Send order",
+   "ar": "إرسال الطلب"
+  },
+  {
+   "key": "o_send_hint",
+   "en": "We confirm the price and delivery date with you.",
+   "ar": "نؤكد معك السعر وموعد التوصيل."
+  },
+  {
+   "key": "o_thanks",
+   "en": "Order received.",
+   "ar": "تم استلام الطلب."
+  },
+  {
+   "key": "o_thanks_sub",
+   "en": "Your reference is",
+   "ar": "رقم المرجع"
+  },
+  {
+   "key": "o_thanks_wa",
+   "en": "Also send it on WhatsApp for a faster reply",
+   "ar": "أرسله أيضًا عبر واتساب لرد أسرع"
+  },
+  {
+   "key": "o_err_trn",
+   "en": "Enter the 15-digit TRN.",
+   "ar": "أدخل الرقم الضريبي المكوّن من 15 رقمًا."
+  },
+  {
+   "key": "o_err_req",
+   "en": "Please fill in this field.",
+   "ar": "يرجى تعبئة هذا الحقل."
+  },
+  {
+   "key": "o_err_phone",
+   "en": "Enter a correct phone number.",
+   "ar": "أدخل رقم هاتف صحيح."
+  },
+  {
+   "key": "o_err_email",
+   "en": "Enter a correct email, or leave it empty.",
+   "ar": "أدخل بريدًا إلكترونيًا صحيحًا، أو اتركه فارغًا."
+  },
+  {
+   "key": "o_below_min",
+   "en": "This is below our AED 2,000 minimum order. Add more items, or send it and we will advise you.",
+   "ar": "هذا أقل من الحد الأدنى للطلب وهو 2,000 درهم. أضف منتجات أخرى، أو أرسل الطلب وسننصحك."
+  },
+  {
+   "key": "std_title",
+   "en": "Safety standards in simple words | RUN Safety",
+   "ar": "معايير السلامة بكلمات بسيطة | RUN Safety"
+  },
+  {
+   "key": "std_head",
+   "en": "What S1P, S3 and SRC mean",
+   "ar": "ماذا تعني S1P وS3 وSRC"
+  },
+  {
+   "key": "std_intro",
+   "en": "What the letters on a safety shoe mean (EN ISO 20345).",
+   "ar": "معنى الحروف على حذاء السلامة (EN ISO 20345)."
+  },
+  {
+   "key": "std_classes",
+   "en": "Safety classes",
+   "ar": "فئات السلامة"
+  },
+  {
+   "key": "std_codes",
+   "en": "Extra codes",
+   "ar": "رموز إضافية"
+  },
+  {
+   "key": "std_note",
+   "en": "All safety shoes have a toe cap tested against a 200 joule hit. Ask us the class of each RUN model. The certificates will be on each product page.",
+   "ar": "جميع أحذية السلامة لها مقدمة حماية مختبرة ضد ضربة بقوة 200 جول. اسألنا عن فئة كل موديل من RUN. ستكون الشهادات على صفحة كل منتج."
+  },
+  {
+   "key": "pr_title",
+   "en": "Printing & embroidery | RUN Safety",
+   "ar": "الطباعة والتطريز | RUN Safety"
+  },
+  {
+   "key": "pr_head",
+   "en": "Printing & embroidery",
+   "ar": "الطباعة والتطريز"
+  },
+  {
+   "key": "pr_intro",
+   "en": "Your company name and logo on coveralls, pant-shirts and safety jackets.",
+   "ar": "اسم شركتك وشعارها على الأفرولات وأطقم القميص والبنطلون وسترات السلامة."
+  },
+  {
+   "key": "pr_what",
+   "en": "What we can print or embroider",
+   "ar": "ما يمكننا طباعته أو تطريزه"
+  },
+  {
+   "key": "pr_methods",
+   "en": "Methods",
+   "ar": "الطرق"
+  },
+  {
+   "key": "pr_items",
+   "en": "Items",
+   "ar": "المنتجات"
+  },
+  {
+   "key": "pr_positions",
+   "en": "Positions",
+   "ar": "مواضع الشعار"
+  },
+  {
+   "key": "pr_minimum",
+   "en": "Minimum quantity",
+   "ar": "الحد الأدنى للكمية"
+  },
+  {
+   "key": "pr_lead",
+   "en": "Delivery time",
+   "ar": "مدة التسليم"
+  },
+  {
+   "key": "pr_price",
+   "en": "Price",
+   "ar": "السعر"
+  },
+  {
+   "key": "pr_price_v",
+   "en": "Added to the price of each item",
+   "ar": "تُضاف إلى سعر كل قطعة"
+  },
+  {
+   "key": "pr_calc",
+   "en": "Printing price calculator",
+   "ar": "حاسبة أسعار الطباعة"
+  },
+  {
+   "key": "pr_calc_text",
+   "en": "Coming soon. For now, send your logo on WhatsApp.",
+   "ar": "قريبًا. الآن، أرسل شعارك عبر واتساب."
+  },
+  {
+   "key": "pr_wip",
+   "en": "In production",
+   "ar": "قيد التطوير"
+  },
+  {
+   "key": "ab_title",
+   "en": "About RUN Safety | Sanaa, Ajman",
+   "ar": "من نحن | RUN Safety، صنعاء، عجمان"
+  },
+  {
+   "key": "ab_head",
+   "en": "About RUN Safety",
+   "ar": "عن RUN Safety"
+  },
+  {
+   "key": "ab_intro",
+   "en": "Safety shoes and work clothes for companies in the UAE, from our stock in Ajman.",
+   "ar": "أحذية السلامة وملابس العمل للشركات في الإمارات، من مخزوننا في عجمان."
+  },
+  {
+   "key": "ab_brand",
+   "en": "Brand",
+   "ar": "العلامة"
+  },
+  {
+   "key": "ab_brand_v",
+   "en": "RUN Safety, started 3 years ago",
+   "ar": "RUN Safety، بدأت قبل 3 سنوات"
+  },
+  {
+   "key": "ab_company",
+   "en": "Company",
+   "ar": "الشركة"
+  },
+  {
+   "key": "ab_company_v",
+   "en": "Sanaa, trading in Ajman for 11 years",
+   "ar": "صنعاء، تعمل في التجارة في عجمان منذ 11 عامًا"
+  },
+  {
+   "key": "ab_certs",
+   "en": "Certificates",
+   "ar": "الشهادات"
+  },
+  {
+   "key": "ab_certs_sub",
+   "en": "For your safety and purchase files.",
+   "ar": "لملفات السلامة والمشتريات لديكم."
+  },
+  {
+   "key": "cert_1",
+   "en": "UAE approval certificate",
+   "ar": "شهادة الاعتماد في الإمارات"
+  },
+  {
+   "key": "cert_2",
+   "en": "Indian standard approval",
+   "ar": "اعتماد المعيار الهندي"
+  },
+  {
+   "key": "cert_3",
+   "en": "Safety shoe test report",
+   "ar": "تقرير اختبار أحذية السلامة"
+  },
+  {
+   "key": "cert_4",
+   "en": "Welding coverall certificate",
+   "ar": "شهادة أفرول اللحام"
+  },
+  {
+   "key": "ct_title",
+   "en": "Contact | RUN Safety",
+   "ar": "تواصل معنا | RUN Safety"
+  },
+  {
+   "key": "ct_head",
+   "en": "Contact",
+   "ar": "تواصل معنا"
+  },
+  {
+   "key": "ct_intro",
+   "en": "WhatsApp is fastest. You can also call, email or visit.",
+   "ar": "واتساب هو الأسرع. يمكنك أيضًا الاتصال أو المراسلة أو الزيارة."
+  },
+  {
+   "key": "nf_title",
+   "en": "Page not found | RUN Safety",
+   "ar": "الصفحة غير موجودة | RUN Safety"
+  },
+  {
+   "key": "nf_head",
+   "en": "Page not found",
+   "ar": "الصفحة غير موجودة"
+  },
+  {
+   "key": "nf_intro",
+   "en": "This page does not exist.",
+   "ar": "هذه الصفحة غير موجودة."
+  },
+  {
+   "key": "nf_back",
+   "en": "Back to the home page",
+   "ar": "العودة إلى الصفحة الرئيسية"
+  },
+  {
+   "key": "foot_line",
+   "en": "RUN Safety is a brand of Sanaa Building Tools & Materials Trading LLC, Ajman, UAE.",
+   "ar": "RUN Safety علامة تجارية لشركة صنعاء لتجارة أدوات ومواد البناء ذ.م.م، عجمان، الإمارات."
+  },
+  {
+   "key": "brand_line",
+   "en": "Your workers should not wait for safety shoes.",
+   "ar": "لا يجب أن ينتظر عمالك أحذية السلامة."
+  },
+  {
+   "key": "wa_hi",
+   "en": "Hi Sanaa, I'd like a quote.",
+   "ar": "مرحبًا صنعاء، أريد عرض سعر."
+  },
+  {
+   "key": "wa_quote_for",
+   "en": "Hi Sanaa, quote for",
+   "ar": "مرحبًا صنعاء، أريد عرض سعر لـ"
+  },
+  {
+   "key": "wa_qty",
+   "en": "Quantity:",
+   "ar": "الكمية:"
+  },
+  {
+   "key": "wa_logo",
+   "en": "Hi Sanaa, I need printing / embroidery of our logo. Item and quantity:",
+   "ar": "مرحبًا صنعاء، أحتاج طباعة / تطريز شعارنا. المنتج والكمية:"
+  },
+  {
+   "key": "story_tag",
+   "en": "Why a good safety shoe matters",
+   "ar": "لماذا يهم حذاء السلامة الجيد"
+  },
+  {
+   "key": "story_gauge",
+   "en": "Work day",
+   "ar": "يوم العمل"
+  },
+  {
+   "key": "st1_k",
+   "en": "7 am, on site",
+   "ar": "7 صباحًا، في الموقع"
+  },
+  {
+   "key": "st1_h",
+   "en": "A weak shoe can break.",
+   "ar": "الحذاء الضعيف قد ينكسر."
+  },
+  {
+   "key": "st1_t",
+   "en": "Cheap shoes crack or lose their sole. Workers get hurt.",
+   "ar": "الأحذية الرخيصة تتشقق أو ينفصل نعلها، فيُصاب العامل."
+  },
+  {
+   "key": "st2_k",
+   "en": "11 am, something falls",
+   "ar": "11 صباحًا، شيء يسقط"
+  },
+  {
+   "key": "st2_h",
+   "en": "A strong shoe protects your worker.",
+   "ar": "الحذاء القوي يحمي عاملك."
+  },
+  {
+   "key": "st2_t",
+   "en": "RUN safety shoes have a strong toe cap, thick leather and double stitching.",
+   "ar": "أحذية RUN لها مقدمة حماية قوية، وجلد سميك، وخياطة مزدوجة."
+  },
+  {
+   "key": "st3_k",
+   "en": "5 pm, ten hours later",
+   "ar": "5 مساءً، بعد عشر ساعات"
+  },
+  {
+   "key": "st3_h",
+   "en": "A comfortable worker works more.",
+   "ar": "العامل المرتاح يعمل أكثر."
+  },
+  {
+   "key": "st3_t",
+   "en": "Soft padding and a good sole: less pain at the end of the day.",
+   "ar": "حشوة ناعمة ونعل جيد: ألم أقل في نهاية اليوم."
+  },
+  {
+   "key": "st4_k",
+   "en": "End of the month",
+   "ar": "نهاية الشهر"
+  },
+  {
+   "key": "st4_h",
+   "en": "Safe workers. More work. More profit.",
+   "ar": "عمال آمنون. عمل أكثر. ربح أكثر."
+  },
+  {
+   "key": "st4_t",
+   "en": "Fewer injuries, fewer days off, more work done.",
+   "ar": "إصابات أقل، غياب أقل، عمل أكثر."
+  },
+  {
+   "key": "dg_load",
+   "en": "Heavy object",
+   "ar": "جسم ثقيل"
+  },
+  {
+   "key": "dg_weak",
+   "en": "Weak toe",
+   "ar": "مقدمة ضعيفة"
+  },
+  {
+   "key": "dg_cap",
+   "en": "Strong toe cap",
+   "ar": "مقدمة حماية قوية"
+  },
+  {
+   "key": "dg_sole",
+   "en": "Strong sole",
+   "ar": "نعل قوي"
+  },
+  {
+   "key": "dg_safe",
+   "en": "Toes are safe",
+   "ar": "الأصابع بأمان"
+  },
+  {
+   "key": "dg_crack",
+   "en": "It cracks",
+   "ar": "يتشقق"
+  },
+  {
+   "key": "dg_leather",
+   "en": "Thick leather",
+   "ar": "جلد سميك"
+  },
+  {
+   "key": "dg_stitch",
+   "en": "Double stitching",
+   "ar": "خياطة مزدوجة"
+  },
+  {
+   "key": "dg_pad",
+   "en": "Soft padding",
+   "ar": "تبطين ناعم"
+  },
+  {
+   "key": "dg_hours",
+   "en": "10 hours",
+   "ar": "10 ساعات"
+  },
+  {
+   "key": "map_head",
+   "en": "Where we deliver",
+   "ar": "أين نوصّل"
+  },
+  {
+   "key": "map_live",
+   "en": "We deliver here",
+   "ar": "نوصّل هنا"
+  },
+  {
+   "key": "map_soon",
+   "en": "Coming soon",
+   "ar": "قريبًا"
+  },
+  {
+   "key": "map_store",
+   "en": "Ajman, our store",
+   "ar": "عجمان، مخزننا"
+  },
+  {
+   "key": "pop_kicker",
+   "en": "Need help to choose?",
+   "ar": "تحتاج مساعدة في الاختيار؟"
+  },
+  {
+   "key": "pop_head",
+   "en": "Most companies choose one of these two.",
+   "ar": "معظم الشركات تختار واحدًا من هذين."
+  },
+  {
+   "key": "pop_meet",
+   "en": "Ask for a meeting on WhatsApp",
+   "ar": "اطلب اجتماعًا عبر واتساب"
+  },
+  {
+   "key": "pop_close",
+   "en": "Make this smaller",
+   "ar": "تصغير"
+  },
+  {
+   "key": "pop_open",
+   "en": "Which shoe?",
+   "ar": "أي حذاء؟"
+  },
+  {
+   "key": "wa_meet",
+   "en": "Hi Sanaa, I would like a meeting about safety shoes for my company.",
+   "ar": "مرحبًا صنعاء، أريد اجتماعًا بخصوص أحذية السلامة لشركتي."
+  },
+  {
+   "key": "rail_prev",
+   "en": "Previous",
+   "ar": "السابق"
+  },
+  {
+   "key": "rail_next",
+   "en": "Next",
+   "ar": "التالي"
+  },
+  {
+   "key": "rail_hint",
+   "en": "Scroll here to see more",
+   "ar": "مرّر هنا لرؤية المزيد"
+  },
+  {
+   "key": "tools_head",
+   "en": "Tools for your sites",
+   "ar": "عدد وأدوات لمواقعك"
+  },
+  {
+   "key": "tools_line",
+   "en": "We sell building tools too. Send us your list on WhatsApp and we send you prices.",
+   "ar": "نبيع أيضًا عدد وأدوات البناء. أرسل لنا قائمتك عبر واتساب ونرسل لك الأسعار."
+  },
+  {
+   "key": "sound",
+   "en": "Sound",
+   "ar": "الصوت"
+  },
+  {
+   "key": "cut_high",
+   "en": "High",
+   "ar": "مرتفع"
+  },
+  {
+   "key": "cut_low",
+   "en": "Low",
+   "ar": "منخفض"
+  },
+  {
+   "key": "s3d_soon",
+   "en": "Details coming soon.",
+   "ar": "التفاصيل قريبًا."
+  },
+  {
+   "key": "s3d_skip",
+   "en": "Skip",
+   "ar": "تخطي"
+  },
+  {
+   "key": "s3d_replay",
+   "en": "Play again",
+   "ar": "شاهد مرة أخرى"
+  },
+  {
+   "key": "s3d_back",
+   "en": "Back",
+   "ar": "السابق"
+  },
+  {
+   "key": "s3d_next",
+   "en": "Next",
+   "ar": "التالي"
+  },
+  {
+   "key": "s3d_parts",
+   "en": "Parts of the shoe",
+   "ar": "قطع الحذاء"
+  },
+  {
+   "key": "s3d_step",
+   "en": "Step {n} of {t}",
+   "ar": "الخطوة {n} من {t}"
+  },
+  {
+   "key": "s3d_start",
+   "en": "↓ Scroll to open  ·  ↔ Drag to turn",
+   "ar": "↓ مرّر للفتح  ·  ↔ اسحب للتدوير"
+  },
+  {
+   "key": "s3d_start_touch",
+   "en": "↑ Swipe to open  ·  ↔ Turn",
+   "ar": "↑ اسحب للفتح  ·  ↔ تدوير"
+  },
+  {
+   "key": "s3d_open",
+   "en": "↔ Turn  ·  Click a part",
+   "ar": "↔ تدوير  ·  اضغط على قطعة"
+  },
+  {
+   "key": "s3d_open_touch",
+   "en": "↔ Turn  ·  Tap a part",
+   "ar": "↔ تدوير  ·  اضغط على قطعة"
+  },
+  {
+   "key": "s3d_closing",
+   "en": "↓ Keep scrolling",
+   "ar": "↓ واصل التمرير"
+  },
+  {
+   "key": "s3d_closing_touch",
+   "en": "↑ Keep swiping",
+   "ar": "↑ واصل السحب"
+  },
+  {
+   "key": "s3d_more",
+   "en": "↓ Next shoe",
+   "ar": "↓ الحذاء التالي"
+  },
+  {
+   "key": "s3d_more_touch",
+   "en": "↑ Next shoe",
+   "ar": "↑ الحذاء التالي"
+  },
+  {
+   "key": "s3d_end",
+   "en": "↓ Continue",
+   "ar": "↓ تابع"
+  },
+  {
+   "key": "s3d_end_touch",
+   "en": "↑ Continue",
+   "ar": "↑ تابع"
+  },
+  {
+   "key": "s3d_st_start",
+   "en": "Next to open  ·  ↔ Drag to turn",
+   "ar": "«التالي» للفتح  ·  ↔ اسحب للتدوير"
+  },
+  {
+   "key": "s3d_st_start_touch",
+   "en": "Next to open  ·  ↔ Turn",
+   "ar": "«التالي» للفتح  ·  ↔ تدوير"
+  },
+  {
+   "key": "s3d_st_open",
+   "en": "↔ Turn  ·  Click a part",
+   "ar": "↔ تدوير  ·  اضغط على قطعة"
+  },
+  {
+   "key": "s3d_st_open_touch",
+   "en": "↔ Turn  ·  Tap a part",
+   "ar": "↔ تدوير  ·  اضغط على قطعة"
+  },
+  {
+   "key": "s3d_st_more",
+   "en": "Next: the other shoe",
+   "ar": "«التالي»: الحذاء الآخر"
+  },
+  {
+   "key": "s3d_st_end",
+   "en": "Last step",
+   "ar": "آخر خطوة"
+  },
+  {
+   "key": "nav_tools",
+   "en": "Tools",
+   "ar": "العدد والأدوات"
+  },
+  {
+   "key": "sell_head",
+   "en": "What we sell",
+   "ar": "ماذا نبيع"
+  },
+  {
+   "key": "sell_sub",
+   "en": "Everything your workers need, from one store in Ajman.",
+   "ar": "كل ما يحتاجه عمالك، من مخزن واحد في عجمان."
+  },
+  {
+   "key": "from_price",
+   "en": "From",
+   "ar": "من"
+  },
+  {
+   "key": "tools_send",
+   "en": "Send your tool list",
+   "ar": "أرسل قائمة العدد"
+  },
+  {
+   "key": "tools_list_msg",
+   "en": "Hi Sanaa, I need prices for these tools:",
+   "ar": "مرحبًا صنعاء، أحتاج أسعار هذه العدد:"
+  },
+  {
+   "key": "tools_title",
+   "en": "Building tools | RUN Safety",
+   "ar": "عدد وأدوات البناء | RUN Safety"
+  },
+  {
+   "key": "tools_intro",
+   "en": "Hand, digging, measuring and power tools. Order them with your safety shoes.",
+   "ar": "عدد يدوية وأدوات حفر وقياس وعدد كهربائية. اطلبها مع أحذية السلامة."
+  },
+  {
+   "key": "tools_more",
+   "en": "Need something else? Send a name or photo.",
+   "ar": "تحتاج شيئًا آخر؟ أرسل الاسم أو صورة."
+  },
+  {
+   "key": "sample_line",
+   "en": "Want to test first? Ask for a free sample. We bring it to a meeting.",
+   "ar": "تريد التجربة أولًا؟ اطلب عينة مجانية. نحضرها في اجتماع."
+  },
+  {
+   "key": "sample_btn",
+   "en": "Ask for a free sample",
+   "ar": "اطلب عينة مجانية"
+  },
+  {
+   "key": "sample_msg",
+   "en": "Hi Sanaa, we would like a free sample. Company:",
+   "ar": "مرحبًا صنعاء، نريد عينة مجانية. اسم الشركة:"
+  },
+  {
+   "key": "chip_toe",
+   "en": "Steel toe",
+   "ar": "مقدمة فولاذية"
+  },
+  {
+   "key": "chip_plate",
+   "en": "Nail-proof plate",
+   "ar": "صفيحة ضد المسامير"
+  },
+  {
+   "key": "chip_pu2",
+   "en": "Double sole",
+   "ar": "نعل مزدوج"
+  },
+  {
+   "key": "chip_light",
+   "en": "Light",
+   "ar": "خفيف"
+  },
+  {
+   "key": "side_shop",
+   "en": "Shop",
+   "ar": "تسوّق"
+  },
+  {
+   "key": "side_plan",
+   "en": "Plan an order",
+   "ar": "خطّط لطلبك"
+  },
+  {
+   "key": "side_help",
+   "en": "Help",
+   "ar": "مساعدة"
+  },
+  {
+   "key": "side_label",
+   "en": "Categories",
+   "ar": "الأقسام"
+  },
+  {
+   "key": "fac_tag",
+   "en": "Made in our factory",
+   "ar": "صُنع في مصنعنا"
+  },
+  {
+   "key": "fac_head",
+   "en": "From leather to your site",
+   "ar": "من الجلد إلى موقع عملك"
+  },
+  {
+   "key": "fac_line",
+   "en": "Every RUN shoe is cut, stitched and moulded at our factory in Kanpur, India, and checked before it is packed.",
+   "ar": "كل حذاء RUN يُقص ويُخاط ويُصب نعله في مصنعنا في كانبور بالهند، ويُفحص قبل تغليفه."
+  },
+  {
+   "key": "fac_more",
+   "en": "See how we make them",
+   "ar": "شاهد كيف نصنعها"
+  },
+  {
+   "key": "fac_soon",
+   "en": "Factory photo coming soon",
+   "ar": "صورة المصنع قريبًا"
+  },
+  {
+   "key": "fs_outside",
+   "en": "Our factory in Kanpur, India",
+   "ar": "مصنعنا في كانبور، الهند"
+  },
+  {
+   "key": "fs_cutting",
+   "en": "Cutting the leather",
+   "ar": "قص الجلد"
+  },
+  {
+   "key": "fs_stitching",
+   "en": "Stitching the uppers",
+   "ar": "خياطة الجزء العلوي"
+  },
+  {
+   "key": "fs_moulding",
+   "en": "Moulding the soles",
+   "ar": "صب النعال"
+  },
+  {
+   "key": "fs_quality",
+   "en": "Checking every batch",
+   "ar": "فحص كل دفعة"
+  },
+  {
+   "key": "fs_packing",
+   "en": "Packed for Ajman",
+   "ar": "التغليف والشحن إلى عجمان"
+  },
+  {
+   "key": "fs_team",
+   "en": "The team in Kanpur",
+   "ar": "فريق العمل في كانبور"
+  },
+  {
+   "key": "fs_hands",
+   "en": "Made by skilled hands",
+   "ar": "صناعة بأيدٍ ماهرة"
+  },
+  {
+   "key": "fp_cutting",
+   "en": "The leather for each upper is cut piece by piece, size by size.",
+   "ar": "يُقص جلد كل حذاء قطعةً قطعة، ومقاسًا مقاسًا."
+  },
+  {
+   "key": "fp_stitching",
+   "en": "The pieces are stitched together into the upper, with the steel toe cap fitted inside.",
+   "ar": "تُخاط القطع معًا لتكوين الجزء العلوي، مع تركيب مقدمة الحديد بداخله."
+  },
+  {
+   "key": "fp_moulding",
+   "en": "The sole is moulded straight onto the upper, so it does not come apart.",
+   "ar": "يُصب النعل مباشرة على الجزء العلوي، فلا ينفصل عنه."
+  },
+  {
+   "key": "fp_quality",
+   "en": "We check the stitching, the sole bond and the toe cap before packing.",
+   "ar": "نفحص الخياطة وتماسك النعل ومقدمة الحديد قبل التغليف."
+  },
+  {
+   "key": "fp_packing",
+   "en": "Boxed, packed in cartons and shipped by container to our stock in Ajman.",
+   "ar": "تُعبأ في علب وكراتين وتُشحن بالحاويات إلى مخزننا في عجمان."
+  },
+  {
+   "key": "ab_made_head",
+   "en": "How a RUN shoe is made",
+   "ar": "كيف يُصنع حذاء RUN"
+  },
+  {
+   "key": "ab_made_sub",
+   "en": "Five steps, from our factory in Kanpur to our stock in Ajman.",
+   "ar": "خمس خطوات، من مصنعنا في كانبور إلى مخزننا في عجمان."
+  },
+  {
+   "key": "ab_team_head",
+   "en": "The people behind RUN",
+   "ar": "الناس وراء RUN"
+  },
+  {
+   "key": "ab_team_line",
+   "en": "Skilled workers in Kanpur make the shoes. Our team in Ajman keeps them in stock and brings them to your site.",
+   "ar": "عمّال مهرة في كانبور يصنعون الأحذية، وفريقنا في عجمان يحفظها في المخزون ويوصلها إلى موقعك."
+  },
+  {
+   "key": "ab_visit",
+   "en": "Want to see the factory? Ask us for a video call.",
+   "ar": "تريد رؤية المصنع؟ اطلب منا مكالمة فيديو."
+  },
+  {
+   "key": "ab_visit_btn",
+   "en": "Ask on WhatsApp",
+   "ar": "اسأل عبر واتساب"
+  },
+  {
+   "key": "tr_years",
+   "en": "years trading in Ajman",
+   "ar": "عامًا في التجارة في عجمان"
+  },
+  {
+   "key": "tr_brand",
+   "en": "years of RUN Safety",
+   "ar": "سنوات من RUN Safety"
+  },
+  {
+   "key": "tr_days",
+   "en": "days to any emirate",
+   "ar": "أيام إلى أي إمارة"
+  },
+  {
+   "key": "tr_steps",
+   "en": "quality checks before packing",
+   "ar": "فحوصات جودة قبل التغليف"
+  },
+  {
+   "key": "nav_login",
+   "en": "Log in",
+   "ar": "تسجيل الدخول"
+  },
+  {
+   "key": "nav_account",
+   "en": "Account",
+   "ar": "الحساب"
+  },
+  {
+   "key": "nav_terms",
+   "en": "Terms",
+   "ar": "الشروط"
+  },
+  {
+   "key": "nav_privacy",
+   "en": "Privacy",
+   "ar": "الخصوصية"
+  },
+  {
+   "key": "ck_settings",
+   "en": "Cookie settings",
+   "ar": "إعدادات الكوكيز"
+  },
+  {
+   "key": "ck_text",
+   "en": "We use cookies to see how the site is used, so we can make it better.",
+   "ar": "نستخدم الكوكيز لنعرف كيف يُستخدم الموقع ونحسّنه."
+  },
+  {
+   "key": "ck_yes",
+   "en": "Accept",
+   "ar": "موافق"
+  },
+  {
+   "key": "ck_no",
+   "en": "Reject",
+   "ar": "رفض"
+  },
+  {
+   "key": "lg_title",
+   "en": "Log in | RUN Safety",
+   "ar": "تسجيل الدخول | RUN Safety"
+  },
+  {
+   "key": "lg_head",
+   "en": "Log in",
+   "ar": "تسجيل الدخول"
+  },
+  {
+   "key": "lg_intro",
+   "en": "Log in to get your invoice by email.",
+   "ar": "سجّل الدخول لتصلك الفاتورة بالبريد."
+  },
+  {
+   "key": "lg_tab_up",
+   "en": "Sign up",
+   "ar": "حساب جديد"
+  },
+  {
+   "key": "lg_name",
+   "en": "Your name",
+   "ar": "اسمك"
+  },
+  {
+   "key": "lg_email",
+   "en": "Email",
+   "ar": "البريد الإلكتروني"
+  },
+  {
+   "key": "lg_pass",
+   "en": "Password",
+   "ar": "كلمة المرور"
+  },
+  {
+   "key": "lg_pass_hint",
+   "en": "At least 8 characters",
+   "ar": "8 أحرف على الأقل"
+  },
+  {
+   "key": "lg_go_up",
+   "en": "Create account",
+   "ar": "إنشاء حساب"
+  },
+  {
+   "key": "lg_google",
+   "en": "Continue with Google",
+   "ar": "المتابعة عبر Google"
+  },
+  {
+   "key": "lg_guest",
+   "en": "Continue as guest",
+   "ar": "المتابعة كضيف"
+  },
+  {
+   "key": "lg_or",
+   "en": "or",
+   "ar": "أو"
+  },
+  {
+   "key": "lg_forgot",
+   "en": "Forgot password?",
+   "ar": "نسيت كلمة المرور؟"
+  },
+  {
+   "key": "lg_reset_sent",
+   "en": "We sent a reset link to your email.",
+   "ar": "أرسلنا رابط إعادة التعيين إلى بريدك."
+  },
+  {
+   "key": "lg_verify_sent",
+   "en": "Check your email to confirm your account.",
+   "ar": "تحقق من بريدك لتأكيد حسابك."
+  },
+  {
+   "key": "lg_verify_need",
+   "en": "Please confirm your email first (check your inbox).",
+   "ar": "يرجى تأكيد بريدك أولًا (تحقق من صندوق الوارد)."
+  },
+  {
+   "key": "lg_out",
+   "en": "Log out",
+   "ar": "تسجيل الخروج"
+  },
+  {
+   "key": "lg_hello",
+   "en": "Logged in as",
+   "ar": "مسجّل باسم"
+  },
+  {
+   "key": "lg_to_order",
+   "en": "Go to your order",
+   "ar": "اذهب إلى طلبك"
+  },
+  {
+   "key": "lg_off",
+   "en": "Login opens soon. You can order as a guest now.",
+   "ar": "تسجيل الدخول قريبًا. يمكنك الطلب كضيف الآن."
+  },
+  {
+   "key": "lg_err",
+   "en": "Email or password is not correct.",
+   "ar": "البريد أو كلمة المرور غير صحيحة."
+  },
+  {
+   "key": "lg_err_weak",
+   "en": "The password needs at least 8 characters.",
+   "ar": "كلمة المرور تحتاج 8 أحرف على الأقل."
+  },
+  {
+   "key": "lg_err_used",
+   "en": "This email already has an account. Please log in.",
+   "ar": "هذا البريد لديه حساب. يرجى تسجيل الدخول."
+  },
+  {
+   "key": "lg_err_many",
+   "en": "Too many tries. Wait a few minutes.",
+   "ar": "محاولات كثيرة. انتظر بضع دقائق."
+  },
+  {
+   "key": "lg_err_gen",
+   "en": "Something went wrong. Please try again.",
+   "ar": "حدث خطأ. يرجى المحاولة مرة أخرى."
+  },
+  {
+   "key": "lg_terms",
+   "en": "By continuing you agree to our",
+   "ar": "بالمتابعة، أنت توافق على"
+  },
+  {
+   "key": "lg_and",
+   "en": "and",
+   "ar": "و"
+  },
+  {
+   "key": "co_show_sum",
+   "en": "Show order summary",
+   "ar": "عرض ملخص الطلب"
+  },
+  {
+   "key": "co_hide_sum",
+   "en": "Hide order summary",
+   "ar": "إخفاء ملخص الطلب"
+  },
+  {
+   "key": "co_contact",
+   "en": "Contact",
+   "ar": "التواصل"
+  },
+  {
+   "key": "co_delivery",
+   "en": "Delivery",
+   "ar": "التوصيل"
+  },
+  {
+   "key": "co_have_acct",
+   "en": "Have an account?",
+   "ar": "لديك حساب؟"
+  },
+  {
+   "key": "pay_head",
+   "en": "Payment",
+   "ar": "الدفع"
+  },
+  {
+   "key": "pay_cod",
+   "en": "Cash on delivery",
+   "ar": "الدفع عند الاستلام"
+  },
+  {
+   "key": "pay_cod_sub",
+   "en": "Pay when your order arrives.",
+   "ar": "ادفع عند وصول طلبك."
+  },
+  {
+   "key": "pay_inv",
+   "en": "Invoice by email",
+   "ar": "فاتورة بالبريد"
+  },
+  {
+   "key": "pay_inv_sub",
+   "en": "We email you the invoice. Pay by bank transfer.",
+   "ar": "نرسل لك الفاتورة بالبريد. ادفع بتحويل بنكي."
+  },
+  {
+   "key": "pay_inv_lock",
+   "en": "to get the invoice by email.",
+   "ar": "لتصلك الفاتورة بالبريد."
+  },
+  {
+   "key": "pay_card",
+   "en": "Card (online)",
+   "ar": "بطاقة (أونلاين)"
+  },
+  {
+   "key": "pay_card_sub",
+   "en": "Pay online by card. You get the invoice there.",
+   "ar": "ادفع أونلاين بالبطاقة، وتحصل على الفاتورة هناك."
+  },
+  {
+   "key": "pay_card_now",
+   "en": "Pay by card now",
+   "ar": "ادفع بالبطاقة الآن"
+  },
+  {
+   "key": "pay_card_later",
+   "en": "We send you a secure card payment link after we confirm the price.",
+   "ar": "نرسل لك رابط دفع آمن بعد تأكيد السعر."
+  },
+  {
+   "key": "o_inv_sent",
+   "en": "We are emailing the invoice to",
+   "ar": "نرسل الفاتورة إلى"
+  },
+  {
+   "key": "o_pay_label",
+   "en": "Payment",
+   "ar": "الدفع"
+  },
+  {
+   "key": "tc_title",
+   "en": "Terms and conditions | RUN Safety",
+   "ar": "الشروط والأحكام | RUN Safety"
+  },
+  {
+   "key": "tc_head",
+   "en": "Terms and conditions",
+   "ar": "الشروط والأحكام"
+  },
+  {
+   "key": "pv_title",
+   "en": "Privacy policy | RUN Safety",
+   "ar": "سياسة الخصوصية | RUN Safety"
+  },
+  {
+   "key": "pv_head",
+   "en": "Privacy policy",
+   "ar": "سياسة الخصوصية"
+  },
+  {
+   "key": "lg_updated",
+   "en": "Last updated",
+   "ar": "آخر تحديث"
+  },
+  {
+   "key": "hm_people_h",
+   "en": "Made by real hands",
+   "ar": "صُنعت بأيدٍ حقيقية"
+  },
+  {
+   "key": "hm_people_p",
+   "en": "Every pair goes through our workers' hands in Kanpur and is checked before it is packed.",
+   "ar": "كل زوج يمر بأيدي عمّالنا في كانبور ويُفحص قبل تغليفه."
+  },
+  {
+   "key": "hm_stock_h",
+   "en": "Packed in RUN boxes, waiting in Ajman",
+   "ar": "معبأة في علب RUN وجاهزة في عجمان"
+  },
+  {
+   "key": "hm_stock_p",
+   "en": "Containers of boxed shoes come to our store in Ajman, so most orders reach you in 2–3 days.",
+   "ar": "تصل حاويات الأحذية المعبأة إلى مخزننا في عجمان، لذلك تصلك معظم الطلبات خلال 2–3 أيام."
+  }
+ ]
+}

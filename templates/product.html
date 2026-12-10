@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% from "parts.html" import price, item, wa_icon, slot, rung %}
+{% block main %}
+<div class="wrap">
+  <div class="crumbs no-print"><a href="{{ u('/') }}">{{ t('home') }}</a> / <a href="{{ u('/' ~ c.slug ~ '.html') }}">{{ L(c.name) }}</a> / {{ p.code or L(p.name) }}</div>
+  <section class="pdp">
+    <div class="gal">
+      {% if p.photos %}
+      <div class="main"><img src="{{ img(p,1,1400) }}" alt="{{ label(p) }}" width="1400" height="1400" fetchpriority="high"></div>
+      {% if p.photos|length > 1 %}<div class="thumbs no-print">{% for i in range(1, p.photos|length + 1) %}<button type="button" data-src="{{ img(p,i,1400) }}" aria-current="{{ 'true' if i == 1 else 'false' }}" aria-label="{{ i }} / {{ p.photos|length }}"><img src="{{ img(p,i,640) }}" alt="" loading="lazy"></button>{% endfor %}</div>{% endif %}
+      {% else %}
+      <div class="soon soon-big">{{ L(p.name) }}<small>{{ t('photos_soon') }}</small></div>
+      {% endif %}
+    </div>
+
+    <div class="buy on-paper">
+      {% if p.badge %}<span class="flag">{{ L(p.badge) }}</span>{% endif %}
+      {% if p.code %}<span class="code" dir="ltr">{{ p.code }}</span>{% endif %}
+      <h1>{{ L(p.name) }}</h1>
+      {% if site.draft and p.cat == 'safety-shoes' %}<div class="slot">{{ t('to_add') }}: {{ t('standard_line') }}</div>{% endif %}
+      {% if twin %}
+      <div class="twin no-print" role="group" aria-label="{{ t('ankle_height') }}">
+        {% if p.cut == 'high' %}<span>{{ t('high_x') }}</span><a href="{{ u('/products/' ~ twin.slug ~ '.html') }}">{{ t('low_x') }} · {{ twin.code }}</a>
+        {% else %}<a href="{{ u('/products/' ~ twin.slug ~ '.html') }}">{{ t('high_x') }} · {{ twin.code }}</a><span>{{ t('low_x') }}</span>{% endif %}
+      </div>
+      {% endif %}
+      <div class="price-row">{{ price(p, 'lg') }}<span class="note">{{ t('excl_vat') }}</span></div>
+      <p class="note">{{ t('vat_note') }} {{ t('bulk_note') }}.</p>
+      <p class="stock-pill">{{ t('in_stock') }}</p>
+      {% if p.explain %}<p class="explain">{{ L(p.explain) }}</p>{% endif %}
+      <ul class="feats">{% for f in L(p.features) %}<li>{{ f }}</li>{% endfor %}<li class="muted">{{ t('best_for') }}: {{ L(p.best_for) }}</li></ul>
+
+      <form class="order no-print" data-add data-slug="{{ p.slug }}">
+        <label for="qty">{{ t('qty') }} ({{ unit(p, 2) }}){% if p.unit == 'dozen' %}, 12 {{ t('unit_pairs') }} = 1 {{ t('unit_dozen') }}{% endif %}<input id="qty" name="qty" type="number" min="1" max="100000" inputmode="numeric" value="{{ default_qty }}"></label>
+        {% if p.cat in ['safety-shoes','workwear'] or p.slug in ['sgr-79','welding-coverall-navy','welding-coverall-royal-blue','safety-jacket'] %}
+        <label for="sizes">{{ t('sizes_label') }}<textarea id="sizes" name="sizes" maxlength="500" placeholder="{{ t('sizes_ph') }}"></textarea></label>
+        {% endif %}
+        {% if p.printable %}<label class="check"><input type="checkbox" name="logo"> {{ t('add_logo') }}</label>{% endif %}
+        {% if p.price %}{% set tot = default_qty * p.price %}<p class="sum" data-sum data-price="{{ p.price }}" aria-live="polite">{{ t('list_price') }}: {{ t('aed') }} {{ tot|money }} ({{ t('excl_vat') }}).{% if tot < site.min_order %} {{ t('add_more_pre') }} {{ t('aed') }} {{ (site.min_order - tot)|money }} {{ t('add_more_post') }}{% else %} {{ t('bulk_note') }}.{% endif %}</p>{% endif %}
+        <button class="btn btn-full btn-tag" type="submit">{{ t('add_to_order') }}</button>
+        <p class="added" data-added hidden>{{ t('added') }}. <a href="{{ u('/order.html') }}">{{ t('view_order') }}</a></p>
+        <a class="wa-alt" href="{{ wa(t('wa_quote_for') ~ ' ' ~ label(p) ~ '. ' ~ t('wa_qty') ~ ' ') }}">{{ wa_icon() }} {{ t('quick_wa') }}</a>
+      </form>
+      <button type="button" class="btn btn-line no-print" data-print>{{ t('spec_sheet') }}</button>
+    </div>
+  </section>
+
+  {% if ladder_row %}
+  <section class="block no-print">
+    <h2>{{ t('compare_grades') }}</h2>
+    <div class="ladder ladder-5">
+      {% for r in ladder_row %}{{ rung(r, show=p.cut or 'high', here=p.slug, outline=false) }}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="specs-docs">
+    <div class="block">
+      <h2>{{ t('specifications') }}</h2>
+      <table class="specs"><tbody>
+        {% for k, v in p.spec_rows %}
+          {% if v %}<tr><th scope="row">{{ t(SPEC_LABEL[k]) }}</th><td>{{ L(v) }}</td></tr>
+          {% elif site.draft %}<tr><th scope="row">{{ t(SPEC_LABEL[k]) }}</th><td class="tbc">{{ t('to_confirm') }}</td></tr>{% endif %}
+        {% endfor %}
+      </tbody></table>
+      <p class="note"><a href="{{ u('/standards.html') }}">{{ t('std_head') }}</a></p>
+    </div>
+    <div class="block">
+      <h2>{{ t('documents') }}</h2>
+      {% if site.draft %}<div class="docs">{{ slot(t('doc_sheet')) }}{{ slot(t('doc_cert')) }}</div>{% endif %}
+    </div>
+  </section>
+
+  {% if pairs %}
+  <section class="block no-print">
+    <h2>{{ t('pair_with') }}</h2>
+    <div class="grid">{% for q in pairs %}{{ item(q) }}{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+{% block after %}
+<div class="sticky-buy dark no-print">{{ price(p) }}<a class="btn" href="#qty">{{ t('order_now') }}</a></div>
+{% endblock %}

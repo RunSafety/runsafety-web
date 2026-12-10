@@ -1,0 +1,1366 @@
+{
+ "_note": "Everything editable about a product. Price = list price excl. VAT (AED); change it here and it changes everywhere (cards, product pages, kits, order totals).",
+ "products": [
+  {
+   "slug": "sgr-34",
+   "code": "SGR 34",
+   "price": 35,
+   "unit": "pair",
+   "badge": {
+    "en": "Best seller",
+    "ar": "الأكثر مبيعًا"
+   },
+   "name": {
+    "en": "Leather safety shoe, high ankle",
+    "ar": "حذاء سلامة جلد، رقبة مرتفعة"
+   },
+   "best_for": {
+    "en": "Daily site work",
+    "ar": "العمل اليومي في المواقع"
+   },
+   "compare": [
+    {
+     "k": {
+      "en": "Sole",
+      "ar": "النعل"
+     },
+     "v": {
+      "en": "Strong grip PU",
+      "ar": "PU قوي مانع للانزلاق"
+     }
+    },
+    {
+     "k": {
+      "en": "Leather",
+      "ar": "الجلد"
+     },
+     "v": {
+      "en": "Thick, textured",
+      "ar": "سميك ومحبّب"
+     }
+    }
+   ],
+   "features": {
+    "en": [
+     "Thick textured leather",
+     "Double stitching",
+     "Soft padding around the ankle",
+     "Strong grip PU sole"
+    ],
+    "ar": [
+     "جلد سميك محبّب",
+     "خياطة مزدوجة",
+     "تبطين ناعم حول الكاحل",
+     "نعل PU قوي مانع للانزلاق"
+    ]
+   },
+   "specs": {
+    "class": null,
+    "standard": null,
+    "toe": {
+     "en": "Steel, 200 J",
+     "ar": "فولاذ، 200 جول"
+    },
+    "midsole": {
+     "en": "Steel plate",
+     "ar": "صفيحة فولاذية"
+    },
+    "upper": {
+     "en": "Split leather, 1.8–2.0 mm",
+     "ar": "جلد مشقوق، 1.8–2.0 مم"
+    },
+    "sole": {
+     "en": "PU, one layer",
+     "ar": "PU، طبقة واحدة"
+    },
+    "cut": {
+     "en": "High ankle",
+     "ar": "رقبة مرتفعة"
+    },
+    "sizes": {
+     "en": "39 to 46",
+     "ar": "من 39 إلى 46"
+    },
+    "guarantee": {
+     "en": "6 months",
+     "ar": "6 أشهر"
+    },
+    "pack": {
+     "en": "10 pairs in a carton",
+     "ar": "10 أزواج في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    },
+    "weight": {
+     "en": "About 1.3 kg",
+     "ar": "حوالي 1.3 كغ"
+    }
+   },
+   "explain": null
+  },
+  {
+   "slug": "smb-48",
+   "code": "SMB 48",
+   "price": 35,
+   "unit": "pair",
+   "badge": {
+    "en": "Best seller",
+    "ar": "الأكثر مبيعًا"
+   },
+   "name": {
+    "en": "Leather safety shoe, low ankle",
+    "ar": "حذاء سلامة جلد، رقبة منخفضة"
+   },
+   "best_for": {
+    "en": "Daily site work",
+    "ar": "العمل اليومي في المواقع"
+   },
+   "compare": [
+    {
+     "k": {
+      "en": "Sole",
+      "ar": "النعل"
+     },
+     "v": {
+      "en": "Strong grip PU",
+      "ar": "PU قوي مانع للانزلاق"
+     }
+    },
+    {
+     "k": {
+      "en": "Leather",
+      "ar": "الجلد"
+     },
+     "v": {
+      "en": "Thick, textured",
+      "ar": "سميك ومحبّب"
+     }
+    }
+   ],
+   "features": {
+    "en": [
+     "Same as SGR 34, low ankle",
+     "Thick textured leather",
+     "Double stitching",
+     "PU sole"
+    ],
+    "ar": [
+     "مثل SGR 34 برقبة منخفضة",
+     "جلد سميك محبّب",
+     "خياطة مزدوجة",
+     "نعل PU"
+    ]
+   },
+   "specs": {
+    "class": null,
+    "standard": null,
+    "toe": {
+     "en": "Steel, 200 J",
+     "ar": "فولاذ، 200 جول"
+    },
+    "midsole": {
+     "en": "Steel plate",
+     "ar": "صفيحة فولاذية"
+    },
+    "upper": {
+     "en": "Split leather, 1.8–2.0 mm",
+     "ar": "جلد مشقوق، 1.8–2.0 مم"
+    },
+    "sole": {
+     "en": "PU, one layer",
+     "ar": "PU، طبقة واحدة"
+    },
+    "cut": {
+     "en": "Low ankle",
+     "ar": "رقبة منخفضة"
+    },
+    "sizes": {
+     "en": "39 to 46",
+     "ar": "من 39 إلى 46"
+    },
+    "guarantee": {
+     "en": "6 months",
+     "ar": "6 أشهر"
+    },
+    "pack": {
+     "en": "10 pairs in a carton",
+     "ar": "10 أزواج في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    }
+   },
+   "explain": null
+  },
+  {
+   "slug": "srf-666",
+   "code": "SRF 666",
+   "price": 45,
+   "unit": "pair",
+   "badge": {
+    "en": "Best quality",
+    "ar": "الأعلى جودة"
+   },
+   "name": {
+    "en": "Best-quality safety shoe, high ankle",
+    "ar": "حذاء سلامة عالي الجودة، رقبة مرتفعة"
+   },
+   "best_for": {
+    "en": "Heavy work, long hours",
+    "ar": "الأعمال الشاقة والساعات الطويلة"
+   },
+   "compare": [
+    {
+     "k": {
+      "en": "Sole",
+      "ar": "النعل"
+     },
+     "v": {
+      "en": "Double-density",
+      "ar": "مزدوج الكثافة"
+     }
+    },
+    {
+     "k": {
+      "en": "Leather",
+      "ar": "الجلد"
+     },
+     "v": {
+      "en": "Best quality",
+      "ar": "عالي الجودة"
+     }
+    }
+   ],
+   "explain": {
+    "en": "Double-density sole: soft inside for comfort, hard outside so it lasts longer.",
+    "ar": "نعل مزدوج الكثافة: لين من الداخل للراحة، وصلب من الخارج ليدوم أطول."
+   },
+   "features": {
+    "en": [
+     "Double-density sole",
+     "Best-quality leather",
+     "Grey side panel, red stitching",
+     "Soft padding around the ankle"
+    ],
+    "ar": [
+     "نعل مزدوج الكثافة",
+     "جلد عالي الجودة",
+     "جانب رمادي وخياطة حمراء",
+     "تبطين ناعم حول الكاحل"
+    ]
+   },
+   "specs": {
+    "class": null,
+    "standard": null,
+    "toe": {
+     "en": "Steel, 200 J",
+     "ar": "فولاذ، 200 جول"
+    },
+    "midsole": {
+     "en": "Steel plate",
+     "ar": "صفيحة فولاذية"
+    },
+    "upper": {
+     "en": "Grain leather, 1.8–2.0 mm (our best)",
+     "ar": "جلد حبيبي، 1.8–2.0 مم (الأفضل لدينا)"
+    },
+    "sole": {
+     "en": "PU, two layers (soft inside, hard outside)",
+     "ar": "PU، طبقتان (ناعمة من الداخل وصلبة من الخارج)"
+    },
+    "cut": {
+     "en": "High ankle",
+     "ar": "رقبة مرتفعة"
+    },
+    "sizes": {
+     "en": "39 to 46",
+     "ar": "من 39 إلى 46"
+    },
+    "guarantee": {
+     "en": "6 months",
+     "ar": "6 أشهر"
+    },
+    "pack": {
+     "en": "10 pairs in a carton",
+     "ar": "10 أزواج في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    },
+    "weight": {
+     "en": "About 1.3 kg",
+     "ar": "حوالي 1.3 كغ"
+    }
+   }
+  },
+  {
+   "slug": "srf-692",
+   "code": "SRF 692",
+   "price": 45,
+   "unit": "pair",
+   "badge": {
+    "en": "Best quality",
+    "ar": "الأعلى جودة"
+   },
+   "name": {
+    "en": "Best-quality safety shoe, low ankle",
+    "ar": "حذاء سلامة عالي الجودة، رقبة منخفضة"
+   },
+   "best_for": {
+    "en": "Heavy work, long hours",
+    "ar": "الأعمال الشاقة والساعات الطويلة"
+   },
+   "compare": [
+    {
+     "k": {
+      "en": "Sole",
+      "ar": "النعل"
+     },
+     "v": {
+      "en": "Double-density",
+      "ar": "مزدوج الكثافة"
+     }
+    },
+    {
+     "k": {
+      "en": "Leather",
+      "ar": "الجلد"
+     },
+     "v": {
+      "en": "Best quality",
+      "ar": "عالي الجودة"
+     }
+    }
+   ],
+   "explain": {
+    "en": "Double-density sole: soft inside for comfort, hard outside so it lasts longer.",
+    "ar": "نعل مزدوج الكثافة: لين من الداخل للراحة، وصلب من الخارج ليدوم أطول."
+   },
+   "features": {
+    "en": [
+     "Same as SRF 666, low ankle",
+     "Double-density sole",
+     "Best-quality leather",
+     "Red stitching"
+    ],
+    "ar": [
+     "مثل SRF 666 برقبة منخفضة",
+     "نعل مزدوج الكثافة",
+     "جلد عالي الجودة",
+     "خياطة حمراء"
+    ]
+   },
+   "specs": {
+    "class": null,
+    "standard": null,
+    "toe": {
+     "en": "Steel, 200 J",
+     "ar": "فولاذ، 200 جول"
+    },
+    "midsole": {
+     "en": "Steel plate",
+     "ar": "صفيحة فولاذية"
+    },
+    "upper": {
+     "en": "Grain leather, 1.8–2.0 mm (our best)",
+     "ar": "جلد حبيبي، 1.8–2.0 مم (الأفضل لدينا)"
+    },
+    "sole": {
+     "en": "PU, two layers (soft inside, hard outside)",
+     "ar": "PU، طبقتان (ناعمة من الداخل وصلبة من الخارج)"
+    },
+    "cut": {
+     "en": "Low ankle",
+     "ar": "رقبة منخفضة"
+    },
+    "sizes": {
+     "en": "39 to 46",
+     "ar": "من 39 إلى 46"
+    },
+    "guarantee": {
+     "en": "6 months",
+     "ar": "6 أشهر"
+    },
+    "pack": {
+     "en": "10 pairs in a carton",
+     "ar": "10 أزواج في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    },
+    "weight": {
+     "en": "About 1.2 kg",
+     "ar": "حوالي 1.2 كغ"
+    }
+   }
+  },
+  {
+   "slug": "sbf",
+   "code": "SBF",
+   "price": 42,
+   "unit": "pair",
+   "badge": null,
+   "name": {
+    "en": "Red safety shoe, high ankle",
+    "ar": "حذاء سلامة أحمر، رقبة مرتفعة"
+   },
+   "best_for": {
+    "en": "A red look",
+    "ar": "مظهر باللون الأحمر"
+   },
+   "compare": [
+    {
+     "k": {
+      "en": "Sole",
+      "ar": "النعل"
+     },
+     "v": {
+      "en": "Red PU, two layers",
+      "ar": "PU أحمر، طبقتان"
+     }
+    },
+    {
+     "k": {
+      "en": "Leather",
+      "ar": "الجلد"
+     },
+     "v": {
+      "en": "Standard",
+      "ar": "عادي"
+     }
+    }
+   ],
+   "features": {
+    "en": [
+     "High ankle",
+     "Red padding and lining",
+     "Red stitching",
+     "Full red sole"
+    ],
+    "ar": [
+     "رقبة مرتفعة",
+     "تبطين وبطانة حمراء",
+     "خياطة حمراء",
+     "نعل أحمر بالكامل"
+    ]
+   },
+   "specs": {
+    "class": null,
+    "standard": null,
+    "toe": {
+     "en": "Steel, 200 J",
+     "ar": "فولاذ، 200 جول"
+    },
+    "midsole": {
+     "en": "Steel plate",
+     "ar": "صفيحة فولاذية"
+    },
+    "upper": {
+     "en": "Split leather, 1.8–2.0 mm",
+     "ar": "جلد مشقوق، 1.8–2.0 مم"
+    },
+    "sole": {
+     "en": "PU, two layers (soft inside, hard outside)",
+     "ar": "PU، طبقتان (ناعمة من الداخل وصلبة من الخارج)"
+    },
+    "cut": {
+     "en": "High ankle",
+     "ar": "رقبة مرتفعة"
+    },
+    "sizes": {
+     "en": "39 to 46",
+     "ar": "من 39 إلى 46"
+    },
+    "guarantee": {
+     "en": "6 months",
+     "ar": "6 أشهر"
+    },
+    "pack": {
+     "en": "10 pairs in a carton",
+     "ar": "10 أزواج في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    },
+    "weight": {
+     "en": "About 1.3 kg",
+     "ar": "حوالي 1.3 كغ"
+    }
+   },
+   "explain": null
+  },
+  {
+   "slug": "ssr-23",
+   "code": "SSR 23",
+   "price": 30,
+   "unit": "pair",
+   "badge": null,
+   "name": {
+    "en": "Classic safety shoe, high ankle",
+    "ar": "حذاء سلامة كلاسيكي، رقبة مرتفعة"
+   },
+   "best_for": {
+    "en": "Big teams, lower budget",
+    "ar": "الفرق الكبيرة بميزانية أقل"
+   },
+   "compare": [
+    {
+     "k": {
+      "en": "Sole",
+      "ar": "النعل"
+     },
+     "v": {
+      "en": "PVC",
+      "ar": "PVC"
+     }
+    },
+    {
+     "k": {
+      "en": "Leather",
+      "ar": "الجلد"
+     },
+     "v": {
+      "en": "Synthetic, textured",
+      "ar": "صناعي محبّب"
+     }
+    }
+   ],
+   "features": {
+    "en": [
+     "Textured synthetic leather",
+     "White stitching",
+     "Soft padding around the ankle",
+     "PVC sole"
+    ],
+    "ar": [
+     "جلد صناعي محبّب",
+     "خياطة بيضاء",
+     "تبطين ناعم حول الكاحل",
+     "نعل PVC"
+    ]
+   },
+   "specs": {
+    "class": null,
+    "standard": null,
+    "toe": {
+     "en": "Steel, 200 J",
+     "ar": "فولاذ، 200 جول"
+    },
+    "midsole": {
+     "en": "Steel plate",
+     "ar": "صفيحة فولاذية"
+    },
+    "upper": {
+     "en": "Synthetic leather, 1.8–2.0 mm",
+     "ar": "جلد صناعي، 1.8–2.0 مم"
+    },
+    "sole": {
+     "en": "PVC",
+     "ar": "PVC"
+    },
+    "cut": {
+     "en": "High ankle",
+     "ar": "رقبة مرتفعة"
+    },
+    "sizes": {
+     "en": "39 to 46",
+     "ar": "من 39 إلى 46"
+    },
+    "guarantee": null,
+    "pack": {
+     "en": "10 pairs in a carton",
+     "ar": "10 أزواج في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    },
+    "weight": {
+     "en": "About 1.2 kg",
+     "ar": "حوالي 1.2 كغ"
+    }
+   },
+   "explain": null
+  },
+  {
+   "slug": "ssr-22",
+   "code": "SSR 22",
+   "price": 30,
+   "unit": "pair",
+   "badge": null,
+   "name": {
+    "en": "Classic safety shoe, low ankle",
+    "ar": "حذاء سلامة كلاسيكي، رقبة منخفضة"
+   },
+   "best_for": {
+    "en": "Big teams, lower budget",
+    "ar": "الفرق الكبيرة بميزانية أقل"
+   },
+   "compare": [
+    {
+     "k": {
+      "en": "Sole",
+      "ar": "النعل"
+     },
+     "v": {
+      "en": "PVC",
+      "ar": "PVC"
+     }
+    },
+    {
+     "k": {
+      "en": "Leather",
+      "ar": "الجلد"
+     },
+     "v": {
+      "en": "Synthetic, textured",
+      "ar": "صناعي محبّب"
+     }
+    }
+   ],
+   "features": {
+    "en": [
+     "Same as SSR 23, low ankle",
+     "Textured synthetic leather",
+     "White stitching",
+     "PVC sole"
+    ],
+    "ar": [
+     "مثل SSR 23 برقبة منخفضة",
+     "جلد صناعي محبّب",
+     "خياطة بيضاء",
+     "نعل PVC"
+    ]
+   },
+   "specs": {
+    "class": null,
+    "standard": null,
+    "toe": {
+     "en": "Steel, 200 J",
+     "ar": "فولاذ، 200 جول"
+    },
+    "midsole": {
+     "en": "Steel plate",
+     "ar": "صفيحة فولاذية"
+    },
+    "upper": {
+     "en": "Synthetic leather, 1.8–2.0 mm",
+     "ar": "جلد صناعي، 1.8–2.0 مم"
+    },
+    "sole": {
+     "en": "PVC",
+     "ar": "PVC"
+    },
+    "cut": {
+     "en": "Low ankle",
+     "ar": "رقبة منخفضة"
+    },
+    "sizes": {
+     "en": "39 to 46",
+     "ar": "من 39 إلى 46"
+    },
+    "guarantee": null,
+    "pack": {
+     "en": "10 pairs in a carton",
+     "ar": "10 أزواج في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    },
+    "weight": {
+     "en": "About 1.2 kg",
+     "ar": "حوالي 1.2 كغ"
+    }
+   },
+   "explain": null
+  },
+  {
+   "slug": "sgb",
+   "code": "SGB",
+   "price": 45,
+   "unit": "pair",
+   "badge": null,
+   "name": {
+    "en": "Sport safety shoe",
+    "ar": "حذاء سلامة رياضي"
+   },
+   "best_for": {
+    "en": "Warehouses and light work",
+    "ar": "المستودعات والأعمال الخفيفة"
+   },
+   "compare": [],
+   "features": {
+    "en": [
+     "Light mesh upper",
+     "Laces",
+     "Grey PU sole"
+    ],
+    "ar": [
+     "جزء علوي شبكي خفيف",
+     "برباط",
+     "نعل PU رمادي"
+    ]
+   },
+   "specs": {
+    "class": null,
+    "standard": null,
+    "toe": {
+     "en": "Steel, 200 J",
+     "ar": "فولاذ، 200 جول"
+    },
+    "midsole": {
+     "en": "No steel plate",
+     "ar": "بدون صفيحة فولاذية"
+    },
+    "upper": {
+     "en": "Light fabric",
+     "ar": "قماش خفيف"
+    },
+    "sole": {
+     "en": "PU, two layers (soft inside, hard outside)",
+     "ar": "PU، طبقتان (ناعمة من الداخل وصلبة من الخارج)"
+    },
+    "cut": {
+     "en": "Low ankle",
+     "ar": "رقبة منخفضة"
+    },
+    "sizes": {
+     "en": "39 to 46",
+     "ar": "من 39 إلى 46"
+    },
+    "guarantee": {
+     "en": "6 months",
+     "ar": "6 أشهر"
+    },
+    "pack": {
+     "en": "10 pairs in a carton",
+     "ar": "10 أزواج في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    },
+    "weight": {
+     "en": "About 1.3 kg",
+     "ar": "حوالي 1.3 كغ"
+    }
+   },
+   "explain": null
+  },
+  {
+   "slug": "smb",
+   "code": "SMB",
+   "price": 45,
+   "unit": "pair",
+   "badge": null,
+   "name": {
+    "en": "Sport safety shoe, khaki",
+    "ar": "حذاء سلامة رياضي، كاكي"
+   },
+   "best_for": {
+    "en": "Warehouses and light work",
+    "ar": "المستودعات والأعمال الخفيفة"
+   },
+   "compare": [],
+   "features": {
+    "en": [
+     "Light mesh upper",
+     "Khaki colour details",
+     "Laces",
+     "Grey PU sole"
+    ],
+    "ar": [
+     "جزء علوي شبكي خفيف",
+     "تفاصيل بلون الكاكي",
+     "برباط",
+     "نعل PU رمادي"
+    ]
+   },
+   "specs": {
+    "class": null,
+    "standard": null,
+    "toe": {
+     "en": "Steel, 200 J",
+     "ar": "فولاذ، 200 جول"
+    },
+    "midsole": {
+     "en": "No steel plate",
+     "ar": "بدون صفيحة فولاذية"
+    },
+    "upper": {
+     "en": "Light fabric",
+     "ar": "قماش خفيف"
+    },
+    "sole": {
+     "en": "PU, two layers (soft inside, hard outside)",
+     "ar": "PU، طبقتان (ناعمة من الداخل وصلبة من الخارج)"
+    },
+    "cut": {
+     "en": "Low ankle",
+     "ar": "رقبة منخفضة"
+    },
+    "sizes": {
+     "en": "39 to 46",
+     "ar": "من 39 إلى 46"
+    },
+    "guarantee": {
+     "en": "6 months",
+     "ar": "6 أشهر"
+    },
+    "pack": {
+     "en": "10 pairs in a carton",
+     "ar": "10 أزواج في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    },
+    "weight": {
+     "en": "About 1.3 kg",
+     "ar": "حوالي 1.3 كغ"
+    }
+   },
+   "explain": null
+  },
+  {
+   "slug": "sgr-79",
+   "code": "SGR 79",
+   "price": 55,
+   "unit": "pair",
+   "badge": null,
+   "name": {
+    "en": "Welding safety boot (no laces)",
+    "ar": "حذاء سلامة للحام (بدون رباط)"
+   },
+   "best_for": {
+    "en": "Welding and hot work",
+    "ar": "اللحام والأعمال الساخنة"
+   },
+   "compare": [
+    {
+     "k": {
+      "en": "Sole",
+      "ar": "النعل"
+     },
+     "v": {
+      "en": "Same as SRF 666",
+      "ar": "نفس نعل SRF 666"
+     }
+    },
+    {
+     "k": {
+      "en": "Leather",
+      "ar": "الجلد"
+     },
+     "v": {
+      "en": "Leather",
+      "ar": "جلد"
+     }
+    }
+   ],
+   "features": {
+    "en": [
+     "No laces, easy to put on",
+     "Two pull loops",
+     "Leather",
+     "Same sole as SRF 666"
+    ],
+    "ar": [
+     "بدون رباط وسهل اللبس",
+     "عروتان للسحب",
+     "جلد",
+     "نفس نعل SRF 666"
+    ]
+   },
+   "specs": {
+    "class": null,
+    "standard": null,
+    "toe": {
+     "en": "Steel, 200 J",
+     "ar": "فولاذ، 200 جول"
+    },
+    "midsole": {
+     "en": "Steel plate",
+     "ar": "صفيحة فولاذية"
+    },
+    "upper": {
+     "en": "Split leather, 1.8–2.0 mm",
+     "ar": "جلد مشقوق، 1.8–2.0 مم"
+    },
+    "sole": {
+     "en": "PU, two layers (soft inside, hard outside)",
+     "ar": "PU، طبقتان (ناعمة من الداخل وصلبة من الخارج)"
+    },
+    "cut": {
+     "en": "High, no laces",
+     "ar": "مرتفع، بدون رباط"
+    },
+    "sizes": {
+     "en": "39 to 46",
+     "ar": "من 39 إلى 46"
+    },
+    "guarantee": {
+     "en": "6 months",
+     "ar": "6 أشهر"
+    },
+    "pack": {
+     "en": "10 pairs in a carton",
+     "ar": "10 أزواج في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    },
+    "weight": {
+     "en": "About 1.1 kg",
+     "ar": "حوالي 1.1 كغ"
+    }
+   },
+   "explain": null
+  },
+  {
+   "slug": "srd-66",
+   "code": "SRD 66",
+   "price": 25,
+   "unit": "piece",
+   "badge": null,
+   "name": {
+    "en": "Royal-blue coverall",
+    "ar": "أفرول أزرق ملكي"
+   },
+   "best_for": {
+    "en": "All site workers",
+    "ar": "جميع عمال المواقع"
+   },
+   "features": {
+    "en": [
+     "One-piece coverall",
+     "Royal blue",
+     "8 pockets, on the chest and legs"
+    ],
+    "ar": [
+     "أفرول قطعة واحدة",
+     "أزرق ملكي",
+     "8 جيوب على الصدر والساقين"
+    ]
+   },
+   "specs": {
+    "fabric": {
+     "en": "Cotton twill, 180 GSM",
+     "ar": "قطن تويل، 180 غرام"
+    },
+    "sizes": {
+     "en": "S to 5XL",
+     "ar": "من S إلى 5XL"
+    },
+    "colours": {
+     "en": "Royal blue",
+     "ar": "أزرق ملكي"
+    },
+    "pack": {
+     "en": "25 pieces in a carton",
+     "ar": "25 قطعة في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    }
+   },
+   "explain": null,
+   "compare": []
+  },
+  {
+   "slug": "srd-67",
+   "code": "SRD 67",
+   "price": 25,
+   "unit": "set",
+   "badge": null,
+   "name": {
+    "en": "Royal-blue pant & shirt set",
+    "ar": "طقم قميص وبنطلون أزرق ملكي"
+   },
+   "best_for": {
+    "en": "All site workers",
+    "ar": "جميع عمال المواقع"
+   },
+   "features": {
+    "en": [
+     "Shirt and trousers",
+     "Royal blue",
+     "Button front",
+     "5 pockets"
+    ],
+    "ar": [
+     "قميص وبنطلون",
+     "أزرق ملكي",
+     "أزرار أمامية",
+     "5 جيوب"
+    ]
+   },
+   "specs": {
+    "fabric": {
+     "en": "Cotton twill, 180 GSM",
+     "ar": "قطن تويل، 180 غرام"
+    },
+    "sizes": {
+     "en": "S to 5XL",
+     "ar": "من S إلى 5XL"
+    },
+    "colours": {
+     "en": "Royal blue",
+     "ar": "أزرق ملكي"
+    },
+    "pack": {
+     "en": "25 pieces in a carton",
+     "ar": "25 قطعة في الكرتون"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    }
+   },
+   "explain": null,
+   "compare": []
+  },
+  {
+   "slug": "hd-pant-shirt",
+   "code": "HD",
+   "price": 30,
+   "unit": "set",
+   "badge": null,
+   "name": {
+    "en": "Light-blue pant & shirt set",
+    "ar": "طقم قميص وبنطلون أزرق فاتح"
+   },
+   "best_for": {
+    "en": "Supervisors and technicians",
+    "ar": "المشرفون والفنيون"
+   },
+   "features": {
+    "en": [
+     "Shirt and trousers",
+     "Light blue",
+     "Metal buttons",
+     "Chest pocket"
+    ],
+    "ar": [
+     "قميص وبنطلون",
+     "أزرق فاتح",
+     "أزرار معدنية",
+     "جيب على الصدر"
+    ]
+   },
+   "specs": {
+    "fabric": null,
+    "sizes": null,
+    "colours": {
+     "en": "Light blue",
+     "ar": "أزرق فاتح"
+    }
+   },
+   "explain": null,
+   "compare": []
+  },
+  {
+   "slug": "welding-coverall-royal-blue",
+   "code": "RB",
+   "price": 45,
+   "unit": "piece",
+   "badge": null,
+   "name": {
+    "en": "Welding coverall, royal blue",
+    "ar": "أفرول لحام أزرق ملكي"
+   },
+   "best_for": {
+    "en": "Welders and workshops",
+    "ar": "عمال اللحام والورش"
+   },
+   "features": {
+    "en": [
+     "One-piece coverall",
+     "Reflective tape on arms, legs and shoulders",
+     "8 pockets",
+     "Royal blue"
+    ],
+    "ar": [
+     "أفرول قطعة واحدة",
+     "شرائط عاكسة على الذراعين والساقين والكتفين",
+     "8 جيوب",
+     "أزرق ملكي"
+    ]
+   },
+   "specs": {
+    "fabric": {
+     "en": "Cotton, 270 GSM, with reflective tape",
+     "ar": "قطن، 270 غرام، مع شريط عاكس"
+    },
+    "sizes": {
+     "en": "S to 5XL",
+     "ar": "من S إلى 5XL"
+    },
+    "colours": {
+     "en": "Royal blue",
+     "ar": "أزرق ملكي"
+    },
+    "pack": {
+     "en": "20 pieces in a carton",
+     "ar": "20 قطعة في الكرتون"
+    },
+    "origin": {
+     "en": "Pakistan",
+     "ar": "باكستان"
+    }
+   },
+   "explain": null,
+   "compare": []
+  },
+  {
+   "slug": "welding-coverall-navy",
+   "code": "",
+   "price": 45,
+   "unit": "piece",
+   "badge": null,
+   "name": {
+    "en": "Welding coverall, navy",
+    "ar": "أفرول لحام كحلي"
+   },
+   "best_for": {
+    "en": "Welders and workshops",
+    "ar": "عمال اللحام والورش"
+   },
+   "features": {
+    "en": [
+     "One-piece coverall",
+     "Reflective tape on arms, legs and shoulders",
+     "Phone-sized pockets",
+     "Navy"
+    ],
+    "ar": [
+     "أفرول قطعة واحدة",
+     "شرائط عاكسة على الذراعين والساقين والكتفين",
+     "جيوب بحجم الهاتف",
+     "كحلي"
+    ]
+   },
+   "specs": {
+    "fabric": {
+     "en": "Cotton, 270 GSM, with reflective tape",
+     "ar": "قطن، 270 غرام، مع شريط عاكس"
+    },
+    "sizes": {
+     "en": "S to 5XL",
+     "ar": "من S إلى 5XL"
+    },
+    "colours": {
+     "en": "Navy",
+     "ar": "كحلي"
+    },
+    "pack": {
+     "en": "20 pieces in a carton",
+     "ar": "20 قطعة في الكرتون"
+    },
+    "origin": {
+     "en": "Pakistan",
+     "ar": "باكستان"
+    }
+   },
+   "explain": null,
+   "compare": []
+  },
+  {
+   "slug": "welding-gloves",
+   "code": "",
+   "price": 120,
+   "unit": "dozen",
+   "badge": null,
+   "name": {
+    "en": "Welding gloves",
+    "ar": "قفازات لحام"
+   },
+   "best_for": {
+    "en": "Welders",
+    "ar": "عمال اللحام"
+   },
+   "features": {
+    "en": [
+     "Red or yellow leather",
+     "Plain, double palm or hockey palm",
+     "Sold by the dozen pairs"
+    ],
+    "ar": [
+     "جلد أحمر أو أصفر",
+     "عادي، أو كف مزدوج، أو كف مقوّى",
+     "تُباع بالدزينة (12 زوجًا)"
+    ]
+   },
+   "specs": {
+    "material": {
+     "en": "Split cowhide leather",
+     "ar": "جلد بقري مشقوق"
+    },
+    "colours": {
+     "en": "Red, yellow, red with yellow palm, yellow with red palm",
+     "ar": "أحمر، أصفر، أحمر بكف أصفر، أصفر بكف أحمر"
+    },
+    "length": null
+   },
+   "explain": null,
+   "compare": []
+  },
+  {
+   "slug": "safety-jacket",
+   "code": "ORB",
+   "price": 5,
+   "unit": "piece",
+   "badge": null,
+   "name": {
+    "en": "Safety jacket",
+    "ar": "سترة سلامة"
+   },
+   "best_for": {
+    "en": "Every person on site",
+    "ar": "كل شخص في الموقع"
+   },
+   "features": {
+    "en": [
+     "Bright green, easy to see",
+     "Reflective tape on the front and back",
+     "Light polyester, 113 GSM",
+     "Sizes S to 5XL"
+    ],
+    "ar": [
+     "أخضر فاتح، سهل الرؤية",
+     "شريط عاكس على الأمام والخلف",
+     "بوليستر خفيف، 113 غرام",
+     "المقاسات من S إلى 5XL"
+    ]
+   },
+   "specs": {
+    "colours": {
+     "en": "Green",
+     "ar": "أخضر"
+    },
+    "sizes": {
+     "en": "S to 5XL",
+     "ar": "من S إلى 5XL"
+    },
+    "pack": {
+     "en": "100 pieces in a carton",
+     "ar": "100 قطعة في الكرتون"
+    },
+    "origin": {
+     "en": "China",
+     "ar": "الصين"
+    },
+    "fabric": {
+     "en": "Polyester, 113 GSM, with reflective tape",
+     "ar": "بوليستر، 113 غرام، مع شريط عاكس"
+    }
+   },
+   "explain": null,
+   "compare": []
+  },
+  {
+   "slug": "safety-goggles",
+   "code": "",
+   "price": 3,
+   "unit": "piece",
+   "badge": null,
+   "name": {
+    "en": "Safety goggles",
+    "ar": "نظارات سلامة"
+   },
+   "best_for": {
+    "en": "Grinding, cutting, dusty sites",
+    "ar": "أعمال التجليخ والقص والمواقع المغبرة"
+   },
+   "features": {
+    "en": [
+     "Clear or dark lens",
+     "Our own RUN goggles: SRG392 clear, SRG391 dark",
+     "Light and flexible"
+    ],
+    "ar": [
+     "عدسة شفافة أو داكنة",
+     "نظاراتنا RUN: ‏SRG392 شفافة و SRG391 داكنة",
+     "خفيفة ومرنة"
+    ]
+   },
+   "specs": {
+    "lens": {
+     "en": "SRG392 clear, SRG391 dark. Anti-scratch (EN 166)",
+     "ar": "SRG392 شفافة، SRG391 داكنة. مضادة للخدش (EN 166)"
+    },
+    "pack": {
+     "en": "20 pieces in a box",
+     "ar": "20 قطعة في العلبة"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    }
+   },
+   "explain": null,
+   "compare": []
+  },
+  {
+   "slug": "safety-helmet",
+   "code": "",
+   "price": null,
+   "unit": "piece",
+   "badge": null,
+   "name": {
+    "en": "Safety helmet",
+    "ar": "خوذة سلامة"
+   },
+   "best_for": {
+    "en": "Building sites, factories, warehouses",
+    "ar": "مواقع البناء والمصانع والمستودعات"
+   },
+   "features": {
+    "en": [
+     "Vaultex brand, we are a dealer",
+     "Six colours for each team",
+     "Soft 6-point inside, foam sweat band"
+    ],
+    "ar": [
+     "ماركة Vaultex، نحن وكلاء",
+     "ستة ألوان لكل فريق",
+     "بطانة داخلية بست نقاط وشريط إسفنجي للعرق"
+    ]
+   },
+   "specs": {
+    "material": {
+     "en": "Strong HDPE plastic",
+     "ar": "بلاستيك HDPE قوي"
+    },
+    "standard": {
+     "en": "EN 397, ANSI Z89.1",
+     "ar": "EN 397 و ANSI Z89.1"
+    },
+    "colours": {
+     "en": "Blue, white, yellow, red, green, orange",
+     "ar": "أزرق، أبيض، أصفر، أحمر، أخضر، برتقالي"
+    },
+    "sizes": {
+     "en": "51 to 62 cm (adjustable)",
+     "ar": "من 51 إلى 62 سم (قابل للضبط)"
+    },
+    "origin": {
+     "en": "India",
+     "ar": "الهند"
+    }
+   },
+   "explain": null,
+   "compare": [],
+   "brand": "Vaultex"
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% from "parts.html" import price, item, wa_icon, slot, kit_builder, mini, rail, tool_item, scene, rung, tool_icon, tools_block, bgband %}
+{# The 3D shoes of the stage below (static/3d). The first script only asks: can this browser run them? If yes, html.s3d lays the
+   stage out one screen tall from the first paint, so nothing jumps when the 3D shoe takes the photo's place. ?plain = photos only. #}
+{% block head %}
+<script>try{if('noModule' in HTMLScriptElement.prototype&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap')&&window.WebGLRenderingContext&&window.ResizeObserver&&!/[?&]plain(&|$)/.test(location.search))document.documentElement.classList.add('s3d')}catch(e){}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","/3d/js/shoe-builder.js":"/3d/js/shoe-builder.js?v={{ asset_v }}","/3d/shoes-look.js":"/3d/shoes-look.js?v={{ asset_v }}"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js":"sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28"}}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+{% endblock %}
+{% block scripts %}<script type="module" src="/3d/js/stage.js?v={{ asset_v }}"></script>{% endblock %}
+{% block main %}
+
+{# ===== 3D STAGE: the two hero shoes, part by part (static/3d/js/stage.js; words of the parts: content/shoe-parts.json).
+   Without 3D this is the photo hero: words, price tag, buttons and .stage-media. With 3D the canvas takes the photo's place. ===== #}
+<section class="stage" data-fable="hero-3d" aria-label="{{ t('featured_model') }}">
+  <canvas class="s3d-canvas" aria-hidden="true"></canvas>
+  <div class="wrap stage-in">
+    <div class="stage-copy">
+      <div class="stage-switch" role="group" aria-label="{{ t('featured_model') }}">
+        {% for h in heroes %}<button type="button" data-model="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ h.p.code }}</button>{% endfor %}
+      </div>
+      <div class="stage-texts">
+      {% for h in heroes %}
+      <div class="stage-text" data-model="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+        <p class="kicker">{{ t(h.k ~ '_kicker') }}</p>
+        <h1><span class="code" dir="ltr">{{ h.p.code }}</span>{{ t(h.k ~ '_head') }}</h1>
+        <p class="line">{{ t(h.k ~ '_line') }}</p>
+        <div class="price-row">{{ price(h.p, 'lg') }}<span class="note">{{ t('excl_vat') }} · {{ t('bulk_note') }}</span></div>
+        <div class="btn-row">
+          <a class="btn" href="{{ u('/products/' ~ h.p.slug ~ '.html') }}">{{ t('order_x') }} {{ h.p.code }}</a>
+          <a class="btn btn-line" href="{{ wa(t('wa_quote_for') ~ ' ' ~ label(h.p) ~ '. ' ~ t('wa_qty') ~ ' ') }}">{{ wa_icon() }} {{ t('cta_whatsapp') }}</a>
+        </div>
+      </div>
+      {% endfor %}
+      </div>
+    </div>
+    <div class="stage-media">
+      {% for h in heroes %}<img data-model="{{ loop.index0 }}" src="{{ img(h.p, 1, 1400) }}" alt="{{ label(h.p) }}" width="1400" height="1400"{% if loop.first %} fetchpriority="high"{% else %} hidden loading="lazy"{% endif %}>{% endfor %}
+    </div>
+  </div>
+  <svg class="s3d-lead" aria-hidden="true"><line></line><circle r="4"></circle></svg>
+  <div class="wrap s3d-ui">
+    <button type="button" class="s3d-skip" data-skip hidden>{{ t('s3d_skip') }}</button>
+    <p class="s3d-hint" data-hint hidden></p>
+    <div class="s3d-parts" data-parts hidden><ul data-parts-list aria-label="{{ t('s3d_parts') }}"></ul></div>
+    <div class="s3d-steps" data-steps hidden><button type="button" data-back>{{ t('s3d_back') }}</button><span data-step-label></span><button type="button" class="is-main" data-next>{{ t('s3d_next') }}</button></div>
+  </div>
+  <div class="s3d-card" data-card role="status" hidden><p class="s3d-card-name" data-card-name></p><p data-card-text></p></div>
+  <script type="application/json" id="s3d-data">{{ s3d }}</script>
+</section>
+
+{# ===== WHAT WE SELL: four equal doors, tools included. "From" prices are worked out from the price list in build.py. ===== #}
+<section class="sec sell" aria-labelledby="sell-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="sell-h">{{ t('sell_head') }}</h2><p>{{ t('sell_sub') }}</p></div>
+    <div class="sell-grid">
+      {% for c in sell %}<a class="sell-tile" href="{{ u('/' ~ c.slug ~ '.html') }}">
+        <div class="pic"><img src="{{ img(c.p, 1, 640) }}" alt="" width="640" height="640" loading="lazy"></div>
+        <h3>{{ c.name }}</h3><p>{{ c.line }}</p>
+        {% if c.from %}<span class="tag tag-sm"><span class="per">{{ t('from_price') }}</span><span class="cur">{{ t('aed') }}</span><span class="amt">{{ c.from|money }}</span></span>{% endif %}
+      </a>{% endfor %}
+      <a class="sell-tile sell-tools" href="{{ u('/tools.html') }}">
+        <div class="pic"><span class="tools-pic">{% for k in ['hand', 'dig', 'measure', 'power'] %}{{ tool_icon(k) }}{% endfor %}</span></div>
+        <h3>{{ t('nav_tools') }}</h3><p>{{ t('tools_line') }}</p>
+        <span class="tag tag-ask tag-sm"><span class="per">{{ t('price_ask') }}</span></span>
+      </a>
+    </div>
+    <div class="sample-row"><p>{{ t('sample_line') }}</p><a class="btn btn-line" href="{{ wa(t('sample_msg') ~ ' ') }}">{{ wa_icon() }} {{ t('sample_btn') }}</a></div>
+  </div>
+</section>
+
+{# ===== BOOT LADDER (layout: see MARKETING-PLAN.md, kept out of the public repo) ===== #}
+<section class="sec tint" id="choose">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ t('ladder_head') }}</h2><p>{{ t('ladder_sub') }}</p></div>
+    <p class="note ladder-note">{{ t('ladder_note') }}</p>
+    <div class="ladder ladder-5">
+      {% for r in ladder %}{{ rung(r) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ===== TOOLS: groups from content/tools.json ===== #}
+<section class="sec paper" id="tools" aria-labelledby="tools-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="tools-h">{{ t('tools_head') }}</h2><p>{{ t('tools_line') }} <a class="more" href="{{ u('/tools.html') }}">{{ t('see_all') }}</a></p></div>
+    {{ tools_block(tools) }}
+  </div>
+</section>
+
+{# ===== KIT BUILDER ===== #}
+<section class="sec dark">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ t('kit_head') }}</h2><p>{{ t('kit_sub') }}</p></div>
+    {{ kit_builder(compact=true) }}
+  </div>
+</section>
+
+{# ===== SAFETY STORY (Lenn-style chapters + work-day gauge). Drawings: scene() in parts.html, moved by motion.js. ===== #}
+<section class="story" data-story aria-labelledby="story-h">
+  <div class="wrap">
+    <p class="story-tag" id="story-h">{{ t('story_tag') }}</p>
+    <div class="story-in">
+      <div class="gauge" aria-hidden="true">
+        <span class="g-lbl">{{ t('story_gauge') }}</span>
+        <div class="g-scale"><i class="g-fill"></i><b class="g-mark"></b>
+          {% for n in [1,2,3,4] %}<span class="g-tick" style="--p:{{ (n - 1) / 3 }}">{{ t('st%d_k'|format(n)).replace('،', ',').split(',')[0] }}</span>{% endfor %}
+        </div>
+      </div>
+      <div class="chaps">
+        {% for n in [1,2,3,4] %}
+        <article class="chap" data-chap="{{ n }}">
+          <div class="chap-copy">
+            <p class="kicker">{{ t('st%d_k'|format(n)) }}</p>
+            <h2 data-reveal>{{ t('st%d_h'|format(n)) }}</h2>
+            <p>{{ t('st%d_t'|format(n)) }}</p>
+          </div>
+          <div class="chap-pic">
+            {% if n == 4 %}<div class="mini-two">{{ mini(by['sgr-34']) }}{{ mini(by['srf-666']) }}</div>
+            {% else %}{{ scene(['weak', 'strong', 'comfort'][n - 1]) }}{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===== RANGE: sideways strips ===== #}
+{% for r in rails %}
+{% call rail(r.id, r.head, r.line, r.more, []) %}{% for p in r.prods %}<div class="cell">{{ item(p) }}</div>{% endfor %}{% endcall %}
+{% endfor %}
+
+<section class="also-band"><div class="wrap"><p>{{ t('also_sell') }}</p><a class="btn" href="{{ wa() }}">{{ t('also_ask') }}</a></div></section>
+
+{# ===== FACTORY + TRUST: full-width factory photo behind the text (photo drops in from factory-photos/) ===== #}
+{% call bgband('stitching', 'bg-home') %}
+  <div class="bg-copy">
+    <p class="eyebrow">{{ t('fac_tag') }}</p>
+    <h2>{{ t('fac_head') }}</h2>
+    <p class="lead">{{ t('fac_line') }}</p>
+    <ul class="trust">
+      <li><b>{{ site.years_trading }}</b><span>{{ t('tr_years') }}</span></li>
+      <li><b>{{ site.brand_years }}</b><span>{{ t('tr_brand') }}</span></li>
+      <li><b dir="ltr">2–3</b><span>{{ t('tr_days') }}</span></li>
+      <li><b>3</b><span>{{ t('tr_steps') }}</span></li>
+    </ul>
+    <a class="btn btn-y" href="{{ u('/about.html') }}">{{ t('fac_more') }}</a>
+  </div>
+{% endcall %}
+
+{# ===== WHY ===== #}
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ t('why_head') }}</h2><p>{{ t('brand_line') }}</p></div>
+    <div class="reasons">
+      {% for r in site.reasons %}<article class="reason"><h3>{{ L(r.title) }}</h3><p>{{ L(r.text) }}</p></article>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ===== FACTORY: the workers (photo from factory-photos/) ===== #}
+{% call bgband('quality') %}
+  <div class="bg-copy"><p class="eyebrow">{{ t('fac_tag') }}</p><h2>{{ t('hm_people_h') }}</h2><p class="lead">{{ t('hm_people_p') }}</p></div>
+{% endcall %}
+
+{# ===== PRINTING ===== #}
+<section class="sec paper">
+  <div class="wrap print">
+    <div class="print-copy">
+      <span class="badge-live">{{ t('print_live') }}</span>
+      <h2>{{ t('print_head') }}</h2>
+      <p class="lead">{{ t('print_line') }}</p>
+      <div class="btn-row"><a class="btn" href="{{ wa(t('wa_logo') ~ ' ') }}">{{ wa_icon() }} {{ t('print_send') }}</a><a class="btn btn-line" href="{{ u('/printing.html') }}">{{ t('print_how') }}</a></div>
+      <span class="badge-wip">{{ t('print_wip') }}</span>
+    </div>
+    <div class="print-pic"><img src="{{ img(by['srd-66'],1,1400) }}" alt="{{ label(by['srd-66']) }}" loading="lazy"><span class="logo-spot">{{ t('your_logo') }}</span></div>
+  </div>
+</section>
+
+{# ===== STOCK: the boxes (photo from factory-photos/) ===== #}
+{% call bgband('packing') %}
+  <div class="bg-copy"><h2>{{ t('hm_stock_h') }}</h2><p class="lead">{{ t('hm_stock_p') }}</p><a class="btn btn-y" href="{{ u('/order.html') }}">{{ t('cta_quote') }}</a></div>
+{% endcall %}
+
+{# ===== TERMS ===== #}
+<section class="sec dark">
+  <div class="wrap terms">
+    <div class="terms-copy">
+      <h2>{{ t('terms_head') }}</h2>
+      <p>{{ t('terms_line') }}</p>
+      <a class="btn" href="{{ wa() }}">{{ wa_icon() }} {{ t('cta_whatsapp') }} <span dir="ltr">{{ site.whatsapp.shown }}</span></a>
+    </div>
+    <div class="terms-side">
+    <dl>
+      {% for r in live %}<div><dt>{{ t('t_delivery') }}</dt><dd>{{ L(r.delivery) }}</dd></div>{% endfor %}
+      <div><dt>{{ t('t_min') }}</dt><dd>{{ t('aed') }} {{ site.min_order|money }}, {{ t('t_min_v') }}</dd></div>
+      <div><dt>{{ t('t_vat') }}</dt><dd>{{ t('t_vat_v') }}</dd></div>
+      <div><dt>{{ t('t_stock') }}</dt><dd>{{ t('t_stock_v') }}</dd></div>
+      <div><dt>{{ t('t_printing') }}</dt><dd>{{ t('t_printing_v') }}</dd></div>
+    </dl>
+    <figure class="dmap-fig">
+      {{ dmap }}
+      <figcaption><span class="k k-live"></span>{{ t('map_live') }}{% if site.regions|rejectattr('live')|list %} <span class="k k-soon"></span>{{ t('map_soon') }}{% endif %}</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+{% if site.draft %}<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ t('certs_head') }}</h2><p>{{ t('certs_sub') }}</p></div>
+    {% if site.draft %}<div class="certs">{% for c in ['cert_1','cert_2','cert_3','cert_4'] %}<div class="slot">{{ t('to_add') }}:<br>{{ t(c) }}</div>{% endfor %}</div>{% endif %}
+  </div>
+</section>{% endif %}
+
+<section class="sec tint">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ t('contact_head') }}</h2><p>{{ t('contact_sub') }}</p></div>
+    {% include "contact_cards.html" %}
+  </div>
+</section>
+{% endblock %}

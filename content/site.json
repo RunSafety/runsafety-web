@@ -1,0 +1,261 @@
+{
+ "draft": false,
+ "domain": "https://runsafety.ae",
+ "brand": "RUN Safety",
+ "company": {
+  "en": "Sanaa",
+  "ar": "صنعاء"
+ },
+ "whatsapp": {
+  "number": "971503757978",
+  "shown": "+971 50 375 7978"
+ },
+ "order_endpoint": "",
+ "card_payment_link": "",
+ "ga4_id": "",
+ "firebase": {
+  "apiKey": "",
+  "authDomain": "",
+  "projectId": "",
+  "appId": ""
+ },
+ "phones": [
+  {
+   "label": {
+    "en": "Sales WhatsApp",
+    "ar": "واتساب المبيعات"
+   },
+   "shown": "+971 50 375 7978",
+   "tel": "+971503757978"
+  },
+  {
+   "label": {
+    "en": "Sales",
+    "ar": "المبيعات"
+   },
+   "shown": "+971 50 728 2725",
+   "tel": "+971507282725"
+  },
+  {
+   "label": {
+    "en": "Shop phone",
+    "ar": "هاتف المحل"
+   },
+   "shown": "",
+   "tel": ""
+  },
+  {
+   "label": {
+    "en": "Factory phone",
+    "ar": "هاتف المصنع"
+   },
+   "shown": "",
+   "tel": ""
+  },
+  {
+   "label": {
+    "en": "Accounts",
+    "ar": "الحسابات"
+   },
+   "shown": "",
+   "tel": ""
+  }
+ ],
+ "emails": [
+  {
+   "label": {
+    "en": "Sales & quotes",
+    "ar": "المبيعات وعروض الأسعار"
+   },
+   "address": "sanaa@runsafety.ae"
+  }
+ ],
+ "addresses": [
+  {
+   "label": {
+    "en": "Shop",
+    "ar": "المحل"
+   },
+   "lines": {
+    "en": "Al Lewara 1, near Ajman Bus Stop, Ajman, UAE",
+    "ar": "الليوارة 1، بالقرب من محطة حافلات عجمان، عجمان، الإمارات"
+   },
+   "map": "https://www.google.com/maps/search/?api=1&query=Al%20Lewara%20Ajman%20Bus%20Stop%20Ajman",
+   "hours": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "label": {
+    "en": "Factory",
+    "ar": "المصنع"
+   },
+   "lines": {
+    "en": "B/203, Pokharpur Jajmau, Kanpur 208010, India",
+    "ar": "B/203، بوخاربور جاجماو، كانبور 208010، الهند"
+   },
+   "map": "https://www.google.com/maps/search/?api=1&query=B/203%20Pokharpur%20Jajmau%20Kanpur%20208010%20India",
+   "hours": {
+    "en": "",
+    "ar": ""
+   }
+  }
+ ],
+ "years_trading": 11,
+ "brand_years": 3,
+ "min_order": 2000,
+ "vat_rate": 5,
+ "regions": [
+  {
+   "name": {
+    "en": "UAE",
+    "ar": "الإمارات"
+   },
+   "delivery": {
+    "en": "All seven emirates in 2–3 days",
+    "ar": "جميع الإمارات السبع خلال 2–3 أيام"
+   },
+   "live": true,
+   "areas": [
+    {
+     "en": "Abu Dhabi",
+     "ar": "أبوظبي"
+    },
+    {
+     "en": "Dubai",
+     "ar": "دبي"
+    },
+    {
+     "en": "Sharjah",
+     "ar": "الشارقة"
+    },
+    {
+     "en": "Ajman",
+     "ar": "عجمان"
+    },
+    {
+     "en": "Umm Al Quwain",
+     "ar": "أم القيوين"
+    },
+    {
+     "en": "Ras Al Khaimah",
+     "ar": "رأس الخيمة"
+    },
+    {
+     "en": "Fujairah",
+     "ar": "الفجيرة"
+    }
+   ],
+   "map": "AE"
+  },
+  {
+   "name": {
+    "en": "Oman",
+    "ar": "عُمان"
+   },
+   "delivery": {
+    "en": "Coming soon",
+    "ar": "قريبًا"
+   },
+   "live": false,
+   "areas": [
+    {
+     "en": "Oman",
+     "ar": "عُمان"
+    }
+   ],
+   "map": "OM"
+  }
+ ],
+ "story": {
+  "en": [
+   "RUN Safety started three years ago with welding coveralls. Companies kept ordering them, so we added welding gloves.",
+   "Then we started safety shoes. They are made at our factory in Kanpur, India, to our requirements, and we ship them by container to our store in Ajman.",
+   "Today we supply safety shoes, coveralls and welding items to companies all over the UAE. Behind RUN Safety is Sanaa, a trading company in Ajman for 11 years."
+  ],
+  "ar": [
+   "بدأت RUN Safety قبل ثلاث سنوات ببدلات اللحام. استمرت الشركات في طلبها، فأضفنا قفازات اللحام.",
+   "ثم بدأنا بأحذية السلامة. تُصنع في مصنعنا في كانبور بالهند حسب مواصفاتنا، ونشحنها بالحاويات إلى مخزننا في عجمان.",
+   "واليوم نورّد أحذية السلامة والأفرولات ومستلزمات اللحام للشركات في جميع أنحاء الإمارات. ووراء RUN Safety شركة صنعاء، العاملة في التجارة في عجمان منذ 11 عامًا."
+  ]
+ },
+ "reasons": [
+  {
+   "title": {
+    "en": "Help in emergencies",
+    "ar": "مساعدة في الحالات العاجلة"
+   },
+   "text": {
+    "en": "For our regular customers, we can send urgent orders before the purchase order arrives.",
+    "ar": "لعملائنا الدائمين، يمكننا إرسال الطلبات العاجلة قبل وصول أمر الشراء."
+   }
+  },
+  {
+   "title": {
+    "en": "Fast delivery",
+    "ar": "توصيل سريع"
+   },
+   "text": {
+    "en": "Our stock is in Ajman. Most orders arrive in 2–3 days.",
+    "ar": "مخزوننا في عجمان. معظم الطلبات تصل خلال 2–3 أيام."
+   }
+  },
+  {
+   "title": {
+    "en": "We listen",
+    "ar": "نستمع إليك"
+   },
+   "text": {
+    "en": "Tell us about any problem. We fix it in the next shipment.",
+    "ar": "أخبرنا بأي مشكلة، ونصلحها في الشحنة التالية."
+   }
+  },
+  {
+   "title": {
+    "en": "Easy replacement",
+    "ar": "استبدال سهل"
+   },
+   "text": {
+    "en": "For products with warranty, just send a photo of the damage. We send the new one with your next delivery.",
+    "ar": "للمنتجات التي عليها ضمان، أرسل صورة للتلف فقط، ونرسل البديل مع التوصيل التالي."
+   }
+  },
+  {
+   "title": {
+    "en": "More than safety items",
+    "ar": "أكثر من مستلزمات السلامة"
+   },
+   "text": {
+    "en": "We also sell tools, sanitary items, electronics and software.",
+    "ar": "نبيع أيضًا العدد والأدوات والأدوات الصحية والإلكترونيات والبرمجيات."
+   }
+  }
+ ],
+ "printing": {
+  "available": true,
+  "calculator_live": false,
+  "items": {
+   "en": [
+    "Coveralls",
+    "Pant-shirts",
+    "Safety jackets"
+   ],
+   "ar": [
+    "الأفرولات",
+    "أطقم القميص والبنطلون",
+    "سترات السلامة"
+   ]
+  },
+  "methods": {
+   "en": [
+    "Printing",
+    "Embroidery"
+   ],
+   "ar": [
+    "الطباعة",
+    "التطريز"
+   ]
+  }
+ }
+}

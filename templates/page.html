@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% from "parts.html" import item, wa_icon, slot, price, kit_builder, bgband %}
+{% block main %}
+<section class="ptitle wrap">
+  <h1>{{ heading }}</h1>
+  {% if intro %}<p>{{ intro }}</p>{% endif %}
+</section>
+
+{% if kind == 'kit' %}
+<section class="sec wrap pt0">{{ kit_builder() }}</section>
+{% endif %}
+
+{% if kind == 'order' %}
+{# Checkout, laid out like a shop checkout: the order summary on the side (a fold-out bar at the top on phones),
+   then three short steps: contact, delivery, payment. run.js fills the list and totals and sends the order. #}
+<section class="sec wrap pt0">
+  <div class="checkout" data-checkout>
+    <aside class="co-side on-paper" aria-label="{{ t('o_head') }}">
+      <button type="button" class="co-toggle" data-co-toggle aria-expanded="false" aria-controls="co-body"><span data-co-toggle-t>{{ t('co_show_sum') }}</span><b data-tot-top></b></button>
+      <div class="co-body" id="co-body">
+        <div class="co-list" data-co-list></div>
+        <div class="co-empty" data-co-empty hidden><p>{{ t('o_empty') }}</p><a class="btn" href="{{ u('/safety-shoes.html') }}">{{ t('o_browse') }}</a></div>
+        <dl class="co-sum" data-co-sum>
+          <div><dt>{{ t('o_subtotal') }}</dt><dd data-sub></dd></div>
+          <div><dt>{{ t('o_vat') }}</dt><dd data-vat></dd></div>
+          <div class="tot"><dt>{{ t('o_total') }}</dt><dd data-tot></dd></div>
+        </dl>
+        <p class="warn" data-min-warn hidden>{{ t('o_below_min') }}</p>
+      </div>
+    </aside>
+    <form class="co-form on-paper" data-co-form novalidate>
+      <fieldset class="co-step">
+        <legend><span class="co-n" aria-hidden="true">1</span>{{ t('co_contact') }}</legend>
+        <p class="co-acct" data-co-acct>{{ t('co_have_acct') }} <a href="{{ u('/login.html') }}?next={{ u('/order.html') }}">{{ t('nav_login') }}</a></p>
+        <label>{{ t('o_company') }} <span class="req">({{ t('o_required') }})</span><input name="company" required autocomplete="organization" maxlength="120"></label>
+        <label>{{ t('o_trn') }} <span class="req">({{ t('o_required') }})</span><input name="trn" required inputmode="numeric" maxlength="20" dir="ltr"><small>{{ t('o_trn_hint') }}</small></label>
+        <label>{{ t('o_phone') }} <span class="req">({{ t('o_required') }})</span><input name="phone" required type="tel" autocomplete="tel" maxlength="20" dir="ltr"></label>
+        <details class="co-more"><summary>{{ t('o_name') }}, {{ t('o_email') }}, {{ t('o_po') }}</summary>
+          <label>{{ t('o_name') }}<input name="name" autocomplete="name" maxlength="120"></label>
+          <label>{{ t('o_email') }}<input name="email" type="email" autocomplete="email" maxlength="120" dir="ltr"></label>
+          <label>{{ t('o_po') }}<input name="po" maxlength="120"></label>
+        </details>
+      </fieldset>
+      <fieldset class="co-step">
+        <legend><span class="co-n" aria-hidden="true">2</span>{{ t('co_delivery') }}</legend>
+        <label>{{ t('o_location') }} <span class="req">({{ t('o_required') }})</span><select name="emirate" required><option value="">{{ t('o_choose') }}</option>{% for r in live %}{% for a in r.areas %}<option>{{ L(a) }}</option>{% endfor %}{% endfor %}</select></label>
+        <label>{{ t('o_area') }}<input name="area" maxlength="120"></label>
+        <label>{{ t('o_notes') }}<textarea name="notes" maxlength="1000"></textarea></label>
+      </fieldset>
+      <fieldset class="co-step">
+        <legend><span class="co-n" aria-hidden="true">3</span>{{ t('pay_head') }}</legend>
+        <div class="pay">
+          <label class="pay-opt"><input type="radio" name="pay" value="cod" checked><span class="pay-t"><b>{{ t('pay_cod') }}</b><small>{{ t('pay_cod_sub') }}</small></span>
+            <svg class="pay-i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></label>
+          <label class="pay-opt" data-pay-inv><input type="radio" name="pay" value="invoice"><span class="pay-t"><b>{{ t('pay_inv') }}</b><small>{{ t('pay_inv_sub') }}</small>
+            <small class="pay-lock" data-inv-lock><a href="{{ u('/login.html') }}?next={{ u('/order.html') }}">{{ t('nav_login') }}</a> {{ t('pay_inv_lock') }}</small></span>
+            <svg class="pay-i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h9l4 4v15H6z"/><path d="M15 2.5v4h4M9 11h7M9 14.5h7M9 18h4"/></svg></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="card"><span class="pay-t"><b>{{ t('pay_card') }}</b><small>{{ t('pay_card_sub') }}</small></span>
+            <svg class="pay-i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></label>
+        </div>
+      </fieldset>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn-full btn-tag co-send" type="submit">{{ t('o_send') }}</button>
+      <p class="note">{{ t('o_send_hint') }} {{ t('vat_note') }}</p>
+    </form>
+    <div class="co-done on-paper" data-co-done hidden tabindex="-1">
+      <svg class="co-tick" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>{{ t('o_thanks') }}</h2>
+      <p>{{ t('o_thanks_sub') }} <strong data-ref dir="ltr"></strong></p>
+      <p data-pay-done><span>{{ t('o_pay_label') }}:</span> <b data-pay-name></b></p>
+      <p data-inv-done hidden>{{ t('o_inv_sent') }} <b data-inv-email dir="ltr"></b></p>
+      <p class="note" data-card-later hidden>{{ t('pay_card_later') }}</p>
+      <a class="btn btn-full" data-card-now href="#" target="_blank" rel="noopener noreferrer" hidden>{{ t('pay_card_now') }}</a>
+      <a class="btn btn-tag btn-full" data-done-wa href="#">{{ wa_icon() }} {{ t('o_thanks_wa') }}</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if kind == 'login' %}
+{# Log in, sign up, Google, or go on as a guest. static/js/auth.js does the work (only when Firebase is set up in site.json). #}
+<section class="sec wrap pt0">
+  <div class="auth on-paper" data-auth>
+    <div data-auth-out>
+      {% if fb_on %}
+      <div class="seg auth-tabs" role="group" aria-label="{{ t('lg_head') }}">
+        <button type="button" data-mode="in" aria-pressed="true">{{ t('lg_head') }}</button><button type="button" data-mode="up" aria-pressed="false">{{ t('lg_tab_up') }}</button>
+      </div>
+      <button type="button" class="btn btn-line btn-full btn-google" data-google>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.3-.4-2s.1-1.4.4-2V7.1H2a11 11 0 0 0 0 9.8L5.7 14z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2 7.1L5.7 10c.9-2.7 3.4-4.6 6.3-4.6z"/></svg>
+        {{ t('lg_google') }}</button>
+      <p class="auth-or"><span>{{ t('lg_or') }}</span></p>
+      <form class="auth-form" data-auth-form novalidate>
+        <label data-up-only hidden>{{ t('lg_name') }}<input name="name" autocomplete="name" maxlength="80"></label>
+        <label>{{ t('lg_email') }}<input name="email" type="email" autocomplete="email" required maxlength="120" dir="ltr"></label>
+        <label>{{ t('lg_pass') }}<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" dir="ltr"><small data-up-only hidden>{{ t('lg_pass_hint') }}</small></label>
+        <p class="auth-msg" data-auth-msg role="alert"></p>
+        <button class="btn btn-full btn-tag" type="submit" data-go>{{ t('lg_head') }}</button>
+        <button type="button" class="auth-link" data-forgot>{{ t('lg_forgot') }}</button>
+      </form>
+      {% else %}
+      <p class="auth-off">{{ t('lg_off') }}</p>
+      {% endif %}
+      <p class="auth-or"><span>{{ t('lg_or') }}</span></p>
+      <a class="btn btn-line btn-full" href="{{ u('/order.html') }}" data-guest>{{ t('lg_guest') }}</a>
+      <p class="note auth-terms">{{ t('lg_terms') }} <a href="{{ u('/terms.html') }}">{{ t('nav_terms') }}</a> {{ t('lg_and') }} <a href="{{ u('/privacy.html') }}">{{ t('nav_privacy') }}</a>.</p>
+    </div>
+    <div data-auth-in hidden>
+      <p>{{ t('lg_hello') }} <b data-auth-name></b></p>
+      <p class="note" data-auth-verify hidden>{{ t('lg_verify_need') }}</p>
+      <a class="btn btn-tag btn-full" href="{{ u('/order.html') }}" data-auth-next>{{ t('lg_to_order') }}</a>
+      <button type="button" class="btn btn-line btn-full" data-logout>{{ t('lg_out') }}</button>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if kind in ('terms', 'privacy') %}
+<section class="sec wrap pt0">
+  <article class="legal on-paper">
+    <p class="note">{{ t('lg_updated') }}: <span dir="ltr">{{ legal.updated }}</span></p>
+    {% for sec in legal[kind] %}<h2>{{ L(sec.h) }}</h2>{% for para in L(sec.p) %}<p>{{ para }}</p>{% endfor %}{% endfor %}
+  </article>
+</section>
+{% endif %}
+
+{% if kind == 'printing' %}
+<section class="sec wrap pt0">
+  <div class="print">
+    <div class="print-copy">
+      <span class="badge-live">{{ t('print_live') }}</span>
+      <h2>{{ t('pr_what') }}</h2>
+      <table class="specs"><tbody>
+        <tr><th scope="row">{{ t('pr_methods') }}</th><td>{{ L(site.printing.methods)|join('، ' if lang == 'ar' else ', ') }}</td></tr>
+        <tr><th scope="row">{{ t('pr_items') }}</th><td>{{ L(site.printing['items'])|join('، ' if lang == 'ar' else ', ') }}</td></tr>
+        <tr><th scope="row">{{ t('pr_price') }}</th><td>{{ t('pr_price_v') }}</td></tr>
+        {% if site.draft %}
+        <tr><th scope="row">{{ t('pr_positions') }}</th><td class="tbc">{{ t('to_confirm') }}</td></tr>
+        <tr><th scope="row">{{ t('pr_minimum') }}</th><td class="tbc">{{ t('to_confirm') }}</td></tr>
+        <tr><th scope="row">{{ t('pr_lead') }}</th><td class="tbc">{{ t('to_confirm') }}</td></tr>
+        {% endif %}
+      </tbody></table>
+      <a class="btn" href="{{ wa(t('wa_logo') ~ ' ') }}">{{ wa_icon() }} {{ t('print_send') }}</a>
+    </div>
+    <div class="print-side">
+      <div class="print-pic"><img src="{{ img(by['welding-coverall-royal-blue'],1,1400) }}" alt="{{ label(by['welding-coverall-royal-blue']) }}" loading="lazy"><span class="logo-spot">{{ t('your_logo') }}</span></div>
+      <div class="ccard wip" data-fable="print-calculator">
+        <span class="badge-wip">{{ t('pr_wip') }}</span>
+        <h3>{{ t('pr_calc') }}</h3>
+        <p class="muted">{{ t('pr_calc_text') }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if kind == 'standards' %}
+<section class="sec wrap pt0">
+  <div class="std">
+    <div class="block"><h2>{{ t('std_classes') }}</h2>
+      <table class="specs"><tbody>{% for r in std.classes %}<tr><th scope="row" dir="ltr">{{ r.code }}</th><td>{{ r[lang] }}</td></tr>{% endfor %}</tbody></table></div>
+    <div class="block"><h2>{{ t('std_codes') }}</h2>
+      <table class="specs"><tbody>{% for r in std.codes %}<tr><th scope="row" dir="ltr">{{ r.code }}</th><td>{{ r[lang] }}</td></tr>{% endfor %}</tbody></table></div>
+  </div>
+  <p class="note std-note">{{ t('std_note') }}</p>
+</section>
+{% endif %}
+
+{% if kind == 'about' %}
+{% call bgband('outside', 'bg-hero', eager=true) %}
+  <div class="bg-copy bg-story">{% for para in L(site.story) %}<p>{{ para }}</p>{% endfor %}</div>
+{% endcall %}
+<section class="sec wrap">
+  <dl class="facts-list">
+    <div><dt>{{ t('ab_brand') }}</dt><dd>{{ t('ab_brand_v') }}</dd></div>
+    <div><dt>{{ t('ab_company') }}</dt><dd>{{ t('ab_company_v') }}</dd></div>
+    <div><dt>{{ t('t_stock') }}</dt><dd>{{ t('t_stock_v') }}</dd></div>
+    {% for r in live %}<div><dt>{{ t('t_delivery') }}</dt><dd>{{ L(r.delivery) }}</dd></div>{% endfor %}
+  </dl>
+</section>
+<section class="sec pb0"><div class="wrap"><div class="sec-head"><h2>{{ t('ab_made_head') }}</h2><p>{{ t('ab_made_sub') }}</p></div></div></section>
+{% for s in ['cutting','stitching','moulding','quality','packing'] %}
+{% call bgband(s, 'bg-step') %}
+  <div class="bg-copy"><span class="made-n" aria-hidden="true">{{ '%02d' % loop.index }}</span><h3>{{ t('fs_' ~ s) }}</h3><p>{{ t('fp_' ~ s) }}</p></div>
+{% endcall %}
+{% endfor %}
+{% call bgband('team', 'bg-team') %}
+  <div class="bg-copy">
+    <h2>{{ t('ab_team_head') }}</h2>
+    <p class="lead">{{ t('ab_team_line') }}</p>
+    <p>{{ t('ab_visit') }}</p>
+    <a class="btn btn-y" href="{{ wa(t('ab_visit') ~ ' ') }}">{{ wa_icon() }} {{ t('ab_visit_btn') }}</a>
+  </div>
+{% endcall %}
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ t('why_head') }}</h2><p>{{ t('brand_line') }}</p></div>
+    <div class="reasons">{% for r in site.reasons %}<article class="reason"><h3>{{ L(r.title) }}</h3><p>{{ L(r.text) }}</p></article>{% endfor %}</div>
+  </div>
+</section>
+{% call bgband('hands', 'bg-short') %}
+  <div class="bg-copy"><h2>{{ t('ab_certs') }}</h2><p>{{ t('ab_certs_sub') }}</p>
+  {% if site.draft %}<div class="certs">{% for c in ['cert_1','cert_2','cert_3','cert_4'] %}<div class="slot">{{ t('to_add') }}:<br>{{ t(c) }}</div>{% endfor %}</div>{% endif %}</div>
+{% endcall %}
+{% endif %}
+
+{% if kind == 'contact' %}
+<section class="sec wrap pt0">
+  {% include "contact_cards.html" %}
+  <div class="mt"><a class="btn" href="{{ wa() }}">{{ wa_icon() }} {{ t('cta_whatsapp') }} <span dir="ltr">{{ site.whatsapp.shown }}</span></a></div>
+</section>
+{% endif %}
+
+{% if kind == '404' %}
+<section class="sec wrap"><a class="btn" href="{{ u('/') }}">{{ t('nf_back') }}</a></section>
+{% endif %}
+{% endblock %}

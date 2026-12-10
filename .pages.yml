@@ -1,0 +1,222 @@
+# Pages CMS (https://pagescms.org): edit words, prices and contacts in a browser.
+# Every field in each edited file is declared here, so saving can never drop data.
+# Structure (photos, categories, links between products) lives in content/products.json and is NOT edited here.
+# After each save, .github/workflows/build.yml rebuilds the site automatically.
+media:
+  input: docs/img
+  output: /img
+content:
+  - name: products
+    label: Products & prices
+    type: file
+    path: content/product-text.json
+    format: json
+    fields:
+      - { name: _note, label: Note, type: text, readonly: true }
+      - name: products
+        label: Products
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: "Page address (don't change)", type: string, readonly: true }
+          - { name: code, label: Model code, type: string }
+          - { name: price, label: "Price excl. VAT (AED). Changes everywhere, kits too", type: number }
+          - { name: unit, label: Sold per, type: select, options: { values: [pair, piece, set, dozen] } }
+          - { name: badge, label: "Badge (only SGR 34 / SMB 48 / SRF 666 / SRF 692)", type: object, fields: [ { name: en, label: English, type: string }, { name: ar, label: Arabic, type: string } ] }
+          - { name: name, label: Name, type: object, fields: [ { name: en, label: English, type: string }, { name: ar, label: Arabic, type: string } ] }
+          - { name: best_for, label: Best for, type: object, fields: [ { name: en, label: English, type: string }, { name: ar, label: Arabic, type: string } ] }
+          - name: compare
+            label: "Comparison rows (boot ladder; keep 2 rows)"
+            type: object
+            list: true
+            fields:
+              - { name: k, label: Row label, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: v, label: Value, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+          - { name: features, label: Feature list, type: object, fields: [ { name: en, label: English, type: string, list: true }, { name: ar, label: Arabic, type: string, list: true } ] }
+          - { name: explain, label: "Plain-language explanation (optional)", type: object, fields: [ { name: en, label: English, type: text }, { name: ar, label: Arabic, type: text } ] }
+          - name: specs
+            label: "Specifications (leave empty if unknown)"
+            type: object
+            fields:
+              - { name: class, label: "Safety class (e.g. S3 SRC)", type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: standard, label: "Standard (e.g. EN ISO 20345:2022)", type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: toe, label: Toe cap, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: midsole, label: Anti-puncture midsole, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: upper, label: Upper, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: sole, label: Sole, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: cut, label: Cut, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: sizes, label: Sizes, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: fabric, label: Fabric, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: colours, label: Colours, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: material, label: Material, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: length, label: Length, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: lens, label: Lens, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: weight, label: Weight, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: guarantee, label: Guarantee, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: pack, label: Packing, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+              - { name: origin, label: Made in, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+
+  - name: site
+    label: Contacts, delivery & company
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: draft, label: "Draft mode (shows 'To add' boxes, hidden from Google)", type: boolean }
+      - { name: domain, label: Website address, type: string }
+      - { name: brand, label: Brand name, type: string }
+      - { name: company, label: Company name, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+      - { name: whatsapp, label: Main WhatsApp, type: object, fields: [ { name: number, label: "Digits only, e.g. 971503757978", type: string }, { name: shown, label: As shown, type: string } ] }
+      - { name: order_endpoint, label: "Order inbox address (see ORDERS-SETUP.md)", type: string }
+      - { name: card_payment_link, label: "Card payment link (Stripe / Telr / Network). Empty = we send a link by WhatsApp", type: string }
+      - { name: ga4_id, label: "Google Analytics 4 ID (G-XXXXXXXXXX). Empty = no tracking and no cookie banner", type: string }
+      - name: firebase
+        label: "Login (Firebase web app settings). Empty = login switched off"
+        type: object
+        fields:
+          - { name: apiKey, label: apiKey, type: string }
+          - { name: authDomain, label: authDomain, type: string }
+          - { name: projectId, label: projectId, type: string }
+          - { name: appId, label: appId, type: string }
+      - name: phones
+        label: Phone numbers
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+          - { name: shown, label: As shown, type: string }
+          - { name: tel, label: "For dialling, e.g. +97165555555", type: string }
+      - name: emails
+        label: Emails
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+          - { name: address, label: Email address, type: string }
+      - name: addresses
+        label: Shop & factory
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+          - { name: lines, label: Address, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+          - { name: map, label: Google Maps link, type: string }
+          - { name: hours, label: Opening hours, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+      - { name: years_trading, label: Years Sanaa has traded, type: number }
+      - { name: brand_years, label: Years RUN brand exists, type: number }
+      - { name: min_order, label: Minimum order (AED), type: number }
+      - { name: vat_rate, label: VAT %, type: number }
+      - name: regions
+        label: Delivery regions
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Country, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+          - { name: delivery, label: Delivery promise, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+          - { name: live, label: "Live (tick to switch on, e.g. Oman)", type: boolean }
+          - { name: areas, label: Areas in the order form, type: object, list: true, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+      - { name: story, label: "Company story (one paragraph per line)", type: object, fields: [ { name: en, label: English, type: text, list: true }, { name: ar, label: Arabic, type: text, list: true } ] }
+      - name: reasons
+        label: Why companies stay with us
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+          - { name: text, label: Text, type: object, fields: [ { name: en, type: text }, { name: ar, type: text } ] }
+      - name: printing
+        label: Printing & embroidery
+        type: object
+        fields:
+          - { name: available, label: Available, type: boolean }
+          - { name: calculator_live, label: Cost calculator live, type: boolean }
+          - { name: items, label: Items, type: object, fields: [ { name: en, type: string, list: true }, { name: ar, type: string, list: true } ] }
+          - { name: methods, label: Methods, type: object, fields: [ { name: en, type: string, list: true }, { name: ar, type: string, list: true } ] }
+
+  - name: kits
+    label: Starting kits (kit builder)
+    type: file
+    path: content/kits.json
+    format: json
+    fields:
+      - { name: _note, label: Note, type: text, readonly: true }
+      - name: kits
+        label: Kits
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "ID (don't change)", type: string, readonly: true }
+          - { name: name, label: Name, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
+          - { name: items, label: Items per worker, type: object, list: true, fields: [ { name: slug, label: "Product (page address)", type: string }, { name: qty, label: Quantity per worker, type: number } ] }
+
+  - name: shoe_parts
+    label: 3D shoes (part names and details)
+    type: file
+    path: content/shoe-parts.json
+    format: json
+    fields:
+      - { name: _note, label: Note, type: text, readonly: true }
+      - name: parts
+        label: Parts
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "ID (don't change)", type: string, readonly: true }
+          - { name: name, label: Name on the card, type: object, fields: [ { name: en, label: English, type: string }, { name: ar, label: Arabic, type: string } ] }
+          - { name: details, label: "Details, for both shoes (empty = Details coming soon.)", type: object, fields: [ { name: en, label: English, type: text }, { name: ar, label: Arabic, type: text } ] }
+          - { name: sgr_34, label: "Details for SGR 34 only (optional)", type: object, fields: [ { name: en, label: English, type: text }, { name: ar, label: Arabic, type: text } ] }
+          - { name: srf_666, label: "Details for SRF 666 only (optional)", type: object, fields: [ { name: en, label: English, type: text }, { name: ar, label: Arabic, type: text } ] }
+
+  - name: strings
+    label: All other words on the site
+    type: file
+    path: content/strings.json
+    format: json
+    fields:
+      - { name: _note, label: Note, type: text, readonly: true }
+      - name: strings
+        label: Words
+        type: object
+        list: true
+        fields:
+          - { name: key, label: "Key (don't change)", type: string, readonly: true }
+          - { name: en, label: English, type: text }
+          - { name: ar, label: Arabic, type: text }
+  - name: legal
+    label: Terms and Privacy pages
+    type: file
+    path: content/legal.json
+    format: json
+    fields:
+      - { name: _note, label: Note, type: text, readonly: true }
+      - { name: updated, label: "Last updated (YYYY-MM-DD)", type: string }
+      - name: terms
+        label: Terms and conditions
+        type: object
+        list: true
+        fields:
+          - { name: h, label: Heading, type: object, fields: [ { name: en, label: English, type: string }, { name: ar, label: Arabic, type: string } ] }
+          - { name: p, label: Paragraphs, type: object, fields: [ { name: en, label: English, type: text, list: true }, { name: ar, label: Arabic, type: text, list: true } ] }
+      - name: privacy
+        label: Privacy policy
+        type: object
+        list: true
+        fields:
+          - { name: h, label: Heading, type: object, fields: [ { name: en, label: English, type: string }, { name: ar, label: Arabic, type: string } ] }
+          - { name: p, label: Paragraphs, type: object, fields: [ { name: en, label: English, type: text, list: true }, { name: ar, label: Arabic, type: text, list: true } ] }
+  - name: tools
+    label: Tools (home page and Tools page)
+    type: file
+    path: content/tools.json
+    format: json
+    fields:
+      - { name: _note, label: Note, type: text, readonly: true }
+      - name: tools
+        label: Tools
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: "Drawing (hand, dig, measure or power)", type: select, options: { values: [hand, dig, measure, power] } }
+          - { name: name, label: Name, type: object, fields: [ { name: en, label: English, type: string }, { name: ar, label: Arabic, type: string } ] }
+          - { name: items, label: "What is in this group", type: object, fields: [ { name: en, label: English, type: string }, { name: ar, label: Arabic, type: string } ] }
+          - { name: price, label: "Price excl. VAT (AED). Leave empty for 'Price on WhatsApp'", type: number }
+          - { name: photo, label: Photo, type: image }

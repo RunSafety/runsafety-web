@@ -1,0 +1,328 @@
+{
+ "_note": "Parts of the 3D shoes on the home page. name = the word on the part's card. details = the short text under the name, used for both shoes. If one shoe needs its own text, write it in sgr_34 or srf_666. Empty = the card says 'Details coming soon.' Don't change id. The order here is the order of the list of parts on the page.",
+ "parts": [
+  {
+   "id": "vamp",
+   "name": {
+    "en": "Vamp",
+    "ar": "الجلد الأمامي"
+   },
+   "details": {
+    "en": "Front leather. It covers the top of the foot.",
+    "ar": "الجلد الأمامي. يغطي أعلى القدم."
+   },
+   "sgr_34": {
+    "en": "Split leather, 1.8–2.0 mm thick.",
+    "ar": "جلد مشقوق بسماكة 1.8–2.0 مم."
+   },
+   "srf_666": {
+    "en": "Grain leather, 1.8–2.0 mm thick. Our best leather.",
+    "ar": "جلد حبيبي بسماكة 1.8–2.0 مم. أفضل جلد لدينا."
+   }
+  },
+  {
+   "id": "quarterR",
+   "name": {
+    "en": "Quarter (outer)",
+    "ar": "الجلد الجانبي (الخارجي)"
+   },
+   "details": {
+    "en": "Side leather. It holds the foot in place.",
+    "ar": "جلد جانبي. يثبت القدم في مكانها."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "quarterL",
+   "name": {
+    "en": "Quarter (inner)",
+    "ar": "الجلد الجانبي (الداخلي)"
+   },
+   "details": {
+    "en": "Side leather. It holds the foot in place.",
+    "ar": "جلد جانبي. يثبت القدم في مكانها."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "sidePanel",
+   "name": {
+    "en": "Side panel",
+    "ar": "القطعة الجانبية"
+   },
+   "details": {
+    "en": "Strong side panel. It helps the shoe keep its shape.",
+    "ar": "لوح جانبي قوي. يساعد الحذاء على الحفاظ على شكله."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "tongue",
+   "name": {
+    "en": "Tongue",
+    "ar": "اللسان"
+   },
+   "details": {
+    "en": "Padded tongue. It keeps dust and stones out.",
+    "ar": "لسان مبطّن. يمنع دخول الغبار والحصى."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "collar",
+   "name": {
+    "en": "Collar padding",
+    "ar": "تبطين الكاحل"
+   },
+   "details": {
+    "en": "Soft padding around the ankle. No rubbing.",
+    "ar": "تبطين ناعم حول الكاحل. بدون احتكاك."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "lining",
+   "name": {
+    "en": "Lining",
+    "ar": "البطانة"
+   },
+   "details": {
+    "en": "Soft fabric inside. It lets air in and takes in sweat.",
+    "ar": "قماش ناعم من الداخل. يدخل الهواء ويمتص العرق."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "eyelets",
+   "name": {
+    "en": "Eyelets",
+    "ar": "حلقات الرباط"
+   },
+   "details": {
+    "en": "Metal eyelets. The laces do not cut the leather.",
+    "ar": "فتحات معدنية. الرباط لا يقطع الجلد."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "laces",
+   "name": {
+    "en": "Laces",
+    "ar": "الرباط"
+   },
+   "details": {
+    "en": "Strong laces. Tie them tight for a good fit.",
+    "ar": "رباط قوي. اربطه جيدًا ليثبت الحذاء."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "badge",
+   "name": {
+    "en": "RUN badge",
+    "ar": "شعار RUN"
+   },
+   "details": {
+    "en": "The RUN mark.",
+    "ar": "علامة RUN."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "toecap",
+   "name": {
+    "en": "Steel toe cap",
+    "ar": "مقدمة الحماية الفولاذية"
+   },
+   "details": {
+    "en": "Steel cap over the toes. Made for a 200 joule hit.",
+    "ar": "غطاء فولاذي فوق الأصابع. مصنوع لتحمل ضربة 200 جول."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "midplate",
+   "name": {
+    "en": "Steel midplate",
+    "ar": "اللوح الفولاذي"
+   },
+   "details": {
+    "en": "Steel plate under the foot. It stops nails from going in.",
+    "ar": "صفيحة فولاذية تحت القدم. تمنع دخول المسامير."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "counter",
+   "name": {
+    "en": "Heel counter",
+    "ar": "دعامة الكعب"
+   },
+   "details": {
+    "en": "Hard back of the heel. It keeps the heel steady.",
+    "ar": "جزء صلب خلف الكعب. يثبت الكعب."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "board",
+   "name": {
+    "en": "Insole board",
+    "ar": "لوح النعل الداخلي"
+   },
+   "details": {
+    "en": "Firm board under the footbed. It holds the shape of the sole.",
+    "ar": "لوح متين تحت الفرشة. يحافظ على شكل النعل."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "footbed",
+   "name": {
+    "en": "Footbed",
+    "ar": "فرشة القدم"
+   },
+   "details": {
+    "en": "Soft insole. You stand on it all day.",
+    "ar": "فرشة ناعمة. تقف عليها طوال اليوم."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  },
+  {
+   "id": "midsole",
+   "name": {
+    "en": "Midsole (soft)",
+    "ar": "النعل الأوسط (ليّن)"
+   },
+   "details": {
+    "en": "Soft layer of the sole. It takes the shock of each step.",
+    "ar": "طبقة ناعمة في النعل. تخفف صدمة كل خطوة."
+   },
+   "sgr_34": {
+    "en": "The sole is one layer of PU. Light and strong.",
+    "ar": "النعل طبقة واحدة من PU. خفيف وقوي."
+   },
+   "srf_666": {
+    "en": "Soft inner layer of the two-layer sole. It takes the shock of each step.",
+    "ar": "الطبقة الداخلية الناعمة من النعل المزدوج. تخفف صدمة كل خطوة."
+   }
+  },
+  {
+   "id": "outsole",
+   "name": {
+    "en": "Outsole",
+    "ar": "النعل الخارجي"
+   },
+   "details": {
+    "en": "Hard outer sole with deep grip.",
+    "ar": "نعل خارجي صلب بنقشة عميقة للثبات."
+   },
+   "sgr_34": {
+    "en": "",
+    "ar": ""
+   },
+   "srf_666": {
+    "en": "",
+    "ar": ""
+   }
+  }
+ ]
+}

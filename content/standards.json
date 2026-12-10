@@ -1,0 +1,107 @@
+{
+ "_note": "EN ISO 20345:2022 summary. Plain-language; not a substitute for the standard.",
+ "classes": [
+  {
+   "code": "SB",
+   "en": "Basic safety shoe. The toe cap protects your toes from heavy things falling (200 J) and from crushing (15 kN).",
+   "ar": "حذاء سلامة أساسي. مقدمة الحذاء تحمي الأصابع من سقوط الأشياء الثقيلة (200 جول) ومن الضغط (15 كيلونيوتن)."
+  },
+  {
+   "code": "S1",
+   "en": "SB + closed heel + stops static electricity + soft heel.",
+   "ar": "SB + كعب مغلق + يمنع الكهرباء الساكنة + كعب لين."
+  },
+  {
+   "code": "S1P",
+   "en": "S1 + a sole that nails and sharp things cannot go through.",
+   "ar": "S1 + نعل لا تخترقه المسامير والأشياء الحادة."
+  },
+  {
+   "code": "S2",
+   "en": "S1 + water does not go in through the leather easily.",
+   "ar": "S1 + الماء لا يدخل من الجلد بسهولة."
+  },
+  {
+   "code": "S3",
+   "en": "S2 + nail-proof sole + deep grip under the sole.",
+   "ar": "S2 + نعل ضد المسامير + نعل خارجي بنتوءات قوية."
+  },
+  {
+   "code": "S4",
+   "en": "Full rubber or plastic boot. Stops static electricity, soft heel.",
+   "ar": "حذاء طويل من المطاط أو البلاستيك بالكامل. يمنع الكهرباء الساكنة، وكعب لين."
+  },
+  {
+   "code": "S5",
+   "en": "S4 + nail-proof sole + deep grip under the sole.",
+   "ar": "S4 + نعل ضد المسامير + نعل خارجي بنتوءات قوية."
+  },
+  {
+   "code": "S6",
+   "en": "S2 + the whole shoe keeps water out.",
+   "ar": "S2 + الحذاء كله يمنع دخول الماء."
+  },
+  {
+   "code": "S7",
+   "en": "S3 + the whole shoe keeps water out.",
+   "ar": "S3 + الحذاء كله يمنع دخول الماء."
+  }
+ ],
+ "codes": [
+  {
+   "code": "SR",
+   "en": "Does not slip easily. Tested on wet tiles (new 2022 code).",
+   "ar": "لا ينزلق بسهولة. مختبر على بلاط مبلل (رمز 2022 الجديد)."
+  },
+  {
+   "code": "SRA / SRB / SRC",
+   "en": "Old slip codes: SRA = tested on tiles, SRB = on steel, SRC = both.",
+   "ar": "رموز الانزلاق القديمة: SRA = مختبر على البلاط، SRB = على الحديد، SRC = على الاثنين."
+  },
+  {
+   "code": "P / PL / PS",
+   "en": "Nail-proof sole. P = steel plate. PL and PS = no metal.",
+   "ar": "نعل ضد المسامير. P = صفيحة حديد. PL وPS = بدون معدن."
+  },
+  {
+   "code": "HRO",
+   "en": "Sole can touch hot surfaces up to 300 °C.",
+   "ar": "النعل يتحمل لمس الأسطح الساخنة حتى 300 درجة مئوية."
+  },
+  {
+   "code": "A",
+   "en": "Stops static electricity.",
+   "ar": "يمنع الكهرباء الساكنة."
+  },
+  {
+   "code": "E",
+   "en": "Soft heel. Less shock when you walk.",
+   "ar": "كعب لين. صدمة أقل عند المشي."
+  },
+  {
+   "code": "FO",
+   "en": "Sole is not damaged by oil and diesel.",
+   "ar": "النعل لا يتلف من الزيت والديزل."
+  },
+  {
+   "code": "WR",
+   "en": "The whole shoe keeps water out.",
+   "ar": "الحذاء كله يمنع دخول الماء."
+  },
+  {
+   "code": "HI / CI",
+   "en": "Protects the foot from heat (HI) or cold (CI).",
+   "ar": "يحمي القدم من الحرارة (HI) أو البرودة (CI)."
+  },
+  {
+   "code": "M",
+   "en": "Extra protection on the top of the foot.",
+   "ar": "حماية إضافية لأعلى القدم."
+  },
+  {
+   "code": "AN",
+   "en": "Protects the ankle.",
+   "ar": "يحمي الكاحل."
+  }
+ ]
+}

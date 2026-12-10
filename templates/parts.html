@@ -1,0 +1,271 @@
+{% macro price(p, size='sm') -%}
+{%- if p.price -%}
+<span class="tag tag-{{ size }}"><span class="cur">{{ t('aed') }}</span><span class="amt">{{ p.price }}</span><span class="per">/{{ unit(p) }}</span></span>
+{%- else -%}
+<span class="tag tag-ask tag-{{ size }}"><span class="per">{{ t('price_ask') }}</span></span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro amount(v, size='md') -%}
+<span class="tag tag-{{ size }}"><span class="cur">{{ t('aed') }}</span><span class="amt">{{ v|money }}</span></span>
+{%- endmacro %}
+
+{% macro wa_icon() -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+{%- endmacro %}
+
+{% macro slot(text) -%}
+{% if site.draft %}<div class="slot">{{ t('to_add') }}: {{ text }}</div>{% endif %}
+{%- endmacro %}
+
+{% macro item(p) -%}
+{% set tall = p.cat != 'safety-shoes' and p.photos and p.slug != 'sgr-79' and not p.square %}
+<a class="item{% if tall %} tall{% endif %}" href="{{ u('/products/' ~ p.slug ~ '.html') }}" data-cut="{{ p.cut or '' }}" data-uses="{{ p.uses|join(' ') }}">
+  {%- if p.photos %}
+  <div class="pic"><img src="{{ img(p, 1, 640) }}" alt="{{ label(p) }}" width="640" height="{{ 800 if tall else 640 }}" loading="lazy">{% if p.badge %}<span class="flag">{{ L(p.badge) }}</span>{% endif %}</div>
+  {%- else %}
+  <div class="soon">{{ L(p.name) }}<small>{{ t('photos_soon') }}</small></div>
+  {%- endif %}
+  {% if p.code %}<span class="code">{{ p.code }}</span><span class="nm">{{ L(p.name) }}</span>{% else %}<span class="nm-big">{{ L(p.name) }}</span>{% endif %}
+  {%- set sp = p.specs or {} %}{% if p.cut and sp.toe %}
+  <span class="chips">{%- if 'Steel' in sp.toe.en %}<i>{{ t('chip_toe') }}</i>{% endif %}
+    {%- if sp.midsole and sp.midsole.en.startswith('Steel') %}<i>{{ t('chip_plate') }}</i>{% endif %}
+    {%- if sp.sole and 'two layers' in sp.sole.en %}<i>{{ t('chip_pu2') }}</i>{% elif sp.upper and 'fabric' in sp.upper.en %}<i>{{ t('chip_light') }}</i>{% endif %}</span>{% endif %}
+  {{ price(p) }}
+</a>
+{%- endmacro %}
+
+{% macro kit_builder(compact=false) -%}
+<div class="kb on-paper" data-kit-builder>
+  <div class="kb-top">
+    <span class="lbl">{{ t('kit_start') }}</span>
+    <div class="chips kb-presets" role="group" aria-label="{{ t('kit_start') }}"></div>
+  </div>
+  <div class="kb-rows" aria-live="polite"></div>
+  {# add an item: a button opens a picker with photo, code and price; one tap adds the product (run.js fills it) #}
+  <div class="kb-add">
+    <button type="button" class="kb-add-btn" aria-expanded="false" aria-controls="kb-pick-{{ 'c' if compact else 'f' }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ t('kit_add_item') }}</button>
+    <div class="kb-pick" id="kb-pick-{{ 'c' if compact else 'f' }}" hidden>
+      <p class="note kb-pick-hint">{{ t('kit_pick_hint') }}</p>
+      <div class="chips kb-cats" role="group" aria-label="{{ t('filter') }}"></div>
+      <div class="kb-tiles"></div>
+      <p class="kb-none" hidden>{{ t('kit_pick_none') }}</p>
+      <button type="button" class="btn btn-line kb-pick-done">{{ t('kit_pick_done') }}</button>
+    </div>
+  </div>
+  <div class="kb-sum">
+    <div><span class="lbl">{{ t('kit_per_worker') }}</span><span class="kb-per"></span></div>
+    <label class="kb-workers"><span class="lbl">{{ t('kit_workers') }}</span><input type="number" min="1" value="20" inputmode="numeric"></label>
+    <div><span class="lbl">{{ t('kit_total') }}</span><span class="kb-total"></span></div>
+  </div>
+  <p class="note">{{ t('vat_note') }} {{ t('kit_pairs_note') }}</p>
+  <button type="button" class="btn btn-full kb-to-order" style="background:var(--tag);border-color:var(--tag);color:var(--navy)">{{ t('kit_add_order') }}</button>
+</div>
+{%- endmacro %}
+
+{# small product card: pop-up and the end of the safety story #}
+{% macro mini(p) -%}
+<a class="mini" href="{{ u('/products/' ~ p.slug ~ '.html') }}">
+  <span class="pic"><img src="{{ img(p, 1, 640) }}" alt="{{ label(p) }}" width="640" height="640" loading="lazy"></span>
+  {% if p.badge %}<span class="flag">{{ L(p.badge) }}</span>{% endif %}
+  <span class="code" dir="ltr">{{ p.code }}</span>
+  {{ price(p) }}
+</a>
+{%- endmacro %}
+
+{# sideways strip: mouse wheel over it moves the strip; anywhere else the page scrolls as normal #}
+{% macro rail(id, head, line, more, cells) -%}
+<section class="sec rail-sec" aria-labelledby="rail-{{ id }}">
+  <div class="wrap rail-head">
+    <div><h2 id="rail-{{ id }}">{{ head }}</h2><p>{{ line }}{% if more %} <a class="more" href="{{ u(more) }}">{{ t('see_all') }}</a>{% endif %}</p></div>
+    <div class="rail-btns">
+      <button type="button" class="rail-btn" data-dir="-1" aria-label="{{ t('rail_prev') }}" aria-controls="rl-{{ id }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="rail-btn" data-dir="1" aria-label="{{ t('rail_next') }}" aria-controls="rl-{{ id }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="rail" id="rl-{{ id }}" data-rail tabindex="0" role="region" aria-label="{{ head }}. {{ t('rail_hint') }}">
+    <div class="rail-track">{{ caller() }}</div>
+  </div>
+  <div class="wrap"><div class="rail-bar" aria-hidden="true"><i></i></div></div>
+</section>
+{%- endmacro %}
+
+{% macro tool_item(x) -%}
+<a class="item" href="{{ wa(t('wa_quote_for') ~ ' ' ~ L(x.name) ~ '. ' ~ t('wa_qty') ~ ' ') }}">
+  {%- if x.get("photo") %}<div class="pic"><img src="{{ x.photo }}" alt="{{ L(x.name) }}" width="640" height="640" loading="lazy"></div>
+  {%- else %}<div class="soon">{{ L(x.name) }}<small>{{ t('photos_soon') }}</small></div>{% endif %}
+  <span class="nm-big">{{ L(x.name) }}</span>
+  {% if x.get("price") %}<span class="tag tag-sm"><span class="cur">{{ t('aed') }}</span><span class="amt">{{ x.price }}</span></span>{% else %}<span class="tag tag-ask tag-sm"><span class="per">{{ t('price_ask') }}</span></span>{% endif %}
+</a>
+{%- endmacro %}
+
+{# ===== Safety story drawings (home, chapters 1-3). kind = weak | strong | comfort =====
+   A shoe cut through from the side, drawn on a 440 x 372 grid. The markup is the FINISHED picture: that is what
+   visitors without JavaScript or with reduced motion see. motion.js moves the parts as the page scrolls.
+   Shapes live in .cs-art, which is mirrored for Arabic. Words, lines and the clock stay outside it and use sx()
+   for their place, so they move to the other side but never read backwards. #}
+{% macro sx(x) -%}{{ 440 - x if dir == 'rtl' else x }}{%- endmacro %}
+
+{# one label: a dot on the part, a thin line, the word. win = when it appears (start,end of the scroll, 0 to 1) #}
+{% macro cs_label(key, win, dot, to, at, anchor='start', strong=false) -%}
+<g class="cs-l{% if strong %} cs-key{% endif %}" data-w="{{ win }}">
+  <line x1="{{ sx(dot[0]) }}" y1="{{ dot[1] }}" x2="{{ sx(to[0]) }}" y2="{{ to[1] }}"/>
+  <circle cx="{{ sx(dot[0]) }}" cy="{{ dot[1] }}" r="2.4"/>
+  <text x="{{ sx(at[0]) }}" y="{{ at[1] }}" text-anchor="{{ anchor }}">{{ t(key) }}</text>
+  {{ caller() }}
+</g>
+{%- endmacro %}
+
+{% macro scene(kind) -%}
+{% set back = 'C65,240 65,190 74,146' %}
+{% set front = 'Q150,158 170,178 Q200,204 246,216 L282,222' %}
+{% set toe = 'Q324,226 334,250 Q338,260 338,' %}
+{% set tear = 'L277,233 L285,244 L278,255 L284,266 L280,283' %}
+{% set foot = 'M88,104 l11.5,-7 l11.5,7 l11.5,-7 l11.5,7 L134,158 Q150,184 196,210 Q236,230 300,241 Q316,244 316,252 Q316,260 302,260 L100,260 Q84,260 84,244 Q84,230 88,212 Z' %}
+{% set beam = 'M292,169 h60 v9 h-24 v34 h24 v9 h-60 v-9 h24 v-34 h-24 Z' %}
+<svg class="cs cs-{{ kind }}" data-cs="{{ kind }}" viewBox="0 0 440 372" role="img" aria-label="{{ t({'weak': 'st1_h', 'strong': 'st2_h', 'comfort': 'st3_h'}[kind]) }}">
+  <defs><pattern id="cs-hatch-{{ kind }}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="cs-hl" x1="0" y1="0" x2="0" y2="7"/></pattern></defs>
+  <rect class="cs-gnd" x="0" y="300" width="440" height="72"/>
+  <rect x="0" y="300" width="440" height="72" fill="url(#cs-hatch-{{ kind }})"/>
+  <line class="cs-gl" x1="0" y1="300" x2="440" y2="300"/>
+  <g class="cs-art"{% if dir == 'rtl' %} transform="translate(440 0) scale(-1 1)"{% endif %}>
+  {% if kind == 'weak' %}
+    {# cheap shoe: flat sole, thin leather, nothing inside the toe. The toe part (.cs-shell) is the piece that gives way. #}
+    <path class="cs-out cs-cheap" d="M62,300 L62,283 L336,283 Q347,285 349,300 Z"/>
+    <path class="cs-in" d="M72,283 {{ back }} L146,128 {{ front }} {{ tear }} Z"/>
+    <g class="cs-shell" transform="translate(6 101.88) scale(1 .64)">
+      <path class="cs-in" d="M282,222 {{ toe }}283 L280,283 L284,266 L278,255 L285,244 L277,233 Z"/>
+      <path class="cs-thin" d="M282,222 {{ toe }}283"/>
+      <path class="cs-thin cs-tear" d="M282,222 {{ tear }}"/>
+    </g>
+    <rect class="cs-bed" x="73" y="260" width="261" height="23"/>
+    <path class="cs-foot" d="{{ foot }}"/>
+    <path class="cs-thin" d="M72,283 {{ back }} M146,128 {{ front }}"/>
+    <path class="cs-thin cs-tear" d="M282,222 {{ tear }}"/>
+    <path class="cs-crack" d="M277,233 l-12,-3 l-6,7 l-11,-2"/>
+    <g class="cs-chips">
+      <path data-from="330,232" d="M0,0 l7,-2 l-2,6 z" transform="translate(360 296)"/>
+      <path data-from="336,246" d="M0,0 l5,3 l-6,2 z" transform="translate(374 297)"/>
+      <path data-from="284,222" d="M0,0 l6,1 l-3,5 z" transform="translate(386 295)"/>
+    </g>
+    <g class="cs-drop" transform="translate(0 22) rotate(7 298 221)"><path class="cs-beam" d="{{ beam }}"/></g>
+  {% else %}
+    {# RUN shoe: rubber sole with grip, thick leather, soft insole, a strong cap inside the toe #}
+    <path class="cs-out" d="M60,300 L60,287 Q60,283 64,283 L338,283 Q349,285 351,300 Z"/>
+    <path class="cs-tread" d="{% for x in range(74, 334, 26) %}M{{ x }},300 v-5 h10 v5 Z {% endfor %}"/>
+    <path class="cs-in" d="M72,270 {{ back }} L146,128 {{ front }} {{ toe }}270 Z"/>
+    <g class="cs-insole"><rect class="cs-pad" x="80" y="260" width="244" height="10" rx="5"/></g>
+    <g class="cs-leg"><path class="cs-foot" d="{{ foot }}"/></g>
+    {% if kind == 'comfort' %}
+    <g class="cs-pad-back"><path class="cs-pad-o" d="M81,152 C76,180 75,205 77,232"/><path class="cs-pad-i" d="M81,152 C76,180 75,205 77,232"/></g>
+    <g class="cs-pad-front"><path class="cs-pad-o" d="M139,134 Q142,160 163,184 Q180,200 202,207"/><path class="cs-pad-i" d="M139,134 Q142,160 163,184 Q180,200 202,207"/></g>
+    {% endif %}
+    <path class="cs-thick-o" d="M72,270 {{ back }} M146,128 {{ front }} {{ toe }}270"/>
+    <path class="cs-thick" d="M72,270 {{ back }} M146,128 {{ front }} {{ toe }}270"/>
+    <path class="cs-cap" d="M286,232 Q318,234 325,252 Q328,260 328,270"/>
+    <path class="cs-mid" d="M64,283 L64,270 L340,270 Q345,272 346,283 Z"/>
+    <path class="cs-stitch" d="M70,274.5 H339 M70,279 H341"/>
+    {% if kind == 'strong' %}
+    <line class="cs-hit" x1="278" y1="222" x2="366" y2="222" opacity="0"/>
+    <g class="cs-drop"><path class="cs-beam" d="{{ beam }}"/></g>
+    {% endif %}
+  {% endif %}
+  </g>
+  {% if kind == 'weak' %}
+  {% call cs_label('dg_load', '.54,.66', (303, 195), (282, 160), (272, 150)) %}{% endcall %}
+  {% call cs_label('dg_weak', '.62,.76', (341, 264), (396, 328), (432, 348), 'end') %}{% endcall %}
+  {% call cs_label('dg_crack', '.7,.84', (281, 246), (240, 106), (160, 96), 'start', true) %}{% endcall %}
+  {% elif kind == 'strong' %}
+  {% call cs_label('dg_cap', '.56,.7', (326, 254), (392, 328), (432, 348), 'end') %}{% endcall %}
+  {% call cs_label('dg_safe', '.64,.78', (288, 247), (275, 158), (294, 150), 'start', true) %}<path class="cs-ok" transform="translate({{ sx(279) }} 145)" d="M-7,0 l5,6 l9,-13"/>{% endcall %}
+  {% call cs_label('dg_leather', '.72,.86', (183, 188), (172, 106), (160, 96)) %}{% endcall %}
+  {% call cs_label('dg_stitch', '.8,.94', (150, 279), (96, 328), (10, 348)) %}{% endcall %}
+  {% else %}
+  {% call cs_label('dg_pad', '.3,.46', (147, 160), (168, 106), (160, 96)) %}{% endcall %}
+  {% call cs_label('dg_sole', '.46,.62', (300, 292), (384, 328), (432, 348), 'end') %}{% endcall %}
+  {% set cx = sx(388)|int %}
+  <g class="cs-clock" data-c="{{ cx }},92">
+    <circle class="cs-face" cx="{{ cx }}" cy="92" r="34"/>
+    {% for a in range(0, 360, 30) %}<line class="cs-tick" x1="{{ cx }}" y1="62" x2="{{ cx }}" y2="{{ 69 if a % 90 == 0 else 66 }}" transform="rotate({{ a }} {{ cx }} 92)"/>{% endfor %}
+    <line class="cs-hand cs-hr" x1="{{ cx }}" y1="92" x2="{{ cx }}" y2="75" transform="rotate(150 {{ cx }} 92)"/>
+    <line class="cs-hand cs-mn" x1="{{ cx }}" y1="92" x2="{{ cx }}" y2="67"/>
+    <circle class="cs-hub" cx="{{ cx }}" cy="92" r="3"/>
+  </g>
+  <g class="cs-l cs-key" data-w=".8,.94"><text x="{{ cx }}" y="152" text-anchor="middle">{{ t('dg_hours') }}</text></g>
+  {% endif %}
+</svg>
+{%- endmacro %}
+
+{# shoe comparison card: high-ankle model plus its low-ankle twin behind a small High/Low switch #}
+{% macro rung(r, show='high', here='', outline=true) -%}
+{% set active = show if r.low else 'high' %}
+{% set mine = here and here in [r.high.slug, r.low.slug if r.low else ''] %}
+<article class="rung on-paper{% if outline and r.high.tier in ['value','premium'] %} hero{% endif %}{% if mine %} hero here{% endif %}" data-rung>
+  {% if r.high.badge %}<span class="flag">{{ L(r.high.badge) }}</span>{% endif %}
+  {% if r.low %}<div class="cut-sw" role="group" aria-label="{{ t('ankle_height') }} {{ r.high.code }}">
+    <button type="button" data-v="high" aria-pressed="{{ 'true' if active == 'high' else 'false' }}">{{ t('cut_high') }}</button><button type="button" data-v="low" aria-pressed="{{ 'true' if active == 'low' else 'false' }}">{{ t('cut_low') }}</button>
+  </div>{% endif %}
+  {% for q in [r.high] + ([r.low] if r.low else []) %}{% set v = 'high' if loop.first else 'low' %}
+  <div class="rv" data-v="{{ v }}"{% if v != active %} hidden{% endif %}>
+    <div class="pic"><img src="{{ img(q,1,640) }}" alt="{{ label(q) }}" width="640" height="640" loading="lazy"></div>
+    <div class="body">
+      <span class="code" dir="ltr">{{ q.code }}</span>
+      <dl><dt>{{ t('best_for') }}</dt><dd>{{ L(q.best_for) }}</dd>{% for cc in q.compare %}<dt>{{ L(cc.k) }}</dt><dd>{{ L(cc.v) }}</dd>{% endfor %}</dl>
+      <div class="foot">
+        {{ price(q, 'md') }}
+        {% if q.slug == here %}<strong>{{ t('you_are_here') }}</strong>
+        {% else %}<a class="btn{% if not (outline and q.tier in ['value','premium']) %} btn-line{% endif %}" href="{{ u('/products/' ~ q.slug ~ '.html') }}">{{ t('see_x') if here else t('order_x') }} {{ q.code }}</a>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</article>
+{%- endmacro %}
+
+{# ===== Tools (home page and /tools.html). Groups come from content/tools.json. Simple line drawings, no photos needed. ===== #}
+{% macro tool_icon(k) -%}
+<svg class="ti" viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if k == 'hand' %}<path d="M9 11h19l7 4v5H9z"/><path d="M20 20v21"/>
+{%- elif k == 'dig' %}<path d="M24 5v21"/><path d="M18 5h12"/><path d="M15 26h18v7a9 9 0 0 1-18 0z"/>
+{%- elif k == 'measure' %}<rect x="5" y="13" width="25" height="23" rx="4"/><circle cx="17.5" cy="24.5" r="4.5"/><path d="M30 29h13v7H30"/><path d="M35 29v3M39 29v3"/>
+{%- else %}<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="4.5"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6"/>{% endif -%}
+</svg>
+{%- endmacro %}
+
+{% macro tool_group(x) -%}
+<article class="tg">
+  {%- if x.get("photo") %}<div class="tg-pic"><img src="{{ x.photo }}" alt="{{ L(x.name) }}" width="640" height="640" loading="lazy"></div>
+  {%- else %}<div class="tg-ic">{{ tool_icon(x.get("icon", "hand")) }}</div>{% endif %}
+  <h3>{{ L(x.name) }}</h3>
+  {% if x.get("items") %}<p>{{ L(x["items"]) }}</p>{% endif %}
+  <div class="tg-foot">
+    {% if x.get("price") %}<span class="tag tag-sm"><span class="cur">{{ t('aed') }}</span><span class="amt">{{ x.price }}</span></span>{% else %}<span class="tag tag-ask tag-sm"><span class="per">{{ t('price_ask') }}</span></span>{% endif %}
+    <a class="tg-wa" href="{{ wa(t('wa_quote_for') ~ ' ' ~ L(x.name) ~ '. ' ~ t('wa_qty') ~ ' ') }}" aria-label="{{ t('cta_whatsapp') }}: {{ L(x.name) }}">{{ wa_icon() }}<span>{{ t('cta_whatsapp') }}</span></a>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro tools_block(tools) -%}
+<div class="tg-grid">{% for x in tools %}{{ tool_group(x) }}{% endfor %}</div>
+<div class="tg-cta"><p>{{ t('tools_more') }}</p><a class="btn" href="{{ wa(t('tools_list_msg') ~ ' ') }}">{{ wa_icon() }} {{ t('tools_send') }}</a></div>
+{%- endmacro %}
+
+{# laptop sidebar on list pages: every category, grouped. Hidden on phones (the menu panel has the same groups). #}
+{% macro sidebar(cur) -%}
+<nav class="side" aria-label="{{ t('side_label') }}">
+  {% for head, links in nav_groups %}<p class="side-h">{{ head }}</p>
+  <ul>{% for href, lbl in links %}<li><a href="{{ href }}"{% if href == cur %} aria-current="page"{% endif %}>{{ lbl }}</a></li>{% endfor %}</ul>
+  {% endfor %}
+</nav>
+{%- endmacro %}
+
+{# A full-width band with a factory photo as its background (slots: factory-photos/README.md).
+   Until the photo arrives the band is plain navy with a "coming soon" tag. Use with {% call bgband('name') %}...{% endcall %}. #}
+{% macro bgband(name, cls='', eager=false) -%}
+{%- set src = fac(name) -%}
+<section class="bg bg-{{ name }} {{ cls }}{% if not src %} empty{% endif %}">
+  {%- if src %}<img class="bg-img" src="{{ src }}-1600.webp" srcset="{{ src }}-960.webp 960w, {{ src }}-1600.webp 1600w" sizes="100vw" alt="{{ t('fs_' ~ name) }}" width="1600" height="1067"{% if not eager %} loading="lazy"{% endif %}>{% endif %}
+  <div class="wrap bg-in">{{ caller() }}</div>
+  <span class="bg-cap">{% if not src %}{{ t('fac_soon') }}: {% endif %}{{ t('fs_' ~ name) }}</span>
+</section>
+{%- endmacro %}

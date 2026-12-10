@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "parts.html" import item, wa_icon, sidebar %}
+{% block main %}
+<section class="ptitle wrap">
+  <div class="crumbs"><a href="{{ u('/') }}">{{ t('home') }}</a> / {{ L(c.name) }}</div>
+  <h1>{{ L(c.name) }}</h1>
+  <p>{{ L(c.line) }} {{ t('cat_price_note') }}</p>
+</section>
+<section class="sec wrap pt0 with-side">
+  {{ sidebar(current) }}
+  <div class="side-main">
+  {% if filters %}
+  <div class="chips" role="group" aria-label="{{ t('filter') }}">
+    {% for key, lbl in filters %}<button type="button" data-filter="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ lbl }}</button>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="grid" data-grid>{% for p in items %}{{ item(p) }}{% endfor %}</div>
+  </div>
+</section>
+{% if c.slug == 'safety-shoes' %}
+<section class="sec tint">
+  <div class="wrap row-between"><h2>{{ t('not_sure') }}</h2><a class="btn btn-line" href="{{ u('/#choose') }}">{{ t('compare_grades') }}</a></div>
+</section>
+{% endif %}
+<section class="sec dark">
+  <div class="wrap row-between">
+    <div><h2>{{ t('send_list') }}</h2><p class="sub">{{ t('send_list_sub') }}</p></div>
+    <a class="btn" href="{{ wa() }}">{{ wa_icon() }} {{ t('cta_whatsapp') }} <span dir="ltr">{{ site.whatsapp.shown }}</span></a>
+  </div>
+</section>
+{% endblock %}

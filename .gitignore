@@ -1,0 +1,13 @@
+# Private notes: sales plan and hand-over prompts. They explain pricing strategy and must not go into the public repository.
+MARKETING-PLAN.md
+FABLE-PROMPT.md
+FABLE-HANDOFF.md
+# working picture, not part of the site
+shoe-backgrounds-check.jpg
+# Python cache
+__pycache__/
+
+# server code pasted into Google Apps Script; holds the seller TRN and bank details, so it stays on this computer
+orders/
+# preview pictures, not part of the site
+contact-section-preview.jpg

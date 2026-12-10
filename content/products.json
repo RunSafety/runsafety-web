@@ -1,0 +1,421 @@
+{
+ "_note": "STRUCTURE ONLY (categories, photos, links between products). Prices, names and specs live in product-text.json (edited in Pages CMS).",
+ "categories": [
+  {
+   "slug": "safety-shoes",
+   "name": {
+    "en": "Safety shoes",
+    "ar": "أحذية السلامة"
+   },
+   "line": {
+    "en": "High and low leather safety shoes, and sport safety shoes.",
+    "ar": "أحذية سلامة جلدية برقبة مرتفعة ومنخفضة، وأحذية سلامة رياضية."
+   }
+  },
+  {
+   "slug": "workwear",
+   "name": {
+    "en": "Workwear",
+    "ar": "ملابس العمل"
+   },
+   "line": {
+    "en": "Coveralls and pant-shirt sets for site workers.",
+    "ar": "أفرولات وأطقم قميص وبنطلون لعمال المواقع."
+   }
+  },
+  {
+   "slug": "welding",
+   "name": {
+    "en": "Welding",
+    "ar": "اللحام"
+   },
+   "line": {
+    "en": "Welding boots, coveralls with reflective tape and welding gloves.",
+    "ar": "أحذية لحام وأفرولات بشرائط عاكسة وقفازات لحام."
+   }
+  },
+  {
+   "slug": "ppe",
+   "name": {
+    "en": "PPE & accessories",
+    "ar": "معدات الوقاية"
+   },
+   "line": {
+    "en": "Safety helmets, jackets, goggles and gloves.",
+    "ar": "خوذ السلامة والسترات والنظارات والقفازات."
+   }
+  }
+ ],
+ "uses": {
+  "everyday": {
+   "en": "Daily site work",
+   "ar": "العمل اليومي"
+  },
+  "heavy": {
+   "en": "Heavy work",
+   "ar": "الأعمال الشاقة"
+  },
+  "welding": {
+   "en": "Welding",
+   "ar": "اللحام"
+  },
+  "warehouse": {
+   "en": "Warehouses",
+   "ar": "المستودعات"
+  },
+  "crews": {
+   "en": "Big teams",
+   "ar": "الفرق الكبيرة"
+  }
+ },
+ "ladder": [
+  "ssr-23",
+  "sgr-34",
+  "sbf",
+  "srf-666",
+  "sgr-79"
+ ],
+ "products": [
+  {
+   "slug": "sgr-34",
+   "cat": "safety-shoes",
+   "tier": "value",
+   "twin": "smb-48",
+   "cut": "high",
+   "uses": [
+    "everyday"
+   ],
+   "model3d": true,
+   "photos": [
+    "SGR34-hero",
+    "banners/SGR34-banner",
+    "SGR34-side",
+    "SGR34-sole",
+    "SGR34-badge"
+   ],
+   "pairs_with": [
+    "srd-66",
+    "safety-jacket",
+    "hd-pant-shirt"
+   ]
+  },
+  {
+   "slug": "smb-48",
+   "cat": "safety-shoes",
+   "tier": "value",
+   "twin": "sgr-34",
+   "cut": "low",
+   "uses": [
+    "everyday"
+   ],
+   "photos": [
+    "SMB48-hero"
+   ],
+   "pairs_with": [
+    "hd-pant-shirt",
+    "srd-66",
+    "safety-jacket"
+   ]
+  },
+  {
+   "slug": "srf-666",
+   "cat": "safety-shoes",
+   "tier": "premium",
+   "twin": "srf-692",
+   "cut": "high",
+   "uses": [
+    "heavy"
+   ],
+   "model3d": true,
+   "photos": [
+    "SRF666-hero",
+    "banners/SRF666-banner",
+    "SRF666-sole",
+    "SRF666-badge"
+   ],
+   "pairs_with": [
+    "welding-coverall-navy",
+    "srd-66",
+    "safety-goggles"
+   ]
+  },
+  {
+   "slug": "srf-692",
+   "cat": "safety-shoes",
+   "tier": "premium",
+   "twin": "srf-666",
+   "cut": "low",
+   "uses": [
+    "heavy"
+   ],
+   "photos": [
+    "SRF692-hero"
+   ],
+   "pairs_with": [
+    "welding-coverall-navy",
+    "srd-66",
+    "safety-goggles"
+   ]
+  },
+  {
+   "slug": "sbf",
+   "cat": "safety-shoes",
+   "tier": "middle",
+   "twin": null,
+   "cut": "high",
+   "uses": [
+    "everyday"
+   ],
+   "photos": [
+    "SBF-hero"
+   ],
+   "pairs_with": [
+    "srd-66",
+    "safety-jacket"
+   ]
+  },
+  {
+   "slug": "ssr-23",
+   "cat": "safety-shoes",
+   "tier": "entry",
+   "twin": "ssr-22",
+   "cut": "high",
+   "uses": [
+    "crews"
+   ],
+   "model3d": true,
+   "photos": [
+    "SSR23-hero",
+    "banners/SSR23-banner"
+   ],
+   "pairs_with": [
+    "srd-67",
+    "safety-jacket"
+   ]
+  },
+  {
+   "slug": "ssr-22",
+   "cat": "safety-shoes",
+   "tier": "entry",
+   "twin": "ssr-23",
+   "cut": "low",
+   "uses": [
+    "crews"
+   ],
+   "photos": [
+    "SSR22-hero"
+   ],
+   "pairs_with": [
+    "srd-67",
+    "safety-jacket"
+   ]
+  },
+  {
+   "slug": "sgb",
+   "cat": "safety-shoes",
+   "tier": "sport",
+   "twin": null,
+   "cut": "low",
+   "uses": [
+    "warehouse"
+   ],
+   "photos": [
+    "SGB-hero"
+   ],
+   "pairs_with": [
+    "hd-pant-shirt",
+    "safety-jacket"
+   ]
+  },
+  {
+   "slug": "smb",
+   "cat": "safety-shoes",
+   "tier": "sport",
+   "twin": null,
+   "cut": "low",
+   "uses": [
+    "warehouse"
+   ],
+   "photos": [
+    "SMB-hero"
+   ],
+   "pairs_with": [
+    "hd-pant-shirt",
+    "safety-jacket"
+   ]
+  },
+  {
+   "slug": "sgr-79",
+   "cat": "welding",
+   "also": [
+    "safety-shoes"
+   ],
+   "tier": "welding",
+   "twin": null,
+   "cut": "high",
+   "uses": [
+    "welding",
+    "heavy"
+   ],
+   "model3d": true,
+   "photos": [
+    "SGR79-hero",
+    "banners/SGR79-banner"
+   ],
+   "pairs_with": [
+    "welding-coverall-royal-blue",
+    "welding-gloves",
+    "safety-goggles"
+   ]
+  },
+  {
+   "slug": "srd-66",
+   "cat": "workwear",
+   "tier": "workwear",
+   "printable": true,
+   "photos": [
+    "SRD66-hero",
+    "SRD66-angle",
+    "banners/SRD66-banner"
+   ],
+   "pairs_with": [
+    "sgr-34",
+    "srf-666",
+    "safety-jacket"
+   ]
+  },
+  {
+   "slug": "srd-67",
+   "cat": "workwear",
+   "tier": "workwear",
+   "printable": true,
+   "photos": [
+    "SRD67-hero",
+    "flatlay/SRD67-flatlay"
+   ],
+   "pairs_with": [
+    "ssr-23",
+    "sgr-34",
+    "safety-jacket"
+   ]
+  },
+  {
+   "slug": "hd-pant-shirt",
+   "cat": "workwear",
+   "tier": "workwear",
+   "printable": true,
+   "photos": [
+    "HDPS-hero",
+    "HDPS-angle",
+    "banners/HDPS-banner",
+    "flatlay/HDPS-flatlay"
+   ],
+   "pairs_with": [
+    "sgr-34",
+    "smb-48",
+    "safety-jacket"
+   ]
+  },
+  {
+   "slug": "welding-coverall-royal-blue",
+   "cat": "welding",
+   "also": [
+    "workwear"
+   ],
+   "tier": "welding",
+   "printable": true,
+   "photos": [
+    "WCROYAL-hero",
+    "WCROYAL-angle",
+    "banners/WCROYAL-banner"
+   ],
+   "pairs_with": [
+    "sgr-79",
+    "welding-gloves",
+    "safety-goggles"
+   ]
+  },
+  {
+   "slug": "welding-coverall-navy",
+   "cat": "welding",
+   "also": [
+    "workwear"
+   ],
+   "tier": "welding",
+   "printable": true,
+   "photos": [
+    "WCNAVY-hero",
+    "flatlay/WCNAVY-flatlay"
+   ],
+   "pairs_with": [
+    "sgr-79",
+    "welding-gloves",
+    "safety-goggles"
+   ]
+  },
+  {
+   "slug": "welding-gloves",
+   "cat": "welding",
+   "also": [
+    "ppe"
+   ],
+   "tier": "accessory",
+   "photos": [
+    "GLOVES-red",
+    "GLOVES-yellow",
+    "GLOVES-plain"
+   ],
+   "pairs_with": [
+    "sgr-79",
+    "welding-coverall-royal-blue"
+   ],
+   "square": true
+  },
+  {
+   "slug": "safety-jacket",
+   "cat": "ppe",
+   "tier": "accessory",
+   "printable": true,
+   "photos": [
+    "JACKET-orb"
+   ],
+   "pairs_with": [
+    "sgr-34",
+    "srd-66"
+   ],
+   "square": true
+  },
+  {
+   "slug": "safety-goggles",
+   "cat": "ppe",
+   "tier": "accessory",
+   "photos": [
+    "goggles-srg392-clear",
+    "goggles-srg391-dark",
+    "goggles-white-clear",
+    "goggles-black-dark"
+   ],
+   "pairs_with": [
+    "sgr-34",
+    "safety-jacket"
+   ]
+  },
+  {
+   "slug": "safety-helmet",
+   "cat": "ppe",
+   "tier": "accessory",
+   "photos": [
+    "helmet-blue",
+    "helmet-white",
+    "helmet-yellow",
+    "helmet-red",
+    "helmet-green",
+    "helmet-orange"
+   ],
+   "pairs_with": [
+    "sgr-34",
+    "safety-jacket"
+   ]
+  }
+ ]
+}
