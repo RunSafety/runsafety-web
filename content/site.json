@@ -10,7 +10,7 @@
   "number": "971503757978",
   "shown": "+971 50 375 7978"
  },
- "order_endpoint": "",
+ "order_endpoint": "https://script.google.com/macros/s/AKfycbwf_YAeZ7Zomb6KLINU5JwAoTuU3NmgsTAMYSbc5SAJwSCrxS6-pLRxVnWq5vzySfg/exec",
  "card_payment_link": "",
  "ga4_id": "",
  "firebase": {

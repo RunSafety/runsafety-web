@@ -43,9 +43,13 @@ Apple login was not added: it needs a paid Apple Developer account ($99/year). I
 2. Paste it in Pages CMS → **Contacts, delivery & company → Google Analytics 4 ID**.
 3. In GA: **Admin → Data collection**: leave **Google signals off**. **Admin → Data retention**: 14 months.
 
-The cookie banner appears only once the ID is set, and tracking starts only after a visitor presses **Accept**.
+The cookie banner shows on every page. Tracking starts only once the ID is set AND the visitor presses **Accept** (a choice is asked again after 12 months).
 Events you will see: page views, `add_to_cart`, `begin_checkout`, `purchase` (an order sent, with its value and how they pay), `kit_to_order`, `whatsapp_click`, `login`, `sign_up`.
 Monthly check: Reports → Engagement → Pages (which pages people leave), Monetization/Events (how many start checkout vs send), Tech (phone vs laptop).
+
+## Admin dashboard (sales, orders, customers, logins, visitors)
+
+A private back office that only your Google account can open. Setup: `orders/admin/ADMIN-SETUP.md` (kept on this computer, not in GitHub).
 
 ## 4. Card payment link (when you choose a payment company)
 

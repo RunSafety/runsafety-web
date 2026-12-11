@@ -90,6 +90,11 @@ def check_content():
     for k in kits["kits"]:
         bad += [f"kits.{k['id']}: no product called {slug}" for slug in k["items"] if slug not in BY]
         bad += [f"kits.{k['id']}: quantity of {slug} must be 1 or more" for slug, q in k["items"].items() if not isinstance(q, int) or q < 1]
+    for x in tools:  # tool photos go into <img src>: only pictures of this site
+        if x.get("photo") and not re.fullmatch(r"/img/[\w/.-]+\.(webp|jpg|jpeg|png)", x["photo"]): bad.append(f"tools: photo must be a picture under /img/ ({x['photo']})")
+    # uploads through the CMS land in docs/img: a script-capable file there (SVG, HTML, JS) would run on runsafety.ae itself
+    for d, _, files in os.walk(os.path.join(OUT, "img")):
+        bad += [f"docs/img: file type not allowed (remove it): {f}" for f in files if not re.search(r"\.(webp|jpg|jpeg|png|json|ico|gif|avif)$", f, re.I)]
     for p in P:
         if p["price"] is not None and (not isinstance(p["price"], (int, float)) or p["price"] < 0): bad.append(f"{p['slug']}: price must be a number (or empty)")
     assert not bad, "\n".join(bad)
@@ -177,19 +182,21 @@ INLINE_JS = re.compile(r'<script(?![^>]*\bsrc=)(?![^>]*application/json)[^>]*>(.
 def add_csp(html, auth=False):
     hashes = sorted({"'sha256-" + base64.b64encode(hashlib.sha256(m.encode("utf-8")).digest()).decode() + "'" for m in INLINE_JS.findall(html)})
     script = ["'self'"] + hashes + ["https://cdn.jsdelivr.net/npm/three@0.170.0/"]
-    connect = ["'self'", "https://script.google.com", "https://script.googleusercontent.com"]
+    ep = site.get("order_endpoint") or ""
+    # orders and login reports may go only to OUR order inbox (its exact address), plus the Google host it answers from
+    connect = ["'self'"] + ([ep, "https://script.googleusercontent.com"] if ep else [])
     img = ["'self'", "data:", "blob:"]; frame = []
     if GA:
         script += ["https://www.googletagmanager.com"]
         connect += ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"]
         img += ["https://*.google-analytics.com", "https://*.googletagmanager.com"]
     if auth and FB_ON:
-        script += [f"https://www.gstatic.com/firebasejs/{FIREBASE_V}/", "https://apis.google.com"]
+        script += [f"https://www.gstatic.com/firebasejs/{FIREBASE_V}/", "https://apis.google.com/js/"]
         connect += ["https://identitytoolkit.googleapis.com", "https://securetoken.googleapis.com"]
         frame += [f"https://{FB['authDomain']}", "https://accounts.google.com"]
     csp = (f"default-src 'self'; script-src {' '.join(script)}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
            f"font-src 'self' https://fonts.gstatic.com; img-src {' '.join(img)}; connect-src {' '.join(connect)}; "
-           f"frame-src {' '.join(frame) or chr(39) + 'none' + chr(39)}; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'")
+           f"frame-src {' '.join(frame) or chr(39) + 'none' + chr(39)}; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
     return html.replace("<!--CSP-->", f'<meta http-equiv="Content-Security-Policy" content="{csp}">', 1)
 
 def render(env, lang, tpl, path, **ctx):

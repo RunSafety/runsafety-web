@@ -5,6 +5,7 @@
 media:
   input: docs/img
   output: /img
+  extensions: [webp, jpg, jpeg, png]   # pictures only: an uploaded SVG or HTML file could run script on the site
 content:
   - name: products
     label: Products & prices

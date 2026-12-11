@@ -4,7 +4,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification,
-  sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signOut, updateProfile
+  sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signOut, updateProfile, getAdditionalUserInfo
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 
 const D = JSON.parse(document.getElementById('run-data').textContent), S = D.s;
@@ -12,6 +12,16 @@ const auth = getAuth(initializeApp(D.fb));
 auth.languageCode = D.lang;
 const $ = (s, r) => (r || document).querySelector(s);
 const track = (n, p) => { if (window.runTrack) window.runTrack(n, p || {}); };
+// Tell the order inbox that someone logged in or made an account, so it shows in the admin dashboard (Logins).
+// Only the short-lived login token is sent: the inbox asks Google who it belongs to, so nobody can report a login for someone else.
+const report = async (kind, method) => {
+  if (!D.endpoint || !auth.currentUser) return;
+  try {
+    const token = await auth.currentUser.getIdToken();
+    await fetch(D.endpoint, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'login', kind, method, lang: D.lang, token }) });
+  } catch (e) { /* the login itself already worked; the report is only for statistics */ }
+};
 
 // for run.js (checkout): who is logged in, and a short-lived token the order inbox checks
 window.runAuth = { user: null, token: () => auth.currentUser ? auth.currentUser.getIdToken() : Promise.resolve('') };
@@ -83,10 +93,12 @@ if (box) {
         if (name) await updateProfile(r.user, { displayName: name });
         await sendEmailVerification(r.user);
         track('sign_up', { method: 'password' });
+        await report('sign_up', 'password');
         say(S.lg_verify_sent, true);
       } else {
         await signInWithEmailAndPassword(auth, email, pass);
         track('login', { method: 'password' });
+        await report('login', 'password');
         location.href = nextUrl;
       }
     });
@@ -98,8 +110,10 @@ if (box) {
     run(async () => { try { await sendPasswordResetEmail(auth, email); } catch (e) { if (/too-many/.test(e.code || '')) throw e; } say(S.lg_reset_sent, true); });
   });
   $('[data-google]', box).addEventListener('click', () => run(async () => {
-    await signInWithPopup(auth, new GoogleAuthProvider());
-    track('login', { method: 'google' });
+    const r = await signInWithPopup(auth, new GoogleAuthProvider());
+    const isNew = !!(getAdditionalUserInfo(r) || {}).isNewUser;
+    track(isNew ? 'sign_up' : 'login', { method: 'google' });
+    await report(isNew ? 'sign_up' : 'login', 'google');
     location.href = nextUrl;
   }));
   $('[data-logout]', box).addEventListener('click', async () => { await signOut(auth); setMode('in'); });

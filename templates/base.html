@@ -18,6 +18,9 @@
 <meta name="theme-color" content="#0D1126">
 <meta name="color-scheme" content="light">
 {% if site.draft or noindex %}<meta name="robots" content="noindex">{% endif %}
+<style id="frame-guard">html{display:none}</style><noscript><style>html{display:block!important}</style></noscript>
+<script>/* other websites must not show this site inside a frame (clickjacking): GitHub Pages cannot send the header that stops it */
+if(self===top){var g=document.getElementById('frame-guard');g.parentNode.removeChild(g)}else{top.location=self.location.href}</script>
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Saira+Extra+Condensed:wght@800;900&family=Public+Sans:wght@400;600;700;800{% if lang == 'ar' %}&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Cairo:wght@800;900{% endif %}&display=swap">
@@ -64,7 +67,7 @@ try{if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&
   <a href="{{ u('/') }}"><img src="/img/run-safety-logo-white.png" alt="RUN Safety" width="46" height="26"></a>
   <span>{{ t('foot_line') }} {{ t('vat_note') }}</span>
   <nav aria-label="Footer">
-    <a href="{{ u('/kit.html') }}">{{ t('nav_kit') }}</a><a href="{{ u('/standards.html') }}">{{ t('nav_standards') }}</a><a href="{{ u('/printing.html') }}">{{ t('nav_printing') }}</a><a href="{{ u('/about.html') }}">{{ t('nav_about') }}</a><a href="{{ u('/contact.html') }}">{{ t('nav_contact') }}</a><a href="{{ u('/terms.html') }}">{{ t('nav_terms') }}</a><a href="{{ u('/privacy.html') }}">{{ t('nav_privacy') }}</a>{% if ga %}<button type="button" class="ck-open" data-ck-open>{{ t('ck_settings') }}</button>{% endif %}<a href="{{ other_url }}">{{ t('switch_to') }}</a>
+    <a href="{{ u('/kit.html') }}">{{ t('nav_kit') }}</a><a href="{{ u('/standards.html') }}">{{ t('nav_standards') }}</a><a href="{{ u('/printing.html') }}">{{ t('nav_printing') }}</a><a href="{{ u('/about.html') }}">{{ t('nav_about') }}</a><a href="{{ u('/contact.html') }}">{{ t('nav_contact') }}</a><a href="{{ u('/terms.html') }}">{{ t('nav_terms') }}</a><a href="{{ u('/privacy.html') }}">{{ t('nav_privacy') }}</a><button type="button" class="ck-open" data-ck-open>{{ t('ck_settings') }}</button><a href="{{ other_url }}">{{ t('switch_to') }}</a>
   </nav>
 </div></footer>
 {% block after %}{% endblock %}
@@ -80,17 +83,15 @@ try{if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&
   <button class="pop-pill" type="button" hidden><img src="{{ img(by['sgr-34'], 1, 640) }}" alt="" width="40" height="40">{{ t('pop_open') }}</button>
 </aside>
 {% endif %}
-{% if ga %}
 <div class="ck" data-ck role="region" aria-label="{{ t('ck_settings') }}" hidden>
   <p>{{ t('ck_text') }} <a href="{{ u('/privacy.html') }}">{{ t('nav_privacy') }}</a></p>
   <div class="ck-btns"><button type="button" class="btn btn-line" data-ck-no>{{ t('ck_no') }}</button><button type="button" class="btn btn-tag" data-ck-yes>{{ t('ck_yes') }}</button></div>
 </div>
-{% endif %}
 <script type="application/json" id="run-data">{{ run_data }}</script>
 <script src="/js/run.js?v={{ asset_v }}" defer></script>
 <script src="/js/fx.js?v={{ asset_v }}" defer></script>
 <script src="/js/motion.js?v={{ asset_v }}" defer></script>
-{% if ga %}<script src="/js/consent.js?v={{ asset_v }}" defer></script>{% endif %}
+<script src="/js/consent.js?v={{ asset_v }}" defer></script>
 {% if fb_on and kind in ('login', 'order') %}<script type="importmap">{"integrity":{{ '{' }}{% for f, h in firebase_sri.items() %}"https://www.gstatic.com/firebasejs/{{ firebase_v }}/{{ f }}":"{{ h }}"{{ ',' if not loop.last }}{% endfor %}{{ '}' }}}</script>
 <script type="module" src="/js/auth.js?v={{ asset_v }}"></script>{% endif %}
 {% block scripts %}{% endblock %}
