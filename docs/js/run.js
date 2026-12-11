@@ -1,6 +1,13 @@
 // RUN Safety: menu, gallery, toggles, order cart, kit builder, checkout.
 // Prices come from the #run-data JSON that build.py writes from content/products.json (one source for every total).
 (function () {
+  // 8 random letters/digits (no look-alikes such as 0/O, 1/I): about a trillion choices a day, so two orders never share a number
+  function refTail() {
+    var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '', b = new Uint8Array(8);
+    (window.crypto || window.msCrypto).getRandomValues(b);
+    for (var i = 0; i < 8; i++) out += A[b[i] % 32];
+    return out;
+  }
   var D = JSON.parse(document.getElementById('run-data').textContent);
   var S = D.s, P = D.products;
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -323,7 +330,7 @@
       if (pay === 'invoice' && invRadio.disabled) pay = 'cod';
       var payName = $('input[name="pay"][value="' + pay + '"]', form).closest('.pay-opt').querySelector('b').textContent;
       var st = render(), d = new Date();
-      var ref = 'RS-' + String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + Math.floor(1000 + Math.random() * 9000);
+      var ref = 'RS-' + String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + refTail();
       var fields = {}; ['company', 'emirate', 'area', 'name', 'email', 'po', 'notes'].forEach(function (n) { fields[n] = form[n] ? form[n].value.trim().slice(0, n === 'notes' ? 1000 : 120) : ''; }); fields.trn = trn; fields.phone = phone;
       var lines = st.c.map(function (l) { var p = P[l.slug]; return '- ' + (p.code ? p.code + ' ' : '') + p.name + ' x ' + l.qty + ' ' + unitName(p, l.qty) + (l.sizes ? ' (' + l.sizes + ')' : '') + (l.logo ? ' + logo' : '') + (p.price ? ' = ' + money(lineTotal(l)) : ''); });
       var text = [(D.lang === 'ar' ? 'طلب جديد ' : 'New order ') + ref, fields.company + ' | TRN ' + trn, fields.emirate + (fields.area ? ', ' + fields.area : '') + ' | ' + fields.phone]
