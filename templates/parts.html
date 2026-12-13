@@ -35,31 +35,64 @@
 </a>
 {%- endmacro %}
 
+{# words the order/kit code needs in the browser (build.py's data.s is not ours to change): one JSON attribute #}
+{% macro ord_s() -%}
+data-ord='{{ {"crew": t("ord_crew"), "worker": t("ord_worker"), "workers": t("ord_workers"), "about": t("ord_about"), "for_each": t("ord_for_each"),
+  "min_ok": t("ord_min_ok"), "min_add": t("ord_min_add"), "min_more": t("ord_min_more"), "min_none": t("ord_min_none"), "not_added": t("ord_not_added"),
+  "less": t("ord_less"), "more": t("ord_more"), "each": t("ord_each"), "model": t("ord_model"), "item": t("ord_item"), "items": t("ord_items"),
+  "include": t("ord_include"), "pairs": t("ord_pairs"), "free_more": t("ord_free_more"), "free_ok": t("ord_free_ok")}|tojson }}'
+{%- endmacro %}
+
+{% macro ord_minus() -%}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>{%- endmacro %}
+{% macro ord_plus() -%}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{%- endmacro %}
+
+{# Price calculator, laid out like a site board: 1. how many workers, 2. what each one needs; beside it the crew list (a receipt) with the total.
+   run.js fills the rows and the list; order.js slides up the phone total bar. #}
 {% macro kit_builder(compact=false) -%}
-<div class="kb on-paper" data-kit-builder>
-  <div class="kb-top">
-    <span class="lbl">{{ t('kit_start') }}</span>
-    <div class="chips kb-presets" role="group" aria-label="{{ t('kit_start') }}"></div>
-  </div>
-  <div class="kb-rows" aria-live="polite"></div>
-  {# add an item: a button opens a picker with photo, code and price; one tap adds the product (run.js fills it) #}
-  <div class="kb-add">
-    <button type="button" class="kb-add-btn" aria-expanded="false" aria-controls="kb-pick-{{ 'c' if compact else 'f' }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ t('kit_add_item') }}</button>
-    <div class="kb-pick" id="kb-pick-{{ 'c' if compact else 'f' }}" hidden>
-      <p class="note kb-pick-hint">{{ t('kit_pick_hint') }}</p>
-      <div class="chips kb-cats" role="group" aria-label="{{ t('filter') }}"></div>
-      <div class="kb-tiles"></div>
-      <p class="kb-none" hidden>{{ t('kit_pick_none') }}</p>
-      <button type="button" class="btn btn-line kb-pick-done">{{ t('kit_pick_done') }}</button>
+{% set id = 'c' if compact else 'f' %}
+<div class="kb ob-board" data-kit-builder {{ ord_s() }}>
+  <div class="ob-main on-paper">
+    <div class="ob-step"><span class="ob-n" aria-hidden="true">1</span><h3 id="kb-w-{{ id }}">{{ t('ord_step_workers') }}</h3></div>
+    <div class="ob-workers">
+      <div class="ob-stepper kb-workers" role="group" aria-labelledby="kb-w-{{ id }}">
+        <button type="button" class="ob-st" data-w="-1" aria-label="{{ t('ord_less_w') }}">{{ ord_minus() }}</button>
+        <label class="ob-wf"><span class="sr">{{ t('kit_workers') }}</span><input type="number" min="1" max="100000" value="30" inputmode="numeric"></label>
+        <button type="button" class="ob-st" data-w="1" aria-label="{{ t('ord_more_w') }}">{{ ord_plus() }}</button>
+      </div>
+      <div class="ob-quick" role="group" aria-label="{{ t('ord_quick') }}">{% for n in [10, 30, 50, 100, 250] %}<button type="button" data-set="{{ n }}" aria-pressed="false">{{ n }}</button>{% endfor %}</div>
+    </div>
+    <div class="ob-step"><span class="ob-n" aria-hidden="true">2</span><h3>{{ t('ord_step_need') }}</h3></div>
+    <div class="kb-top">
+      <span class="lbl">{{ t('kit_start') }}</span>
+      <div class="chips kb-presets" role="group" aria-label="{{ t('kit_start') }}"></div>
+    </div>
+    <ul class="kb-rows ob-items" aria-live="polite"></ul>
+    {# add an item: a button opens a picker with photo, code and price; one tap adds the product (run.js fills it) #}
+    <div class="kb-add">
+      <button type="button" class="kb-add-btn" aria-expanded="false" aria-controls="kb-pick-{{ id }}">{{ ord_plus() }}{{ t('kit_add_item') }}</button>
+      <div class="kb-pick" id="kb-pick-{{ id }}" hidden>
+        <p class="note kb-pick-hint">{{ t('kit_pick_hint') }}</p>
+        <div class="chips kb-cats" role="group" aria-label="{{ t('filter') }}"></div>
+        <div class="kb-tiles"></div>
+        <p class="kb-none" hidden>{{ t('kit_pick_none') }}</p>
+        <button type="button" class="btn btn-line kb-pick-done">{{ t('kit_pick_done') }}</button>
+      </div>
     </div>
   </div>
-  <div class="kb-sum">
-    <div><span class="lbl">{{ t('kit_per_worker') }}</span><span class="kb-per"></span></div>
-    <label class="kb-workers"><span class="lbl">{{ t('kit_workers') }}</span><input type="number" min="1" value="20" inputmode="numeric"></label>
-    <div><span class="lbl">{{ t('kit_total') }}</span><span class="kb-total"></span></div>
+  <aside class="ob-rcpt" data-ord-rcpt aria-labelledby="kb-r-{{ id }}">
+    <div class="ob-rhead"><h3 id="kb-r-{{ id }}">{{ t('ord_crew') }}</h3><span class="ob-rno" data-kb-crew></span></div>
+    <ol class="ob-lines" data-kb-lines aria-live="polite"></ol>
+    <div class="ob-total"><span>{{ t('kit_total') }}</span><strong class="ob-tag kb-total"></strong></div>
+    <p class="ob-per">{{ t('ord_about') }} <b class="kb-per"></b> {{ t('ord_for_each') }}</p>
+    <div class="ob-meter" data-kb-meter><div class="ob-bar"><i></i></div><p></p></div>
+    {% if site.free_delivery_from %}<div class="ob-meter ob-free" data-free="{{ site.free_delivery_from }}"><p class="ob-goal">{{ t('free_del') }} {{ t('free_del_from') }} {{ t('aed') }} {{ site.free_delivery_from|money }}</p><div class="ob-bar"><i></i></div><p></p></div>{% endif %}
+    <label class="ob-deliver"><span>{{ t('ord_deliver') }}</span><select data-kb-emirate>{% for r in live %}{% for a in r.areas %}<option>{{ L(a) }}</option>{% endfor %}{% endfor %}</select></label>
+    <button type="button" class="btn btn-full btn-tag kb-to-order">{{ t('kit_add_order') }}</button>
+  </aside>
+  <div class="ob-mbar" data-ord-bar aria-hidden="true">
+    <div class="ob-mbar-t"><small>{{ t('ord_crew') }}</small><b data-bar-tot></b></div>
+    <button type="button" class="btn btn-tag" data-bar-go tabindex="-1">{{ t('kit_add_order') }}</button>
   </div>
-  <p class="note">{{ t('vat_note') }} {{ t('kit_pairs_note') }}</p>
-  <button type="button" class="btn btn-full kb-to-order" style="background:var(--tag);border-color:var(--tag);color:var(--navy)">{{ t('kit_add_order') }}</button>
 </div>
 {%- endmacro %}
 

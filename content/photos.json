@@ -1,0 +1,13 @@
+{
+  "_note": "Pictures you can change without code. Upload a photo in the box; leave a box empty to keep the picture the site has now. Photos are resized automatically.",
+  "launch": { "image": "", "black_white": true },
+  "making": [
+    { "step": "1 Cutting", "image": "" },
+    { "step": "2 Stitching", "image": "" },
+    { "step": "3 Moulding", "image": "" },
+    { "step": "4 Checking", "image": "" },
+    { "step": "5 Packing", "image": "" },
+    { "step": "6 To your site", "image": "" }
+  ],
+  "products": []
+}

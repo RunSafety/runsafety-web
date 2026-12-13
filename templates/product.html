@@ -24,8 +24,7 @@
         {% else %}<a href="{{ u('/products/' ~ twin.slug ~ '.html') }}">{{ t('high_x') }} · {{ twin.code }}</a><span>{{ t('low_x') }}</span>{% endif %}
       </div>
       {% endif %}
-      <div class="price-row">{{ price(p, 'lg') }}<span class="note">{{ t('excl_vat') }}</span></div>
-      <p class="note">{{ t('vat_note') }} {{ t('bulk_note') }}.</p>
+      <div class="price-row">{{ price(p, 'lg') }}</div>
       <p class="stock-pill">{{ t('in_stock') }}</p>
       {% if p.explain %}<p class="explain">{{ L(p.explain) }}</p>{% endif %}
       <ul class="feats">{% for f in L(p.features) %}<li>{{ f }}</li>{% endfor %}<li class="muted">{{ t('best_for') }}: {{ L(p.best_for) }}</li></ul>
@@ -36,7 +35,7 @@
         <label for="sizes">{{ t('sizes_label') }}<textarea id="sizes" name="sizes" maxlength="500" placeholder="{{ t('sizes_ph') }}"></textarea></label>
         {% endif %}
         {% if p.printable %}<label class="check"><input type="checkbox" name="logo"> {{ t('add_logo') }}</label>{% endif %}
-        {% if p.price %}{% set tot = default_qty * p.price %}<p class="sum" data-sum data-price="{{ p.price }}" aria-live="polite">{{ t('list_price') }}: {{ t('aed') }} {{ tot|money }} ({{ t('excl_vat') }}).{% if tot < site.min_order %} {{ t('add_more_pre') }} {{ t('aed') }} {{ (site.min_order - tot)|money }} {{ t('add_more_post') }}{% else %} {{ t('bulk_note') }}.{% endif %}</p>{% endif %}
+        {% if p.price %}{% set tot = default_qty * p.price %}<p class="sum" data-sum data-price="{{ p.price }}" aria-live="polite">{{ t('list_price') }}: {{ t('aed') }} {{ tot|money }}.{% if tot < site.min_order %} {{ t('add_more_pre') }} {{ t('aed') }} {{ (site.min_order - tot)|money }} {{ t('add_more_post') }}{% endif %}</p>{% endif %}
         <button class="btn btn-full btn-tag" type="submit">{{ t('add_to_order') }}</button>
         <p class="added" data-added hidden>{{ t('added') }}. <a href="{{ u('/order.html') }}">{{ t('view_order') }}</a></p>
         <a class="wa-alt" href="{{ wa(t('wa_quote_for') ~ ' ' ~ label(p) ~ '. ' ~ t('wa_qty') ~ ' ') }}">{{ wa_icon() }} {{ t('quick_wa') }}</a>

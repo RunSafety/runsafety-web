@@ -88,8 +88,8 @@
   },
   {
    "key": "util_wholesale",
-   "en": "Wholesale prices, without VAT",
-   "ar": "أسعار الجملة، بدون الضريبة"
+   "en": "Wholesale prices",
+   "ar": "أسعار الجملة"
   },
   {
    "key": "util_stock",
@@ -200,6 +200,16 @@
    "key": "home_desc",
    "en": "Wholesale safety shoes, coveralls and welding items for companies in the UAE. Prices on every product. Stock in Ajman. Delivery in 2–3 days.",
    "ar": "أحذية سلامة وأفرولات ومستلزمات لحام بالجملة للشركات في الإمارات. الأسعار على كل منتج. المخزون في عجمان. التوصيل خلال 2–3 أيام."
+  },
+  {
+   "key": "launch_kicker",
+   "en": "Wholesale safety shoes and workwear · UAE",
+   "ar": "أحذية سلامة وملابس عمل بالجملة · الإمارات"
+  },
+  {
+   "key": "launch_more",
+   "en": "See what we sell",
+   "ar": "شاهد ما نبيع"
   },
   {
    "key": "hero1_kicker",
@@ -953,8 +963,8 @@
   },
   {
    "key": "o_thanks_wa",
-   "en": "Also send it on WhatsApp for a faster reply",
-   "ar": "أرسله أيضًا عبر واتساب لرد أسرع"
+   "en": "Also send on WhatsApp",
+   "ar": "أرسله أيضًا عبر واتساب"
   },
   {
    "key": "o_err_trn",
@@ -1500,6 +1510,11 @@
    "key": "s3d_end",
    "en": "↓ Continue",
    "ar": "↓ تابع"
+  },
+  {
+   "key": "s3d_upper",
+   "en": "Leather upper",
+   "ar": "الجزء العلوي الجلدي"
   },
   {
    "key": "s3d_end_touch",
@@ -2080,6 +2095,311 @@
    "key": "hm_stock_p",
    "en": "Containers of boxed shoes come to our store in Ajman, so most orders reach you in 2–3 days.",
    "ar": "تصل حاويات الأحذية المعبأة إلى مخزننا في عجمان، لذلك تصلك معظم الطلبات خلال 2–3 أيام."
+  },
+  {
+   "key": "free_del",
+   "en": "Free delivery",
+   "ar": "توصيل مجاني"
+  },
+  {
+   "key": "free_del_from",
+   "en": "from",
+   "ar": "من"
+  },
+  {
+   "key": "qv_close",
+   "en": "Close",
+   "ar": "إغلاق"
+  },
+  {
+   "key": "qv_full",
+   "en": "Open the full page",
+   "ar": "افتح الصفحة كاملة"
+  },
+  {
+   "key": "lq_low",
+   "en": "Lowest price",
+   "ar": "أقل سعر"
+  },
+  {
+   "key": "lq_best",
+   "en": "Best quality",
+   "ar": "أفضل جودة"
+  },
+  {
+   "key": "lq_head1",
+   "en": "Send us your list.",
+   "ar": "أرسل لنا قائمتك."
+  },
+  {
+   "key": "lq_head2",
+   "en": "Get a price on WhatsApp.",
+   "ar": "واحصل على السعر عبر واتساب."
+  },
+  {
+   "key": "lq_s1",
+   "en": "Send the shoe model, sizes and how many on WhatsApp.",
+   "ar": "أرسل موديل الحذاء والمقاسات والعدد عبر واتساب."
+  },
+  {
+   "key": "lq_s2",
+   "en": "We send you the price.",
+   "ar": "نرسل لك السعر."
+  },
+  {
+   "key": "lq_s3",
+   "en": "We deliver to your site in 2–3 days.",
+   "ar": "نوصل إلى موقعك خلال 2–3 أيام."
+  },
+  {
+   "key": "lq_wa",
+   "en": "WhatsApp us",
+   "ar": "راسلنا على واتساب"
+  },
+  {
+   "key": "lq_email",
+   "en": "Or email",
+   "ar": "أو راسلنا على البريد"
+  },
+  {
+   "key": "lq_min",
+   "en": "Minimum order",
+   "ar": "أقل طلب"
+  },
+  {
+   "key": "lq_ask",
+   "en": "Ask for",
+   "ar": "اسأل عن"
+  },
+  {
+   "key": "ord_step_workers",
+   "en": "How many workers?",
+   "ar": "كم عدد العمال؟"
+  },
+  {
+   "key": "ord_step_need",
+   "en": "What does each worker need?",
+   "ar": "ماذا يحتاج كل عامل؟"
+  },
+  {
+   "key": "ord_less_w",
+   "en": "One worker less",
+   "ar": "عامل أقل"
+  },
+  {
+   "key": "ord_more_w",
+   "en": "One worker more",
+   "ar": "عامل أكثر"
+  },
+  {
+   "key": "ord_quick",
+   "en": "Quick pick",
+   "ar": "اختيار سريع"
+  },
+  {
+   "key": "ord_crew",
+   "en": "Crew list",
+   "ar": "قائمة العمال"
+  },
+  {
+   "key": "ord_worker",
+   "en": "worker",
+   "ar": "عامل"
+  },
+  {
+   "key": "ord_workers",
+   "en": "workers",
+   "ar": "عامل"
+  },
+  {
+   "key": "ord_about",
+   "en": "About",
+   "ar": "حوالي"
+  },
+  {
+   "key": "ord_for_each",
+   "en": "for each worker",
+   "ar": "لكل عامل"
+  },
+  {
+   "key": "ord_min_ok",
+   "en": "Above the minimum order. Ready to send.",
+   "ar": "أعلى من الحد الأدنى للطلب. جاهز للإرسال."
+  },
+  {
+   "key": "ord_min_add",
+   "en": "Add",
+   "ar": "أضف"
+  },
+  {
+   "key": "ord_min_more",
+   "en": "more. The minimum order is AED 2,000.",
+   "ar": "أخرى. الحد الأدنى للطلب 2,000 درهم."
+  },
+  {
+   "key": "ord_min_none",
+   "en": "Tick at least one item.",
+   "ar": "اختر منتجًا واحدًا على الأقل."
+  },
+  {
+   "key": "ord_free_more",
+   "en": "more for free delivery.",
+   "ar": "أخرى للتوصيل المجاني."
+  },
+  {
+   "key": "ord_free_ok",
+   "en": "Delivery is free.",
+   "ar": "التوصيل مجاني."
+  },
+  {
+   "key": "ord_not_added",
+   "en": "not added",
+   "ar": "غير مضاف"
+  },
+  {
+   "key": "ord_less",
+   "en": "Less",
+   "ar": "أقل"
+  },
+  {
+   "key": "ord_more",
+   "en": "More",
+   "ar": "أكثر"
+  },
+  {
+   "key": "ord_each",
+   "en": "Each worker",
+   "ar": "لكل عامل"
+  },
+  {
+   "key": "ord_model",
+   "en": "Model",
+   "ar": "الموديل"
+  },
+  {
+   "key": "ord_item",
+   "en": "item",
+   "ar": "منتج"
+  },
+  {
+   "key": "ord_items",
+   "en": "items",
+   "ar": "منتجات"
+  },
+  {
+   "key": "ord_include",
+   "en": "Include",
+   "ar": "أضف"
+  },
+  {
+   "key": "ord_pairs",
+   "en": "pairs",
+   "ar": "زوج"
+  },
+  {
+   "key": "ord_deliver",
+   "en": "Deliver to",
+   "ar": "التوصيل إلى"
+  },
+  {
+   "key": "ord_your_items",
+   "en": "Your items",
+   "ar": "منتجاتك"
+  },
+  {
+   "key": "mk_l1",
+   "en": "Cutting",
+   "ar": "القص"
+  },
+  {
+   "key": "mk_l2",
+   "en": "Stitching",
+   "ar": "الخياطة"
+  },
+  {
+   "key": "mk_l3",
+   "en": "Sole",
+   "ar": "النعل"
+  },
+  {
+   "key": "mk_l4",
+   "en": "Checks",
+   "ar": "الفحص"
+  },
+  {
+   "key": "mk_l5",
+   "en": "Packing",
+   "ar": "التغليف"
+  },
+  {
+   "key": "mk_l6",
+   "en": "Delivery",
+   "ar": "التوصيل"
+  },
+  {
+   "key": "mk_w1",
+   "en": "Cutting",
+   "ar": "القص"
+  },
+  {
+   "key": "mk_w2",
+   "en": "Stitching",
+   "ar": "الخياطة"
+  },
+  {
+   "key": "mk_w3",
+   "en": "Moulding",
+   "ar": "صب النعل"
+  },
+  {
+   "key": "mk_w4",
+   "en": "Checking",
+   "ar": "الفحص"
+  },
+  {
+   "key": "mk_w5",
+   "en": "Packing",
+   "ar": "التغليف"
+  },
+  {
+   "key": "mk_w6",
+   "en": "To your site",
+   "ar": "إلى موقعك"
+  },
+  {
+   "key": "mk_t1",
+   "en": "Thick leather, cut piece by piece at our factory in Kanpur, India.",
+   "ar": "جلد سميك يُقص قطعةً قطعة في مصنعنا في كانبور بالهند."
+  },
+  {
+   "key": "mk_t2",
+   "en": "Double stitching holds the upper. The steel toe cap goes inside.",
+   "ar": "خياطة مزدوجة تمسك الجزء العلوي، ومقدمة الحديد تُركَّب بداخله."
+  },
+  {
+   "key": "mk_t3",
+   "en": "The PU sole is moulded onto the upper, so it does not come apart.",
+   "ar": "يُصب نعل PU على الجزء العلوي، فلا ينفصل عنه."
+  },
+  {
+   "key": "mk_t4",
+   "en": "Three checks on every pair: stitching, sole and toe cap. The toe cap is tested against a 200 joule hit.",
+   "ar": "ثلاثة فحوصات لكل زوج: الخياطة والنعل ومقدمة الحماية. مقدمة الحماية مختبرة ضد ضربة بقوة 200 جول."
+  },
+  {
+   "key": "mk_t5",
+   "en": "Packed in RUN boxes and cartons, then shipped to our stock in Ajman.",
+   "ar": "تُعبأ في علب RUN وكراتين، ثم تُشحن إلى مخزننا في عجمان."
+  },
+  {
+   "key": "mk_t6",
+   "en": "From our stock in Ajman to your site in 2–3 days. All seven emirates.",
+   "ar": "من مخزننا في عجمان إلى موقعك خلال 2–3 أيام. جميع الإمارات السبع."
+  },
+  {
+   "key": "mk_alt6",
+   "en": "Boxed RUN shoes, stacked and ready to ship",
+   "ar": "أحذية RUN في علبها، مرصوصة وجاهزة للشحن"
   }
  ]
 }

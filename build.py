@@ -27,7 +27,7 @@ FIREBASE_V = "13.4.0"                                                           
 FIREBASE_SRI = {"firebase-app.js": "sha384-lx2pK6itftm2b4DO5vUB6/vcxeY6wNtNQMnd1KFm+hkb49Twfl4CLulMaAUrQArt",
                 "firebase-auth.js": "sha384-qIt9wBDj9sX7ncuwuRbdqmFsQIPmTlHd1ZFFF4g/5d5BUH4ppRqv8X0/bgHwudAI"}
 PARTS3D = load("shoe-parts.json")["parts"]                                                       # names and details of the parts of the 3D shoes (home page)
-SHOES3D = ["sgr-34", "srf-666"]                                                                  # the two shoes on the home stage, in order; each needs a look in static/3d/shoes-look.js
+SHOES3D = ["sgr-34"]                                                                             # the shoes on the home stage, in order (SRF 666 taken off 2026-12-13: its 3D model was the heavy one); each needs a look in static/3d/shoes-look.js
 S = {r["key"]: {"en": r["en"], "ar": r["ar"]} for r in load("strings.json")["strings"]}          # list in the file (CMS-friendly) -> dict
 TEXT = {t["slug"]: t for t in load("product-text.json")["products"]}                             # editable product fields
 P = cat["products"]
@@ -137,6 +137,17 @@ def make_env(lang):
            (u("/kit.html"), t("nav_kit")), (u("/printing.html"), t("nav_printing")), (u("/about.html"), t("nav_about")), (u("/contact.html"), t("nav_contact"))]
     nav_groups = [(t("side_shop"), nav[:5]), (t("side_plan"), nav[5:7]), (t("side_help"), nav[7:] + [(u("/standards.html"), t("nav_standards"))])]
     live = [r for r in site["regions"] if r["live"]]
+    def qv(p):  # product card over the page (static/js/quick.js): only what the card shows; spec labels come from "s"
+        n = sum(1 for i in range(1, len(p["photos"]) + 1) if os.path.exists(os.path.join(OUT, "img", "p", f"{p['slug']}-{i}-640.webp")))
+        q = 12 if p["unit"] == "dozen" else 1
+        if p["price"]: q = max(1, -(-MIN // p["price"]))
+        d = {"n": n, "lbl": label(p), "badge": L(p.get("badge")) or "", "feat": L(p.get("features")) or [], "for": L(p.get("best_for")) or "",
+             "spec": [[k, L(v)] for k, v in p["spec_rows"] if v], "q": q}
+        if p["twin"]: d.update(twin=p["twin"], cut=p["cut"])
+        if p.get("explain"): d["ex"] = L(p["explain"])
+        if p["cat"] in ("safety-shoes", "workwear") or p["slug"] in ("sgr-79", "welding-coverall-navy", "welding-coverall-royal-blue", "safety-jacket"): d["sz"] = 1
+        if p["printable"]: d["logo"] = 1
+        return d
     data = {  # what the browser needs: one price list for cart, kit builder and order totals
         "lang": lang, "pre": pre, "wa": site["whatsapp"]["number"], "min": MIN, "vat": site["vat_rate"], "endpoint": site["order_endpoint"],
         "card": site.get("card_payment_link") or "", "ga": GA, "login": FB_ON,
@@ -144,7 +155,7 @@ def make_env(lang):
         "products": {p["slug"]: {"code": p["code"], "name": L(p["name"]), "price": p["price"], "unit": p["unit"],
                                  "u1": S["unit_" + p["unit"]][lang], "un": S["unit_" + p["unit"] + "s"][lang],
                                  "img": img(p, 1, 640) if p["photos"] else "", "url": u(f"/products/{p['slug']}.html"),
-                                 "cat": p["cat"], "also": p["also"]} for p in P},
+                                 "cat": p["cat"], "also": p["also"], **qv(p)} for p in P},
         "cats": [{"slug": c["slug"], "name": L(c["name"])} for c in cat["categories"]],
         "kits": [{"id": k["id"], "name": L(k["name"]), "items": k["items"]} for k in kits["kits"]],
         "areas": [L(a) for r in live for a in r["areas"]],
@@ -152,10 +163,13 @@ def make_env(lang):
                                          "bulk_note", "kit_qty_worker", "o_thanks", "o_thanks_sub", "excl_vat", "price_ask", "wa_hi", "o_item", "qty", "all", "kit_add_x",
                                          "o_err_phone", "o_err_email", "unit_pair", "nav_login", "nav_account", "co_show_sum", "co_hide_sum", "lg_hello",
                                          "lg_err", "lg_err_weak", "lg_err_used", "lg_err_many", "lg_err_gen", "lg_reset_sent", "lg_verify_sent", "lg_verify_need",
-                                         "lg_go_up", "lg_head", "lg_email", "ck_text", "ck_yes", "ck_no", "nav_privacy"]},
+                                         "lg_go_up", "lg_head", "lg_email", "ck_text", "ck_yes", "ck_no", "nav_privacy",
+                                         "add_to_order", "quick_wa", "best_for", "specifications", "high_x", "low_x", "ankle_height", "wa_quote_for", "wa_qty",
+                                         "sizes_label", "sizes_ph", "add_logo", "in_stock", "unit_pairs", "unit_dozen", "photos_soon", "qv_close", "qv_full"] + list(SPEC_LABEL.values())},
     }
     env.filters["money"] = money
-    env.globals.update(asset_v=ASSET_V, site=site, t=t, L=L, u=u, unit=unit, label=label, wa=wa, img=img, fac=fac, nav=nav, nav_groups=nav_groups, lang=lang, pre=pre,
+    launch_bg = "/img/launch/launch-bg" if os.path.exists(os.path.join(OUT, "img", "launch", "launch-bg-1600.webp")) else ""
+    env.globals.update(mk_photo=mk_photo, launch_bg=launch_bg, asset_v=ASSET_V, site=site, t=t, L=L, u=u, unit=unit, label=label, wa=wa, img=img, fac=fac, nav=nav, nav_groups=nav_groups, lang=lang, pre=pre,
                        fb_on=FB_ON, ga=GA, firebase_v=FIREBASE_V, firebase_sri=FIREBASE_SRI,
                        dir=("rtl" if lang == "ar" else "ltr"), by=BY, cats=CATS, SPEC_LABEL=SPEC_LABEL, live=live, std=std, uses=cat["uses"],
                        run_data=Markup(json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")))  # no "<" inside the JSON <script>: "</script>" or "<!--" in a CMS text can never break out
@@ -169,7 +183,7 @@ def s3d_data(lang):
         own = {slug: (p.get(slug.replace("-", "_")) or {}).get(lang, "").strip() for slug in SHOES3D}
         parts[p["id"]] = {"name": p["name"][lang], "details": (p.get("details") or {}).get(lang, "").strip(), "own": {k: v for k, v in own.items() if v}}
     keys = ["soon", "skip", "replay", "step", "start", "start_touch", "open", "open_touch", "closing", "closing_touch", "more", "more_touch", "end", "end_touch",
-            "st_start", "st_start_touch", "st_open", "st_open_touch", "st_more", "st_end"]
+            "st_start", "st_start_touch", "st_open", "st_open_touch", "st_more", "st_end", "upper"]
     return Markup(json.dumps({"shoes": SHOES3D, "parts": parts, "t": {k: t("s3d_" + k) for k in keys}}, ensure_ascii=False).replace("<", "\\u003c"))
 
 # Content-Security-Policy (GitHub Pages cannot send headers, so it goes in a <meta> tag). Only this site's own files run, plus
@@ -191,7 +205,7 @@ def add_csp(html, auth=False):
         connect += ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"]
         img += ["https://*.google-analytics.com", "https://*.googletagmanager.com"]
     if auth and FB_ON:
-        script += [f"https://www.gstatic.com/firebasejs/{FIREBASE_V}/", "https://apis.google.com/js/"]
+        script += [f"https://www.gstatic.com/firebasejs/{FIREBASE_V}/", "https://apis.google.com/js/", "https://apis.google.com/_/scs/"]  # Google sign-in loads its helper from both paths
         connect += ["https://identitytoolkit.googleapis.com", "https://securetoken.googleapis.com"]
         frame += [f"https://{FB['authDomain']}", "https://accounts.google.com"]
     csp = (f"default-src 'self'; script-src {' '.join(script)}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
@@ -272,9 +286,75 @@ def build_images():
         im = Image.open(f).convert("RGB")
         for w in (960, 1600):
             c = im.copy(); c.thumbnail((w, w * 2)); c.save(os.path.join(fd, f"factory-{s}-{w}.webp"), quality=80, method=6)
+    build_launch()
     logo = Image.open(os.path.join(ROOT, "..", "brand-theme", "logos", "run-safety-logo-white.png")); logo.save(os.path.join(OUT, "img", "run-safety-logo-white.png"))
     fav = Image.new("RGBA", (64, 64), (27, 35, 74, 255)); l = logo.copy(); l.thumbnail((54, 54)); fav.paste(l, ((64 - l.width) // 2, (64 - l.height) // 2), l)
     fav.save(os.path.join(OUT, "img", "favicon.png"))
+
+LAUNCH_SRC = [os.path.join(FACTORY, "graded", "hero", "options", "opt-2-construction-bw.jpg"),  # owner pick: building site, black and white
+              os.path.join(FACTORY, "graded", "hero", "launch-bg.jpg"),             # the home page's first screen: teal workshop picture
+              os.path.join(FACTORY, "graded", "openart", "factory-stitching.jpg")]  # stand-in until the picture above exists
+def build_launch():
+    from PIL import Image
+    src = next((f for f in LAUNCH_SRC if os.path.exists(f)), None)
+    if not src: return
+    d = os.path.join(OUT, "img", "launch"); os.makedirs(d, exist_ok=True)
+    im = Image.open(src).convert("RGB")
+    for w in (960, 1600, 2400):
+        c = im.copy(); c.thumbnail((w, w * 2)); c.save(os.path.join(d, f"launch-bg-{w}.webp"), quality=78, method=6)
+
+# ---- Pictures changed in Pages CMS (content/photos.json). An uploaded photo lands in docs/img/...; each build makes the sized
+# copies the pages use. The picture it replaces is kept as *-orig-*.webp, so emptying the box brings the old picture back (also on GitHub,
+# where the original photo folders do not exist). docs/img/photo-stamps.json remembers which photo made which copies, so the same photo
+# is not redone every build (and only picture files ever sit in docs/img).
+PHOTO_CFG = load("photos.json") if os.path.exists(os.path.join(ROOT, "content", "photos.json")) else {}
+def upload_path(v):
+    """'/img/uploads/x.jpg' from the CMS -> file in docs/. Only pictures under /img/, nothing else."""
+    v = str(v or "").strip()
+    if not v: return None
+    if not re.fullmatch(r"/img/[\w\-./ ]+\.(?:jpe?g|png|webp)", v, flags=re.I) or ".." in v: print("photos.json: ignored", v); return None
+    f = os.path.join(OUT, v.lstrip("/"))
+    if not os.path.exists(f): print("photos.json: file not found", v); return None
+    return f
+STAMPS_F = os.path.join(OUT, "img", "photo-stamps.json")
+STAMPS = json.load(open(STAMPS_F, encoding="utf-8")) if os.path.exists(STAMPS_F) else {}
+def apply_photo(src, base, widths, bw=False, square=False):
+    """Make base-<w>.webp from src (or put the original back when src is None)."""
+    from PIL import Image, ImageOps, ImageEnhance
+    name = os.path.relpath(base, OUT).replace(os.sep, "/")
+    orig = lambda w: f"{base}-orig-{w}.webp"
+    cur = lambda w: f"{base}-{w}.webp"
+    if src is None:
+        if name in STAMPS:
+            for w in widths:
+                if os.path.exists(orig(w)): shutil.copyfile(orig(w), cur(w))
+            del STAMPS[name]
+        return
+    key = hashlib.sha1(open(src, "rb").read()).hexdigest() + f"|{bw}|{widths}"
+    if STAMPS.get(name) == key: return
+    os.makedirs(os.path.dirname(base), exist_ok=True)
+    if name not in STAMPS:
+        for w in widths:
+            if os.path.exists(cur(w)) and not os.path.exists(orig(w)): shutil.copyfile(cur(w), orig(w))
+    im = Image.open(src); im = ImageOps.exif_transpose(im).convert("RGB")
+    if bw: im = ImageEnhance.Contrast(ImageOps.autocontrast(ImageOps.grayscale(im), 0.5)).enhance(1.12).convert("RGB")
+    for w in widths:  # product photos: square on the site's light grey, like the others
+        c = ImageOps.pad(im, (w, w), color=(236, 238, 242)) if square else im.copy()
+        if not square: c.thumbnail((w, w * 2))
+        c.save(cur(w), quality=80, method=6)
+    STAMPS[name] = key
+def apply_photos():
+    lc = PHOTO_CFG.get("launch") or {}
+    apply_photo(upload_path(lc.get("image")), os.path.join(OUT, "img", "launch", "launch-bg"), (960, 1600, 2400), bw=lc.get("black_white") is True)
+    for i, m in enumerate((PHOTO_CFG.get("making") or [])[:6], 1):
+        apply_photo(upload_path((m or {}).get("image")), os.path.join(OUT, "img", "making", f"step-{i}"), (960, 1600))
+    want = {str(x.get("slug")): upload_path(x.get("image")) for x in PHOTO_CFG.get("products") or [] if x.get("slug") in BY}
+    for p in P:
+        if p["photos"]: apply_photo(want.get(p["slug"]), os.path.join(OUT, "img", "p", f"{p['slug']}-1"), (640, 1400), square=True)
+    if STAMPS or os.path.exists(STAMPS_F): json.dump(STAMPS, open(STAMPS_F, "w", encoding="utf-8"), indent=1)
+def mk_photo(n, default):
+    """Photo for step n of the making story: the uploaded one if there is one, else the built-in one."""
+    return f"/img/making/step-{n}" if f"img/making/step-{n}" in STAMPS else default
 
 def check(pages):
     """Self-check: every local link/image exists; no leftover template text; every string key exists in both languages."""
@@ -291,6 +371,8 @@ def check(pages):
 
 def main():
     if "--images" in sys.argv or not os.path.isdir(os.path.join(OUT, "img", "p")): build_images()
+    elif not os.path.exists(os.path.join(OUT, "img", "launch", "launch-bg-1600.webp")): build_launch()
+    apply_photos()
     for d in (OUT, os.path.join(OUT, "products")):  # clear old pages so removed pages don't linger (images are kept)
         for f in (os.listdir(d) if os.path.isdir(d) else []):
             if f.endswith(".html"): os.remove(os.path.join(d, f))

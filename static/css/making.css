@@ -1,0 +1,76 @@
+/* making: see the brief in demos/sites/BRIEF-build.md
+   1. "How we make them" story on the home page (templates/home.html, section .mk; moved by static/js/making.js)
+   2. photos reveal once as they scroll in (making.js adds .mk-rv while a photo waits for its turn)
+   3. photo that follows the mouse over the shop links in the side menu (laptop with a mouse only) */
+
+/* ---------- 1. how we make them ----------
+   Default (no JS, old browser, reduced motion): six still photos, one under the other, each with its words.
+   Pinned film: only when scripts run and motion is allowed. The stage stays under the 64px header while you scroll
+   through the section; making.js sets opacity/transform only. */
+.mk{--st:calc(100vh - 64px);position:relative;background:var(--deep);color:#fff}
+@supports (height:100svh){.mk{--st:calc(100svh - 64px)}}
+.mk-stage{padding-block:56px 24px}
+.mk-top{width:min(var(--max),100%);margin:0 auto 28px;padding-inline:var(--gut)}
+.mk-h{font-size:clamp(32px,4.4vw,56px);color:#fff}
+html:not([lang="ar"]) .mk-h,html:not([lang="ar"]) .mk-w{text-transform:uppercase;letter-spacing:-.01em}
+.mk-bar,.mk-shade{display:none}
+.mk-ch{width:min(var(--max),100%);margin:0 auto 40px;padding-inline:var(--gut);display:grid;gap:16px}
+.mk-ph{margin:0;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:var(--navy)}
+.mk-ph img{width:100%;height:100%;object-fit:cover}
+.mk-n{font:700 13px/1 var(--body);letter-spacing:.18em;color:var(--tag);margin-bottom:10px}
+.mk-n span{color:rgba(255,255,255,.5)}
+.mk-w{font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1;color:#fff}
+.mk-t{margin-top:12px;font-size:18px;line-height:1.5;color:#DDE0EA;max-width:42ch}
+.mk-more{margin-top:22px}
+html[dir="rtl"] .mk-n{text-align:end}
+@media (min-width:900px){.mk-ch{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:44px}}
+
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled){
+  .mk{height:calc(var(--st) * 6.4)}
+  .mk-stage{position:sticky;top:64px;height:var(--st);overflow:hidden;padding:0;contain:paint}
+  .mk-ch{display:contents}
+  .mk-ph{position:absolute;inset:0;z-index:0;aspect-ratio:auto;border-radius:0;opacity:0;transform:scale(1.1);backface-visibility:hidden}
+  .mk-ph.mk-first{opacity:1}
+  .mk-ph.mk-live{will-change:opacity,transform}
+  .mk-shade{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(to top,rgba(13,17,38,.9) 0%,rgba(13,17,38,.5) 34%,rgba(13,17,38,.12) 62%,rgba(13,17,38,.62) 100%)}
+  .mk-top{position:absolute;z-index:3;inset-inline:0;top:0;margin:0 auto;padding-top:clamp(16px,3.6vh,34px)}
+  .mk-h{font:700 13px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.86);margin-bottom:12px}
+  html[lang="ar"] .mk-h{font-size:15px;letter-spacing:0}
+  .mk-bar{display:block}
+  .mk-track{height:2px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden}
+  .mk-fill{display:block;height:100%;background:var(--tag);transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+  html[dir="rtl"] .mk-fill{transform-origin:100% 50%}
+  .mk-lbls{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;
+    font:600 12px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  html[lang="ar"] .mk-lbls{font-size:13px;letter-spacing:0}
+  .mk-lbls li{transition:color .3s}
+  .mk-lbls li.done{color:rgba(245,196,67,.9)}
+  .mk-lbls li.on{color:#fff}
+  .mk-txt{position:absolute;z-index:2;inset-inline:0;bottom:clamp(28px,8vh,88px);width:min(var(--max),100%);margin:0 auto;
+    padding-inline:var(--gut);opacity:0;pointer-events:none}
+  .mk-txt.on{pointer-events:auto}
+  .mk-shade + .mk-ch .mk-txt{opacity:1}
+  .mk-w{font-size:clamp(46px,9vw,136px);line-height:.95;text-shadow:0 4px 36px rgba(0,0,0,.4)}
+  html[lang="ar"] .mk-w{font-size:clamp(42px,7.5vw,112px);line-height:1.15}
+  .mk-t{font-size:clamp(17px,1.6vw,21px);color:rgba(252,252,253,.95);text-shadow:0 2px 14px rgba(0,0,0,.55)}
+  .mk-w,.mk-t{will-change:transform}
+  @media (max-width:640px){
+    .mk-lbls li{display:none}
+    .mk-lbls li.on{display:block;grid-column:1/-1;color:var(--tag)}
+  }
+}
+
+/* ---------- 2. photo reveal: waiting state only (the wipe itself is a Web Animation in making.js) ---------- */
+.mk-rv{clip-path:inset(0 0 100% 0)}
+.mk-rvb{opacity:0}
+@media (prefers-reduced-motion:reduce){.mk-rv{clip-path:none}.mk-rvb{opacity:1}}
+
+/* ---------- 3. photo that follows the mouse over the side-menu shop links ---------- */
+.mk-hov{position:fixed;left:0;top:0;z-index:40;width:220px;height:220px;margin:0;padding:14px;border-radius:8px;
+  background:var(--sweep);box-shadow:0 18px 40px rgba(13,17,38,.22);pointer-events:none;opacity:0;
+  transition:opacity .2s ease-out;will-change:transform}
+.mk-hov.on{opacity:1}
+.mk-hov img{width:100%;height:100%;object-fit:contain}
+@media not ((hover:hover) and (pointer:fine)){.mk-hov{display:none}}
+@media (prefers-reduced-motion:reduce){.mk-hov{transition:none}}

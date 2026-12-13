@@ -21,7 +21,7 @@ Nothing is live until you push the site to GitHub and switch on GitHub Pages.
 
 1. Sign in to Google as **sanaa@runsafety.ae** and create a Google Sheet called **RUN Website Orders**.
 2. **Extensions → Apps Script**. Delete what is there, paste everything from `orders/Code.gs`.
-3. At the top of the code, fill in `SELLER.trn` (your company TRN) and `SELLER.bank` (bank name, account name, IBAN). These go on the invoices.
+3. In Project Settings > Script properties, add `SELLER_TRN` (your company TRN) and `SELLER_BANK` (bank name, account name, IBAN). These go on the invoices; no code change needed.
 4. **Deploy → New deployment → Web app**. Execute as: **Me**. Who has access: **Anyone**. Deploy, and allow the permissions (write to the sheet, send email, fetch the price list).
 5. Copy the **Web app URL** (ends in `/exec`) into Pages CMS → **Contacts, delivery & company → Order inbox address**.
 

@@ -1313,7 +1313,7 @@
   {
    "slug": "safety-helmet",
    "code": "",
-   "price": null,
+   "price": 10,
    "unit": "piece",
    "badge": null,
    "name": {

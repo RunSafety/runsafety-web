@@ -1,0 +1,71 @@
+/* quick: a product opens as a card over the page (static/js/quick.js). Brief: demos/sites/BRIEF-build.md.
+   Motion: the panel grows from the tapped card (transform only, 320 ms ease-out) and its contents fade in;
+   reduced motion: a plain fade. Phones: a bottom sheet. */
+.qv{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:24px}
+.qv[hidden]{display:none}
+.qv.prep,.qv.prep *{transition:none!important}
+.qv-back{position:absolute;inset:0;background:rgba(13,17,38,.62);opacity:0;transition:opacity .32s ease-out}
+.qv.on .qv-back{opacity:1}
+.qv.out .qv-back{transition-duration:.24s}
+
+.qv-panel{position:relative;width:min(1000px,100%);max-height:calc(100vh - 48px);max-height:calc(100svh - 48px);overflow:auto;overscroll-behavior:contain;
+  background:var(--sweep);color:var(--navy);border-radius:6px;box-shadow:0 30px 70px rgba(13,17,38,.42);transform-origin:0 0;outline:none}
+
+/* grow from the card */
+.qv.grow .qv-panel{transition:transform .32s cubic-bezier(.2,.75,.25,1);will-change:transform}
+.qv.grow .qv-in,.qv.grow .qv-x{opacity:0;transition:opacity .2s ease-out .12s}
+.qv.grow.on .qv-in,.qv.grow.on .qv-x{opacity:1}
+.qv.grow.out .qv-panel{transition:transform .24s cubic-bezier(.45,0,.8,.4)}
+.qv.grow.out .qv-in,.qv.grow.out .qv-x{opacity:0;transition:opacity .1s linear}
+/* plain fade (reduced motion, or the card is off screen) */
+.qv.fade .qv-panel{opacity:0;transition:opacity .2s ease-out}
+.qv.fade.on .qv-panel{opacity:1}
+.qv.fade.out .qv-panel{transition-duration:.16s}
+/* High / Low switch inside the card: the new shoe fades in */
+.qv-in.swap{animation:qv-swap .22s ease-out}
+@keyframes qv-swap{from{opacity:.25}to{opacity:1}}
+
+/* close button stays in view while the card scrolls */
+.qv-x{position:sticky;top:10px;z-index:3;display:grid;place-items:center;width:44px;height:44px;margin:10px 10px -54px auto;padding:0;
+  border:0;border-radius:50%;background:var(--navy);color:#fff;cursor:pointer}
+[dir="rtl"] .qv-x{margin:10px auto -54px 10px}
+.qv-x:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+
+/* layout: photos + specs on one side, words and buying on the other */
+.qv-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"gal buy" "spec buy";grid-template-rows:auto 1fr;align-content:start;gap:24px 32px;padding:28px}
+.qv-gal{grid-area:gal;min-width:0}
+.qv-buy{grid-area:buy;display:flex;flex-direction:column;gap:16px;min-width:0;padding-top:6px}
+.qv-spec{grid-area:spec;min-width:0;align-self:start}
+.qv-main{background:var(--paper);aspect-ratio:1;border-radius:4px;overflow:hidden}
+.qv-main img{display:block;width:100%;height:100%;object-fit:cover}
+.qv-thumbs button{width:64px;height:64px}
+.qv-buy .flag{align-self:flex-start;background:var(--navy);color:#fff;font:700 13px/1 var(--body);padding:7px 10px;border-radius:3px}
+.qv-buy .code{align-self:flex-start;font-size:64px;padding-inline-end:52px}
+[dir="rtl"] .qv-buy .code{padding-inline-end:0}
+.qv-buy h2{margin:0;font-family:var(--body);font-weight:700;font-size:21px;line-height:1.25;letter-spacing:0}
+.qv-buy .flag + .code{margin-top:-2px}
+.qv-buy .explain{margin:0}
+.qv-buy .stock-pill{margin:0}
+.qv-buy .order{background:var(--paper)}
+.qv-full{align-self:flex-start;font-weight:700;color:var(--navy);text-underline-offset:3px;padding:6px 0}
+[dir="rtl"] .qv-full{direction:rtl}
+.qv-spec h3{margin:0 0 10px;font:700 18px/1.3 var(--body)}
+.qv-spec .specs{font-size:14px}
+.qv-spec .specs th,.qv-spec .specs td{padding:9px 12px}
+
+/* scroll lock while open: the page keeps its scrollbar space, so nothing moves */
+html.qv-lock{overflow:hidden;scrollbar-gutter:stable}
+
+@media (max-width:760px){
+  .qv{padding:0;align-items:flex-end}
+  .qv-panel{width:100%;max-height:92vh;max-height:92svh;border-radius:14px 14px 0 0}
+  .qv-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"gal" "buy" "spec";gap:18px;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+  .qv-main{width:min(100%,44vh);width:min(100%,44svh);margin-inline:auto}
+  .qv-buy{padding-top:0;gap:14px}
+  .qv-buy .code{font-size:48px;padding-inline-end:0}
+  .qv-x{top:8px;margin:8px 8px -52px auto}
+  [dir="rtl"] .qv-x{margin:8px auto -52px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .qv-in.swap{animation:none}
+}

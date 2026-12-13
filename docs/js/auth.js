@@ -77,10 +77,24 @@ if (box) {
     say('');
   };
   box.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  // progress bar while signing in: starts at 20%, jumps to 70% fast, then creeps slower and slower towards 95%; full on success
+  const bar = $('[data-auth-bar]', box), fill = bar && bar.firstElementChild;
+  let crawl = 0;
+  const barSet = (p, ms) => { if (!fill) return; fill.style.transitionDuration = ms + 'ms'; fill.style.transform = 'scaleX(' + p + ')'; };
+  const barStart = () => {
+    if (!bar) return; clearInterval(crawl); bar.classList.add('on'); barSet(.2, 0);
+    let p = .2; requestAnimationFrame(() => requestAnimationFrame(() => { p = .7; barSet(p, 450); }));
+    crawl = setInterval(() => { p += (.95 - p) * .12; barSet(p, 600); }, 600);
+  };
+  const barEnd = (ok) => {
+    if (!bar) return; clearInterval(crawl);
+    if (ok) { barSet(1, 250); setTimeout(() => bar.classList.remove('on'), 450); } else bar.classList.remove('on');
+  };
   const run = async (fn) => {
-    if (busy) return; busy = true; go.disabled = true; say('');
-    try { await fn(); } catch (e) { if (!/popup-closed|cancelled-popup/.test((e && e.code) || '')) say(words(e)); }
-    busy = false; go.disabled = false;
+    if (busy) return; busy = true; go.disabled = true; say(''); barStart();
+    let ok = true;
+    try { await fn(); } catch (e) { ok = false; if (!/popup-closed|cancelled-popup/.test((e && e.code) || '')) say(words(e)); }
+    barEnd(ok); busy = false; go.disabled = false;
   };
   form.addEventListener('submit', (e) => {
     e.preventDefault();

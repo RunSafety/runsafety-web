@@ -106,6 +106,7 @@ content:
       - { name: years_trading, label: Years Sanaa has traded, type: number }
       - { name: brand_years, label: Years RUN brand exists, type: number }
       - { name: min_order, label: Minimum order (AED), type: number }
+      - { name: free_delivery_from, label: "Free delivery from (AED, total without VAT)", type: number }
       - { name: vat_rate, label: VAT %, type: number }
       - name: regions
         label: Delivery regions
@@ -148,6 +149,34 @@ content:
           - { name: id, label: "ID (don't change)", type: string, readonly: true }
           - { name: name, label: Name, type: object, fields: [ { name: en, type: string }, { name: ar, type: string } ] }
           - { name: items, label: Items per worker, type: object, list: true, fields: [ { name: slug, label: "Product (page address)", type: string }, { name: qty, label: Quantity per worker, type: number } ] }
+
+  - name: photos
+    label: Photos (launch screen, how we make them, product photos)
+    type: file
+    path: content/photos.json
+    format: json
+    fields:
+      - { name: _note, label: Note, type: text, readonly: true }
+      - name: launch
+        label: First screen of the home page
+        type: object
+        fields:
+          - { name: image, label: "Photo (wide, at least 1600 px). Empty = keep the current one", type: image }
+          - { name: black_white, label: Make it black and white, type: boolean }
+      - name: making
+        label: "How we make them (6 steps, in this order)"
+        type: object
+        list: { min: 6, max: 6 }
+        fields:
+          - { name: step, label: "Step (don't change)", type: string, readonly: true }
+          - { name: image, label: "Photo (wide). Empty = keep the current one", type: image }
+      - name: products
+        label: "Product main photo (the first photo everywhere). Add a row only for a product you want to change"
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: Product, type: select, options: { values: [sgr-34, smb-48, srf-666, srf-692, sbf, ssr-23, ssr-22, sgb, smb, sgr-79, srd-66, srd-67, hd-pant-shirt, welding-coverall-royal-blue, welding-coverall-navy, welding-gloves, safety-jacket, safety-goggles, safety-helmet] } }
+          - { name: image, label: "Photo (square looks best, plain light background)", type: image }
 
   - name: shoe_parts
     label: 3D shoes (part names and details)

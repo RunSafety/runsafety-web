@@ -2,7 +2,8 @@
 // The page stays still and the visitor's scroll opens, closes and changes the shoe.
 // Closed, the shoe stands where the hero photo stood, next to its words, price tag and buttons. It can be turned all the way
 // round at any time (drag, swipe sideways, arrow keys). When it opens, the words step aside, the shoe moves to the middle and
-// its parts fly out into a ring around the lining; each one turns in its own place.
+// its layers lift straight up into a neat stack (sole at the bottom, laces on top), each with a small label beside it.
+// (2026-12-13: the owner chose this "layers" look, demo B, over the old ring of flying parts.)
 // Two ways of driving it:
 //   'scroll' (normal)  wheel, trackpad, finger or keys move one number, "target"; nothing plays by itself.
 //   'steps'  (reduced motion, weak device, or ?mode=steps)  the page scrolls as usual and Next / Back jump between the same steps.
@@ -63,10 +64,14 @@ function init(D) {
   scene.add(new THREE.HemisphereLight(0xffffff, 0xd9dde6, .55));
   const camera = new THREE.PerspectiveCamera(26, 1, .5, 90);
   const size = { w: 1, h: 1 };
-  const SWIRL = -.5;        // the parts curve round the middle as they fly out (radians; minus = anticlockwise)
   const WAVE = .8;          // how far apart in time the first and the last part leave
-  const OPEN_PITCH = .55;   // open, the shoe tips no further than this: the ring is packed for it
-  const RING_PITCH = .3;    // the tilt the open ring is laid out for
+  const OPEN_PITCH = .55;   // open, the shoe tips no further than this
+  const GAP = .2;           // open, the space between two layers (shoe units: 1 = 10 cm)
+  // Two ways to open: on a wide screen (words beside the shoe) the parts fly out round the middle into a ring;
+  // on a tall screen (a phone) they lift into a straight stack of layers with labels.
+  const SWIRL = -.5;        // ring: the parts curve round the middle as they fly out (radians; minus = anticlockwise)
+  const RING_PITCH = .3;    // ring: the tilt the open ring is laid out for
+  const NS = 'http://www.w3.org/2000/svg';
 
   // ---- soft shadow under the sole (one small picture, no shadow maps)
   const shadowTex = (() => {
@@ -86,8 +91,38 @@ function init(D) {
     b.group.traverse(o => { if (o.isMesh) s.pick.push(o); });
     s.shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 2.05), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: .5 }));
     s.shadow.rotation.x = -Math.PI / 2; s.shadow.position.set(1.45, .004, 0); s.shadow.renderOrder = -1; b.group.add(s.shadow);
+    s.layers = makeLayers(s);
     measure(s);
     return s;
+  }
+  // the layers, bottom to top. Every part that is not named here is part of the upper (lining, toe cap and heel counter sit
+  // inside it and go up with it). The laces ride a little above the upper instead of flying off on their own.
+  const LAYER_IDS = [['outsole'], ['midsole'], ['midplate'], ['board'], ['footbed'], null, ['laces']];
+  function makeLayers(s) {
+    const byId = Object.fromEntries(s.parts.map(p => [p.id, p])), named = new Set(LAYER_IDS.flat().filter(Boolean)), layers = [];
+    for (const ids of LAYER_IDS) {
+      const parts = ids ? ids.map(id => byId[id]).filter(Boolean) : s.parts.filter(p => !named.has(p.id));
+      if (!parts.length) continue;
+      const L = { parts, upper: !ids, ride: ids && ids[0] === 'laces' ? .1 : 0, label: ids ? PARTS[ids[0]].name : TX.upper, box: new THREE.Box3(), e: 0 };
+      for (const p of parts) for (const pc of p.pieces) L.box.union(pc.box);
+      layers.push(L);
+    }
+    let top = -1e9;      // open: each layer sits GAP above the top of the one under it
+    layers.forEach((L, i) => { L.lift = i === 0 ? 0 : L.ride ? layers[i - 1].lift + L.ride : Math.max(0, top + GAP - L.box.min.y); if (!L.ride) top = L.box.max.y + L.lift; });
+    const own = layers.filter(L => !L.ride);        // the top layer leaves first; the laces move with the upper, never on their own
+    layers.forEach((L, i) => { L.d = L.ride ? layers[i - 1].d : (own.length - 1 - own.indexOf(L)) / Math.max(1, own.length - 1) * MAX_DELAY; });
+    s.stackTop = Math.max(...layers.map(L => L.box.max.y + L.lift));
+    const vb = byId.vamp ? byId.vamp.pieces[0].box : null;
+    for (const L of layers) {      // where each label's line starts, on the layer itself
+      const b = L.box;
+      L.anchor = L === layers[0] ? new THREE.Vector3(lerp(b.min.x, b.max.x, .8), (b.min.y + b.max.y) / 2, b.max.z * .92)
+        : L.upper && vb ? new THREE.Vector3(lerp(vb.min.x, vb.max.x, .45), lerp(vb.min.y, vb.max.y, .55), vb.max.z * .8)
+        : L.ride ? new THREE.Vector3((b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2)
+        : new THREE.Vector3(lerp(b.min.x, b.max.x, .72), b.max.y, 0);
+      L.dot = document.createElementNS(NS, 'circle'); L.dot.setAttribute('r', '3.5'); L.line = document.createElementNS(NS, 'line');
+      L.el = document.createElement('span'); L.el.className = 's3d-tag'; L.el.textContent = L.label;
+    }
+    return layers;
   }
   // how much room the shoe needs. Closed: its widest reach from the turning axis, its lowest and highest point.
   // Open: the box round the ring of parts. The ring has one layout for wide screens and one for tall ones, and is
@@ -105,27 +140,34 @@ function init(D) {
     }
     r = s.reach;
     s.shut = { r, y0, y1 }; s.H.set(piv.x, (y0 + y1) / 2, 0); s.hold.position.set(-s.H.x, -s.H.y, 0);
-    const fr = freeRect(1), asp = fr.w / fr.h, key = (s.tall = asp < 1.25) ? 'p' : 'l';
-    // the room the ring takes at a tilt: each part as wide as the circle it sweeps, and as tall as it stands when tipped that far
-    // (at the resting tilt a part is seldom end-on, so a little less than the full circle; tipped further, all of it)
-    const box = (kx, ky, pitch) => {
-      const ap = Math.abs(pitch), sp = Math.sin(ap) * lerp(.7, 1, smooth(clamp((ap - RING_PITCH) / (OPEN_PITCH - RING_PITCH), 0, 1))), cp = Math.cos(ap);
-      let x0 = 1e9, x1 = -1e9, b0 = 1e9, b1 = -1e9;
-      for (const pc of s.hosts) {
-        const x = pc.ring[key][0] * kx, y = pc.ring[key][1] * ky, v = pc.hy * cp + pc.spin * sp;
-        x0 = Math.min(x0, x - pc.spin); x1 = Math.max(x1, x + pc.spin); b0 = Math.min(b0, y - v); b1 = Math.max(b1, y + v);
-      }
-      return { x0, x1, y0: b0, y1: b1 };
-    };
-    const n = box(1, 1, RING_PITCH), nat = (n.x1 - n.x0) / (n.y1 - n.y0), kx = clamp(asp / nat, 1, 1.16), ky = clamp(nat / asp, 1, 1.12), b = box(kx, ky, RING_PITCH);
-    for (const pc of s.hosts) pc.slot.set(pc.ring[key][0] * kx, pc.ring[key][1] * ky);
-    s.open = { cx: (b.x0 + b.x1) / 2, hw: (b.x1 - b.x0) / 2 + .08, cy: 0, hh: 0 };
-    s.openAt = pitch => { const q = box(kx, ky, pitch); s.open.cy = (q.y0 + q.y1) / 2; s.open.hh = (q.y1 - q.y0) / 2 + .08; return s.open; };
-    s.openAt(RING_PITCH);
+    s.ring = true;      // owner: always the ring (the straight stack below is kept, switched off)
+    if (s.ring) {       // open: the box round the ring of parts, one layout for wide room and one for tall, spread a little to use the room
+      const fr = freeRect(1), asp = fr.w / fr.h, key = (s.tall = asp < 1.25) ? 'p' : 'l';
+      const box = (kx, ky, pitch) => {
+        const ap = Math.abs(pitch), sp = Math.sin(ap) * lerp(.7, 1, smooth(clamp((ap - RING_PITCH) / (OPEN_PITCH - RING_PITCH), 0, 1))), cp = Math.cos(ap);
+        let x0 = 1e9, x1 = -1e9, b0 = 1e9, b1 = -1e9;
+        for (const pc of s.hosts) {
+          const x = pc.ring[key][0] * kx, y = pc.ring[key][1] * ky, v = pc.hy * cp + pc.spin * sp;
+          x0 = Math.min(x0, x - pc.spin); x1 = Math.max(x1, x + pc.spin); b0 = Math.min(b0, y - v); b1 = Math.max(b1, y + v);
+        }
+        return { x0, x1, y0: b0, y1: b1 };
+      };
+      const n = box(1, 1, RING_PITCH), nat = (n.x1 - n.x0) / (n.y1 - n.y0), kx = clamp(asp / nat, 1, 1.16), ky = clamp(nat / asp, 1, 1.12), b = box(kx, ky, RING_PITCH);
+      for (const pc of s.hosts) pc.slot.set(pc.ring[key][0] * kx, pc.ring[key][1] * ky);
+      s.open = { cx: (b.x0 + b.x1) / 2, hw: (b.x1 - b.x0) / 2 + .08, cy: 0, hh: 0 };
+      s.openAt = pitch => { const q = box(kx, ky, pitch); s.open.cy = (q.y0 + q.y1) / 2; s.open.hh = (q.y1 - q.y0) / 2 + .08; return s.open; };
+      s.openAt(RING_PITCH);
+      return;
+    }
+    // open: the stack of layers, as wide as the shut shoe and as tall as the stack, seen at a tilt
+    const top = Math.max(y1, s.stackTop);
+    s.open = { cx: 0, hw: r + .06, cy: 0, hh: 0 };
+    s.openAt = pitch => { const cp = Math.cos(pitch), sp = Math.abs(Math.sin(pitch)); s.open.cy = ((y0 + top) / 2 - s.H.y) * cp; s.open.hh = ((top - y0) / 2) * cp + r * sp * .6 + .08; return s.open; };
+    s.openAt(.3);
   }
 
   // ---- the timeline, in "scroll pixels"
-  const SEG = { enter: 340, intro: 140, open: 680, hold: 460, close: 560, desc: 520 };
+  const SEG = { enter: 520, intro: 220, open: 1120, hold: 700, close: 900, desc: 760 };   // owner: slower, calmer (was 340/140/680/460/560/520)
   const T = []; { let t = 0; SHOES.forEach((_, i) => { const a0 = t, a1 = a0 + (i ? SEG.enter : 0), a2 = a1 + SEG.intro, a3 = a2 + SEG.open, a4 = a3 + SEG.hold, a5 = a4 + SEG.close, a6 = a5 + SEG.desc; T.push({ a0, a1, a2, a3, a4, a5, a6 }); t = a6; }); }
   const total = T[T.length - 1].a6;
   const stops = []; T.forEach((t, i) => stops.push({ i, p: (t.a1 + t.a2) / 2 }, { i, p: (t.a3 + t.a4) / 2 }, { i, p: t.a5 + SEG.desc * .6 }));
@@ -153,25 +195,34 @@ function init(D) {
   const request = () => { if (!raf && live && visible && !document.hidden) raf = requestAnimationFrame(frame); };
   onAssets(request);                                 // draw again when a photo texture has arrived
 
-  // Put every piece where it belongs for "how open" E (0 shut, 1 open) and the way the shoe is turned.
-  // A piece's place in the ring is fixed on the screen: turning the shoe turns the piece about its own middle.
+  // Put every piece where it belongs for "how open" E (0 shut, 1 open): each layer lifts straight up in the shoe's own
+  // directions, the top one first. A part that is pointed at slides a little out toward the visitor.
   function setExplode(s, E, yaw, pitch) {
-    qInv.setFromEuler(eul.set(pitch, yaw, 0, 'XYZ')).invert();        // from the screen back into the shoe's own directions
-    const span = 1 - MAX_DELAY * WAVE, H = s.H;
-    for (const p of s.parts) for (const pc of p.pieces) {
-      const h = pc.host, e = ease(clamp((E - h.d * WAVE) / span, 0, 1)), sl = h.slot;
-      const a = SWIRL * (1 - e), c = Math.cos(a), sn = Math.sin(a);
-      let x = (sl.x * c - sl.y * sn) * e, y = (sl.x * sn + sl.y * c) * e, z = 0;
-      const pull = p.pull * e, riding = h !== pc;
-      if (pull > 0 && !riding) { const l = Math.hypot(sl.x, sl.y); if (l > .01) { x += sl.x / l * .16 * pull; y += sl.y / l * .16 * pull; } z += .34 * pull; }   // pointed at: a little further out and toward the visitor
-      tv3.set(x, y, z).applyQuaternion(qInv);
-      const bell = Math.sin(Math.PI * e), k = riding ? pull * .22 : 0;   // lifts off the shoe first, then flies; a riding part comes off the part it sits on
-      pc.obj.position.set(
-        pc.home.x + (H.x - h.home.x) * e + tv3.x + h.pop.x * bell + pc.out.x * k,
-        pc.home.y + (H.y - h.home.y) * e + tv3.y + h.pop.y * bell + pc.out.y * k,
-        pc.home.z + (H.z - h.home.z) * e + tv3.z + h.pop.z * bell + pc.out.z * k);
+    const span = 1 - MAX_DELAY * WAVE;
+    if (s.ring) {       // ring: a piece's place is fixed on the screen; turning the shoe turns the piece about its own middle
+      qInv.setFromEuler(eul.set(pitch, yaw, 0, 'XYZ')).invert();        // from the screen back into the shoe's own directions
+      const H = s.H;
+      for (const p of s.parts) for (const pc of p.pieces) {
+        const h = pc.host, e = ease(clamp((E - h.d * WAVE) / span, 0, 1)), sl = h.slot;
+        const a = SWIRL * (1 - e), c = Math.cos(a), sn = Math.sin(a);
+        let x = (sl.x * c - sl.y * sn) * e, y = (sl.x * sn + sl.y * c) * e, z = 0;
+        const pull = p.pull * e, riding = h !== pc;
+        if (pull > 0 && !riding) { const l = Math.hypot(sl.x, sl.y); if (l > .01) { x += sl.x / l * .16 * pull; y += sl.y / l * .16 * pull; } z += .34 * pull; }   // pointed at: a little further out and toward the visitor
+        tv3.set(x, y, z).applyQuaternion(qInv);
+        const bell = Math.sin(Math.PI * e), k = riding ? pull * .22 : 0;   // lifts off the shoe first, then flies; a riding part (laces) stays on the part it sits on
+        pc.obj.position.set(
+          pc.home.x + (H.x - h.home.x) * e + tv3.x + h.pop.x * bell + pc.out.x * k,
+          pc.home.y + (H.y - h.home.y) * e + tv3.y + h.pop.y * bell + pc.out.y * k,
+          pc.home.z + (H.z - h.home.z) * e + tv3.z + h.pop.z * bell + pc.out.z * k);
+      }
+      s.shadow.material.opacity = .5 * (1 - smooth(clamp(E * 3.2, 0, 1)));
+      return;
     }
-    s.shadow.material.opacity = .5 * (1 - smooth(clamp(E * 3.2, 0, 1)));
+    s.shadow.material.opacity = .5;
+    for (const L of s.layers) {
+      const e = L.e = ease(clamp((E - L.d * WAVE) / span, 0, 1)), dy = L.lift * e;
+      for (const p of L.parts) { const out = p.pull * .22 * e; for (const pc of p.pieces) pc.obj.position.set(pc.home.x, pc.home.y + dy, pc.home.z + out); }
+    }
   }
 
   // the part of the stage that is free for the shoe. k = how open (eased). Closed, it is the place the page keeps for the hero
@@ -188,7 +239,8 @@ function init(D) {
   function freeRect(k) {
     const W = size.w, H = size.h, low = mode === 'steps' ? 70 : 14;
     const top = row ? 62 : 104, side = row ? 22 : 4, bottom = low + (row ? Math.max(46, listH) + 12 : 54);
-    const x0 = lerp(rest.x, side, k), x1 = lerp(rest.x + rest.w, W - side, k), y0 = lerp(rest.y, top, k), y1 = lerp(rest.y + rest.h, H - bottom, k);
+    const tagW = 0;                                  // the stack's labels are off while the ring is used everywhere
+    const x0 = lerp(rest.x, side, k) + (rtl ? tagW : 0), x1 = lerp(rest.x + rest.w, W - side, k) - (rtl ? 0 : tagW), y0 = lerp(rest.y, top, k), y1 = lerp(rest.y + rest.h, H - bottom, k);
     return { x: x0, y: y0, w: Math.max(120, x1 - x0), h: Math.max(140, y1 - y0) };
   }
   // the camera backs off until the shoe (or the ring of parts) just fills the free part of the stage
@@ -208,10 +260,10 @@ function init(D) {
   function apply() {
     const st = locate(shown), s = ensure(st.i); cur = s;
     const dT = st.phase === 'desc' ? ease(clamp(st.desc / .5, 0, 1)) : 0, k = ease(clamp(st.E / (1 - MAX_DELAY * WAVE), 0, 1));   // the camera makes room as fast as the first part leaves
-    // open, the shoe may be tilted less far than shut: the parts of the ring must not tip into each other
-    const base = .2 + .1 * st.E + .06 * dT, lo = lerp(-.5, -.2, k), hi = lerp(1.25, OPEN_PITCH, k);
+    // open, the shoe may be tilted less far than shut, so the layers stay readable
+    const ringy = s.ring, base = .2 + (ringy ? .1 : .04) * st.E + .06 * dT, lo = lerp(-.5, -.2, k), hi = lerp(1.25, OPEN_PITCH, k);
     upT = clamp(base + upT, lo, hi) - base;
-    const pitch = pitchNow = clamp(base + up, lo, hi), yaw = yawNow = -.55 - .28 * st.E - .43 * dT + uy; up = pitch - base;
+    const pitch = pitchNow = clamp(base + up, lo, hi), yaw = yawNow = -.55 + (ringy ? -.28 : .15) * st.E - .43 * dT + uy; up = pitch - base;
     const slide = frameCamera(s, k, pitch) * (rtl ? -1 : 1);     // in Arabic the next shoe comes in from the left
     const eT = smooth(clamp(st.enter, 0, 1));
     shoes.forEach((o, n) => {
@@ -236,7 +288,7 @@ function init(D) {
     // the shoe follows the scroll like a weight on a soft spring: it never jerks, and it never swings past
     if (instant) { shown = target; vel = 0; }
     else {
-      const w = 13, x = shown - target, ex = Math.exp(-w * dt), t = (vel + w * x) * dt;
+      const w = 8, x = shown - target, ex = Math.exp(-w * dt), t = (vel + w * x) * dt;
       shown = target + (x + t) * ex; vel = (vel - w * t) * ex;
       if (Math.abs(target - shown) < .25 && Math.abs(vel) < 3) { shown = target; vel = 0; }
     }
@@ -260,6 +312,7 @@ function init(D) {
     const st = apply();
     if (up !== upT) moving = true;
     renderer.render(scene, camera);
+    drawTags(st);
 
     if (hoverDirty) { hoverDirty = false; if (canPick && !grab) { const hit = pickAt(pointer); if ((hit ? hit.part : null) !== hoverPart) { hoverPart = hit ? hit.part : null; activePiece = hit ? hit.piece : null; moving = true; } stage.classList.toggle('on-part', !!hit); } else stage.classList.remove('on-part'); }
     updateCard(); updateUi(st);
@@ -300,6 +353,38 @@ function init(D) {
     }
     leadLine.setAttribute('x1', ax.toFixed(1)); leadLine.setAttribute('y1', ay.toFixed(1)); leadLine.setAttribute('x2', x2.toFixed(1)); leadLine.setAttribute('y2', y2.toFixed(1));
     leadDot.setAttribute('cx', ax.toFixed(1)); leadDot.setAttribute('cy', ay.toFixed(1));
+  }
+  // ---- labels beside the open stack: a saffron dot on each layer, a thin line, and its name in a column next to the stack
+  // (left of it in Arabic). They fade in as the shoe opens and step back while a part's card is open (stage the focus).
+  const tagSvg = document.createElementNS(NS, 'svg'); tagSvg.setAttribute('class', 's3d-tags'); tagSvg.setAttribute('aria-hidden', 'true');
+  const tagBox = document.createElement('div'); tagBox.className = 's3d-tagbox'; tagBox.setAttribute('aria-hidden', 'true');
+  stage.insertBefore(tagSvg, lead); stage.insertBefore(tagBox, lead);
+  let tagsOf = null;
+  function drawTags(st) {
+    const s = cur && cur.layers && !cur.ring ? cur : null, show = s ? smooth(clamp((st.E - .55) / .4, 0, 1)) * (shownPart ? .25 : 1) : 0;
+    tagSvg.style.opacity = tagBox.style.opacity = show.toFixed(3);
+    if (!s || show <= 0) return;
+    if (s !== tagsOf) {      // put this shoe's labels up and measure them once (again after a resize)
+      tagsOf = s; tagSvg.textContent = ''; tagBox.textContent = '';
+      for (const L of s.layers) { tagSvg.append(L.line, L.dot); tagBox.append(L.el); }
+      for (const L of s.layers) { L.w = L.el.offsetWidth; L.h = L.el.offsetHeight || 16; }
+    }
+    // the column starts just past the shoe's own edge on the screen (its left edge in Arabic)
+    let edge = rtl ? 1e9 : -1e9;
+    for (const L of s.layers) for (let c = 0; c < 8; c++) {
+      const b = L.box; v3.set(c & 1 ? b.max.x : b.min.x, (c & 2 ? b.max.y : b.min.y) + L.lift * L.e, c & 4 ? b.max.z : b.min.z);
+      const x = (s.built.group.localToWorld(v3).project(camera).x * .5 + .5) * size.w; edge = rtl ? Math.min(edge, x) : Math.max(edge, x);
+    }
+    const gap = row ? 36 : 12, colX = rtl ? Math.max(edge - gap, 8) : Math.min(edge + gap, size.w - 8);
+    const pts = s.layers.map(L => { v3.copy(L.anchor); v3.y += L.lift * L.e; s.built.group.localToWorld(v3).project(camera); return { L, x: (v3.x * .5 + .5) * size.w, y: (-v3.y * .5 + .5) * size.h }; });
+    let last = 1e9;          // from the bottom of the screen up: a label never sits on the one under it
+    for (const p of pts.slice().sort((a, b) => b.y - a.y)) { p.ly = Math.min(p.y, last - (p.L.h + 6)); last = p.ly; }
+    for (const p of pts) {
+      const { L } = p, x = p.x.toFixed(1), y = p.y.toFixed(1);
+      L.dot.setAttribute('cx', x); L.dot.setAttribute('cy', y);
+      L.line.setAttribute('x1', x); L.line.setAttribute('y1', y); L.line.setAttribute('x2', (colX + (rtl ? 6 : -6)).toFixed(1)); L.line.setAttribute('y2', p.ly.toFixed(1));
+      L.el.style.transform = `translate(${Math.round(rtl ? Math.max(4, colX - L.w) : Math.min(colX, size.w - L.w - 4))}px,${Math.round(p.ly - L.h / 2)}px)`;
+    }
   }
   function buildList(i) {
     listFor = i; el.list.textContent = '';
@@ -490,7 +575,7 @@ function init(D) {
     renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
     camera.aspect = w / h;
     readLayout();
-    listH = 0; sizeList();
+    listH = 0; sizeList(); tagsOf = null;
     shoes.forEach(s => { if (s.built) measure(s); });
     uiKey = ''; request();
   }
@@ -498,7 +583,7 @@ function init(D) {
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) request(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } }, { threshold: 0 }).observe(stage);
   document.addEventListener('visibilitychange', request);
   // html.s3d-front while the stage fills the screen: the site's "Which shoe?" pop-up waits (it would cover the shoe and its buttons)
-  const front = () => html.classList.toggle('s3d-front', live && stage.getBoundingClientRect().bottom > innerHeight * .55);
+  const front = () => { const r = stage.getBoundingClientRect(); html.classList.toggle('s3d-front', live && r.top < innerHeight * .45 && r.bottom > innerHeight * .55); };
   window.addEventListener('scroll', front, { passive: true });
   canvas.addEventListener('webglcontextlost', e => e.preventDefault());
   canvas.addEventListener('webglcontextrestored', request);
@@ -518,9 +603,17 @@ function init(D) {
     };
     THREE.DefaultLoadingManager.onLoad = goLive; setTimeout(goLive, 3000);
   }
-  // not while the opening plays (home, first visit of the session): building a shoe is heavy work and would make it stutter
-  if (!html.classList.contains('opening')) start();
-  else { const mo = new MutationObserver(() => { if (!html.classList.contains('opening')) { mo.disconnect(); start(); } }); mo.observe(html, { attributes: true, attributeFilter: ['class'] }); }
+  // the stage sits below "What we sell": build the shoe once the visitor scrolls within about one screen of it (its files are
+  // already downloading from the page's head), so it is ready when they arrive. The skeleton holds its place till then.
+  // If it is not on 5 s after the build began, html.s3d-late brings the photo back.
+  window.runS3dReady = true;
+  // Also built in the first quiet moment after the page has loaded (the visitor is reading "What we sell"), whichever comes first.
+  let begun = false;
+  const begin = () => { if (begun) return; begun = true; start(); setTimeout(() => { if (!live) html.classList.add('s3d-late'); }, 5000); };
+  if (!('IntersectionObserver' in window)) begin();
+  else { const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); begin(); } }, { rootMargin: '100% 0px 100% 0px' }); near.observe(stage); }
+  const quiet = () => (window.requestIdleCallback || (f => setTimeout(f, 300)))(begin, { timeout: 2500 });
+  if (document.readyState === 'complete') quiet(); else window.addEventListener('load', quiet, { once: true });
 
   // small handle for the rest of the site and for testing. busy: the visitor is in the middle of a shoe
   window.runShoes3d = { skip, replay, jump, seek: p => { target = clamp(p, 0, total); if (instant) shown = target; request(); }, get progress() { return shown; }, get live() { return live; },

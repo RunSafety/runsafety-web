@@ -61,7 +61,7 @@
     function shrink() {
       if (ended) return;
       var r = tag.getBoundingClientRect(), vw = root.clientWidth, vh = win.innerHeight;
-      if (!r.width || !r.height) { end(); return; }
+      if (!r.width || !r.height || r.top > vh || r.bottom < 0) { end(); return; }   // no tag to land on in the first screen (the 3D stage sits lower): just fade
       // the plate is the tag's own shape, drawn big enough to cover the screen with its pointed end off-screen
       var NOTCH = 12, s = Math.max(vw / (r.width - NOTCH), vh / r.height) * 1.04;
       var W = r.width * s, H = r.height * s, left = rtl ? 0 : vw - W, top = (vh - H) / 2, n = (NOTCH * s).toFixed(1) + 'px';
@@ -76,7 +76,39 @@
   })();
 
   if (still || !('IntersectionObserver' in win)) return;   // finished picture, nothing moves
+  // lazy photos that have not arrived yet fade in when they do, instead of popping in (CSS: .mv img.lz).
+  // Photos that are already there, or sit in a hidden panel (High/Low twin: that one has its own cross-fade), are left alone.
+  $$('img[loading="lazy"]').forEach(function (im) {
+    if (im.complete || !im.offsetParent) return;
+    im.classList.add('lz');
+    var done = function () { im.classList.add('ld'); };
+    im.addEventListener('load', done, { once: true }); im.addEventListener('error', done, { once: true });
+  });
   root.classList.add('mv');
+
+  /* order sent: the tick is drawn (CSS .party) and a few saffron and navy paper pieces burst out of it, once. No library. */
+  win.runCelebrate = function (box) {
+    box.classList.remove('party'); void box.offsetWidth; box.classList.add('party');
+    var tick = $('.co-tick', box);
+    if (!tick || !box.animate) return;
+    setTimeout(function () { sound('add'); }, 260);
+    var b = box.getBoundingClientRect(), t = tick.getBoundingClientRect();
+    var cx = t.left - b.left + t.width / 2, cy = t.top - b.top + t.height / 2, N = 18;
+    var COL = ['#F5C443', '#F5C443', '#171D3A', '#565C74'];
+    for (var i = 0; i < N; i++) {
+      var bit = doc.createElement('i'), a = (i / N) * Math.PI * 2 + (Math.random() - 0.5) * 0.5, d = 54 + Math.random() * 46;
+      var dx = Math.cos(a) * d, dy = Math.sin(a) * d * 0.8 - 10, rot = (Math.random() - 0.5) * 540;
+      bit.className = 'co-bit' + (i % 3 ? '' : ' round');
+      bit.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;background:' + COL[i % COL.length];
+      box.appendChild(bit);
+      bit.animate([
+        { transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 },
+        { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: 0.08 },
+        { transform: 'translate(calc(-50% + ' + dx.toFixed(1) + 'px),calc(-50% + ' + dy.toFixed(1) + 'px)) rotate(' + (rot * 0.7).toFixed(0) + 'deg)', opacity: 1, offset: 0.55 },
+        { transform: 'translate(calc(-50% + ' + (dx * 1.12).toFixed(1) + 'px),calc(-50% + ' + (dy + 30).toFixed(1) + 'px)) rotate(' + rot.toFixed(0) + 'deg)', opacity: 0 }
+      ], { duration: 950 + Math.random() * 350, delay: 220, easing: EASE_OUT, fill: 'both' }).onfinish = (function (x) { return function () { x.remove(); }; })(bit);
+    }
+  };
 
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var span = function (p, a, b) { return clamp((p - a) / (b - a)); };       // 0 to 1 while p goes from a to b
@@ -215,7 +247,7 @@
     var q = function (sel) { return svg.querySelector(sel); };
     var clock = q('.cs-clock');
     return {
-      svg: svg, kind: svg.getAttribute('data-cs'), p: -1,
+      svg: svg, kind: svg.getAttribute('data-cs'), p: -1, chap: svg.closest('.chap'), pic: svg.closest('.chap-pic'),
       drop: q('.cs-drop'), shell: q('.cs-shell'), crack: q('.cs-crack'), tears: $$('.cs-tear', svg), hit: q('.cs-hit'),
       chips: $$('.cs-chips path', svg).map(function (el) {
         var to = /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(el.getAttribute('transform')) || [0, 0, 0];
@@ -232,8 +264,13 @@
   }).filter(function (s) { return PLAY[s.kind]; });
 
   function draw(s) {
-    var r = s.svg.getBoundingClientRect(), vh = win.innerHeight;
-    var p = clamp((vh * 0.95 - (r.top + r.height / 2)) / (vh * 0.45));    // 0: about half of it is on screen; 1: it sits in the middle
+    var r = s.svg.getBoundingClientRect(), vh = win.innerHeight, p;
+    if (s.pic && s.chap && getComputedStyle(s.pic).position === 'sticky') {
+      // laptop: the drawing stays pinned while its chapter scrolls by (run.css), and plays over most of that scroll, slowly
+      var c = s.chap.getBoundingClientRect(), stick = parseFloat(getComputedStyle(s.pic).top) || 0, lead = vh * 0.15;
+      var pinned = Math.max(1, c.height - s.pic.offsetHeight);           // how long the drawing stays pinned
+      p = clamp((stick + lead - c.top) / (pinned * 0.9 + lead));        // starts just before it pins, ends just before it leaves
+    } else p = clamp((vh * 1.0 - (r.top + r.height / 2)) / (vh * 0.62));     // phone: 0 as it comes on screen, 1 near the middle
     if (p === s.p) return;
     PLAY[s.kind](s, p);
     s.labels.forEach(function (l) {                          // the dot, then the line grows out of the part, then the word

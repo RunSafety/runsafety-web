@@ -11,10 +11,23 @@
 <link rel="alternate" hreflang="en" href="{{ site.domain }}{{ path }}">
 <link rel="alternate" hreflang="ar" href="{{ site.domain }}/ar{{ path }}">
 <link rel="alternate" hreflang="x-default" href="{{ site.domain }}{{ path }}">
+{# link previews (WhatsApp, LinkedIn, X, Facebook): a product page shows its own photo; every other page the 1200x630 share picture #}
+{% set share_img = og_image or '/css/share/run-safety-share.jpg' %}
+<meta property="og:type" content="{{ 'product' if og_image else 'website' }}">
+<meta property="og:site_name" content="RUN Safety">
+<meta property="og:url" content="{{ site.domain }}{{ pre }}{{ path }}">
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ desc }}">
-<meta property="og:image" content="{{ site.domain }}{{ og_image or '/img/p/sgr-34-1-1400.webp' }}">
+<meta property="og:image" content="{{ site.domain }}{{ share_img }}">
+<meta property="og:image:width" content="{{ 1400 if og_image else 1200 }}">
+<meta property="og:image:height" content="{{ 1400 if og_image else 630 }}">
+<meta property="og:image:alt" content="{{ title }}">
 <meta property="og:locale" content="{{ 'ar_AE' if lang == 'ar' else 'en_AE' }}">
+<meta property="og:locale:alternate" content="{{ 'en_AE' if lang == 'ar' else 'ar_AE' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title }}">
+<meta name="twitter:description" content="{{ desc }}">
+<meta name="twitter:image" content="{{ site.domain }}{{ share_img }}">
 <meta name="theme-color" content="#0D1126">
 <meta name="color-scheme" content="light">
 {% if site.draft or noindex %}<meta name="robots" content="noindex">{% endif %}
@@ -23,8 +36,9 @@
 if(self===top){var g=document.getElementById('frame-guard');g.parentNode.removeChild(g)}else{top.location=self.location.href}</script>
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Saira+Extra+Condensed:wght@800;900&family=Public+Sans:wght@400;600;700;800{% if lang == 'ar' %}&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Cairo:wght@800;900{% endif %}&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800;900{% if lang == 'ar' %}&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Cairo:wght@800;900{% endif %}&display=swap">
 <link rel="stylesheet" href="/css/run.css?v={{ asset_v }}">
+<link rel="stylesheet" href="/css/making.css?v={{ asset_v }}"><link rel="stylesheet" href="/css/quick.css?v={{ asset_v }}"><link rel="stylesheet" href="/css/order.css?v={{ asset_v }}">
 {% if fable == 'intro' %}<script>/* opening: once per browser session; never with reduced motion or on a link to a #section. motion.js plays it and takes it out of the page. */
 try{if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('run-opening')){sessionStorage.setItem('run-opening','1');document.documentElement.classList.add('opening');window.runOpenAt=performance.now()}}catch(e){}</script>{% endif %}
 {% block head %}{% endblock %}
@@ -35,8 +49,8 @@ try{if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&
 <div class="util"><div class="wrap">
   <span><b>{{ t('util_delivery') }}:</b> {% for r in live %}{{ L(r.name) }}, {{ L(r.delivery) }}{% endfor %}</span>
   <span class="hide-s"><b>{{ t('util_min') }}:</b> {{ t('aed') }} {{ site.min_order|money }}</span>
-  <span class="hide-s">{{ t('util_wholesale') }}</span>
-  <button type="button" class="snd" data-sound aria-pressed="true" aria-label="{{ t('sound') }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="m" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  <span class="hide-s"><b>{{ t('free_del') }}</b> {{ t('free_del_from') }} {{ t('aed') }} {{ site.free_delivery_from|money }}</span>
+  <button type="button" class="snd" data-sound aria-pressed="true" aria-label="{{ t('sound') }}"><svg class="snd-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="snd-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
   <a href="{{ other_url }}" lang="{{ 'ar' if lang == 'en' else 'en' }}" class="lang">{{ t('switch_to') }}</a>
 </div></div>
 <header class="head">
@@ -92,6 +106,9 @@ try{if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&
 <script src="/js/fx.js?v={{ asset_v }}" defer></script>
 <script src="/js/motion.js?v={{ asset_v }}" defer></script>
 <script src="/js/consent.js?v={{ asset_v }}" defer></script>
+<script src="/js/making.js?v={{ asset_v }}" defer></script>
+<script src="/js/quick.js?v={{ asset_v }}" defer></script>
+<script src="/js/order.js?v={{ asset_v }}" defer></script>
 {% if fb_on and kind in ('login', 'order') %}<script type="importmap">{"integrity":{{ '{' }}{% for f, h in firebase_sri.items() %}"https://www.gstatic.com/firebasejs/{{ firebase_v }}/{{ f }}":"{{ h }}"{{ ',' if not loop.last }}{% endfor %}{{ '}' }}}</script>
 <script type="module" src="/js/auth.js?v={{ asset_v }}"></script>{% endif %}
 {% block scripts %}{% endblock %}

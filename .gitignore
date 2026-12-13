@@ -11,3 +11,6 @@ __pycache__/
 orders/
 # preview pictures, not part of the site
 contact-section-preview.jpg
+
+# creative 3D demo pages for the owner to choose from; not part of the site
+demos/

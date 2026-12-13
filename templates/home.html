@@ -1,31 +1,69 @@
 {% extends "base.html" %}
 {% from "parts.html" import price, item, wa_icon, slot, kit_builder, mini, rail, tool_item, scene, rung, tool_icon, tools_block, bgband %}
 {# The 3D shoes of the stage below (static/3d). The first script only asks: can this browser run them? If yes, html.s3d lays the
-   stage out one screen tall from the first paint, so nothing jumps when the 3D shoe takes the photo's place. ?plain = photos only. #}
+   stage out one screen tall from the first paint, hides the photo (no photo first, then 3D) and starts loading the 3D files at once.
+   If the 3D script has not started after 6 s (or the shoe is not on 5 s after its build began, see stage.js), html.s3d-late shows the photo again. ?plain = photos only. #}
 {% block head %}
-<script>try{if('noModule' in HTMLScriptElement.prototype&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap')&&window.WebGLRenderingContext&&window.ResizeObserver&&!/[?&]plain(&|$)/.test(location.search))document.documentElement.classList.add('s3d')}catch(e){}</script>
+<script>try{if('noModule' in HTMLScriptElement.prototype&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap')&&window.WebGLRenderingContext&&window.ResizeObserver&&!/[?&]plain(&|$)/.test(location.search)){var H=document.documentElement;H.classList.add('s3d');
+setTimeout(function(){if(!window.runS3dReady)H.classList.add('s3d-late')},6000)}}catch(e){}</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","/3d/js/shoe-builder.js":"/3d/js/shoe-builder.js?v={{ asset_v }}","/3d/shoes-look.js":"/3d/shoes-look.js?v={{ asset_v }}"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js":"sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28"}}</script>
+<script>try{if(document.documentElement.classList.contains('s3d'))[['modulepreload','https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js','sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28'],['modulepreload','/3d/js/stage.js?v={{ asset_v }}'],['modulepreload','/3d/js/shoe-builder.js?v={{ asset_v }}'],['modulepreload','/3d/shoes-look.js?v={{ asset_v }}'],['preload','/3d/assets/sgr34-side.jpg'],['preload','/3d/assets/sgr34-side-mask.png'],['preload','/3d/assets/leather-grain.png'],['preload','/3d/assets/sgr34-heel.png'],['preload','/3d/assets/sgr34-heel-grain.png']].forEach(function(a){var l=document.createElement('link');l.rel=a[0];l.href=a[1];l.crossOrigin='anonymous';if(a[0]=='preload'){l.as='image';l.fetchPriority='high'}if(a[2])l.integrity=a[2];document.head.appendChild(l)});}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 {% endblock %}
-{% block scripts %}<script type="module" src="/3d/js/stage.js?v={{ asset_v }}"></script>{% endblock %}
+{% block scripts %}<script type="module" src="/3d/js/stage.js?v={{ asset_v }}"></script><script src="/js/fog.js?v={{ asset_v }}" defer></script><script src="/js/ladder.js?v={{ asset_v }}" defer></script>{% endblock %}
 {% block main %}
 
-{# ===== 3D STAGE: the two hero shoes, part by part (static/3d/js/stage.js; words of the parts: content/shoe-parts.json).
+{# ===== FIRST SCREEN: a teal picture of the workshop with a light fog over it; the fog clears where the cursor (or a finger) moves
+   and slowly comes back (static/js/fog.js; without JS or with reduced motion: a still, thin fog). ===== #}
+<section class="launch{% if not launch_bg %} launch-plain{% endif %}" data-launch aria-labelledby="launch-h">
+  {% if launch_bg %}<img class="launch-bg" src="{{ launch_bg }}-1600.webp" srcset="{{ launch_bg }}-960.webp 960w, {{ launch_bg }}-1600.webp 1600w, {{ launch_bg }}-2400.webp 2400w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high">{% endif %}
+  <canvas class="launch-fog" aria-hidden="true"></canvas>
+  <div class="wrap launch-in">
+    <h1 class="launch-brand" id="launch-h"><img src="/img/run-safety-logo-white.png" alt="RUN Safety" width="383" height="218"></h1>
+    <p class="launch-tag">{{ t('launch_kicker') }}</p>
+    <a class="launch-more" href="#sell-h">{{ t('launch_more') }}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  </div>
+</section>
+
+{# everything below slides up over the first screen, which stays where it is #}
+<div class="over">
+
+{# ===== WHAT WE SELL: four equal doors, tools included. "From" prices are worked out from the price list in build.py. ===== #}
+<section class="sec sell" aria-labelledby="sell-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="sell-h">{{ t('sell_head') }}</h2></div>
+    <div class="sell-grid">
+      {% for c in sell %}<a class="sell-tile" href="{{ u('/' ~ c.slug ~ '.html') }}">
+        <div class="pic"><img src="{{ img(c.p, 1, 640) }}" alt="" width="640" height="640" loading="lazy"></div>
+        <h3>{{ c.name }}</h3><p>{{ c.line }}</p>
+        {% if c.from %}<span class="tag tag-sm"><span class="per">{{ t('from_price') }}</span><span class="cur">{{ t('aed') }}</span><span class="amt">{{ c.from|money }}</span></span>{% endif %}
+      </a>{% endfor %}
+      <a class="sell-tile sell-tools" href="{{ u('/tools.html') }}">
+        <div class="pic"><span class="tools-pic">{% for k in ['hand', 'dig', 'measure', 'power'] %}{{ tool_icon(k) }}{% endfor %}</span></div>
+        <h3>{{ t('nav_tools') }}</h3><p>{{ t('tools_line') }}</p>
+        <span class="tag tag-ask tag-sm"><span class="per">{{ t('price_ask') }}</span></span>
+      </a>
+    </div>
+    <div class="sample-row"><p>{{ t('sample_line') }}</p><a class="btn btn-line" href="{{ wa(t('sample_msg') ~ ' ') }}">{{ wa_icon() }} {{ t('sample_btn') }}</a></div>
+  </div>
+</section>
+
+{# ===== 3D STAGE (below "What we sell", so it has time to load before the visitor reaches it): the hero shoe, part by part (static/3d/js/stage.js; words of the parts: content/shoe-parts.json).
    Without 3D this is the photo hero: words, price tag, buttons and .stage-media. With 3D the canvas takes the photo's place. ===== #}
 <section class="stage" data-fable="hero-3d" aria-label="{{ t('featured_model') }}">
   <canvas class="s3d-canvas" aria-hidden="true"></canvas>
   <div class="wrap stage-in">
     <div class="stage-copy">
-      <div class="stage-switch" role="group" aria-label="{{ t('featured_model') }}">
+      <div class="stage-switch" role="group" aria-label="{{ t('featured_model') }}"{% if heroes|length < 2 %} hidden{% endif %}>
         {% for h in heroes %}<button type="button" data-model="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ h.p.code }}</button>{% endfor %}
       </div>
       <div class="stage-texts">
       {% for h in heroes %}
       <div class="stage-text" data-model="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
         <p class="kicker">{{ t(h.k ~ '_kicker') }}</p>
-        <h1><span class="code" dir="ltr">{{ h.p.code }}</span>{{ t(h.k ~ '_head') }}</h1>
+        <h2 class="stage-h"><span class="code" dir="ltr">{{ h.p.code }}</span>{{ L(h.p.name) }}</h2>
         <p class="line">{{ t(h.k ~ '_line') }}</p>
-        <div class="price-row">{{ price(h.p, 'lg') }}<span class="note">{{ t('excl_vat') }} · {{ t('bulk_note') }}</span></div>
+        <div class="price-row">{{ price(h.p, 'lg') }}</div>
         <div class="btn-row">
           <a class="btn" href="{{ u('/products/' ~ h.p.slug ~ '.html') }}">{{ t('order_x') }} {{ h.p.code }}</a>
           <a class="btn btn-line" href="{{ wa(t('wa_quote_for') ~ ' ' ~ label(h.p) ~ '. ' ~ t('wa_qty') ~ ' ') }}">{{ wa_icon() }} {{ t('cta_whatsapp') }}</a>
@@ -49,41 +87,29 @@
   <script type="application/json" id="s3d-data">{{ s3d }}</script>
 </section>
 
-{# ===== WHAT WE SELL: four equal doors, tools included. "From" prices are worked out from the price list in build.py. ===== #}
-<section class="sec sell" aria-labelledby="sell-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="sell-h">{{ t('sell_head') }}</h2><p>{{ t('sell_sub') }}</p></div>
-    <div class="sell-grid">
-      {% for c in sell %}<a class="sell-tile" href="{{ u('/' ~ c.slug ~ '.html') }}">
-        <div class="pic"><img src="{{ img(c.p, 1, 640) }}" alt="" width="640" height="640" loading="lazy"></div>
-        <h3>{{ c.name }}</h3><p>{{ c.line }}</p>
-        {% if c.from %}<span class="tag tag-sm"><span class="per">{{ t('from_price') }}</span><span class="cur">{{ t('aed') }}</span><span class="amt">{{ c.from|money }}</span></span>{% endif %}
-      </a>{% endfor %}
-      <a class="sell-tile sell-tools" href="{{ u('/tools.html') }}">
-        <div class="pic"><span class="tools-pic">{% for k in ['hand', 'dig', 'measure', 'power'] %}{{ tool_icon(k) }}{% endfor %}</span></div>
-        <h3>{{ t('nav_tools') }}</h3><p>{{ t('tools_line') }}</p>
-        <span class="tag tag-ask tag-sm"><span class="per">{{ t('price_ask') }}</span></span>
-      </a>
-    </div>
-    <div class="sample-row"><p>{{ t('sample_line') }}</p><a class="btn btn-line" href="{{ wa(t('sample_msg') ~ ' ') }}">{{ wa_icon() }} {{ t('sample_btn') }}</a></div>
-  </div>
-</section>
-
 {# ===== BOOT LADDER (layout: see MARKETING-PLAN.md, kept out of the public repo) ===== #}
-<section class="sec tint" id="choose">
+<section class="sec lq-lad lq-bg-a" id="choose" data-lq-grid aria-labelledby="lq-lad-h">
   <div class="wrap">
-    <div class="sec-head"><h2>{{ t('ladder_head') }}</h2><p>{{ t('ladder_sub') }}</p></div>
-    <p class="note ladder-note">{{ t('ladder_note') }}</p>
-    <div class="ladder ladder-5">
-      {% for r in ladder %}{{ rung(r) }}{% endfor %}
-    </div>
+    <div class="sec-head"><h2 id="lq-lad-h">{{ t('ladder_head') }}</h2><p>{{ t('ladder_sub') }}</p></div>
+    {% set lmax = ladder|map(attribute='high.price')|max %}{% set lmin = ladder|map(attribute='high.price')|min %}
+    <ol class="lq-steps" data-lq-steps style="--n:{{ ladder|length }}">
+      {% for r in ladder %}{% set q = r.high %}
+      <li class="lq-step{% if q.tier == 'value' %} best{% endif %}" style="--hf:{{ '%.3f'|format(0.28 + 0.72 * (q.price - lmin) / ((lmax - lmin) or 1)) }}">
+        <a href="{{ u('/products/' ~ q.slug ~ '.html') }}" data-lq-step data-code="{{ q.code }}" data-price="{{ q.price|money }}" data-for="{{ L(q.best_for) }}" data-wa="{{ wa(t('wa_quote_for') ~ ' ' ~ q.code ~ '. ' ~ t('wa_qty') ~ ' ') }}">
+          <span class="lq-top"><img src="{{ img(q,1,640) }}" alt="" width="640" height="640" loading="lazy"><b dir="ltr">{{ q.code }}</b><small>{% if q.badge %}{{ L(q.badge) }}{% else %}{{ L(q.best_for) }}{% endif %}</small></span>
+          <span class="lq-bar"><span class="lq-price"><em>{{ t('aed') }}</em> {{ q.price|money }}<small>/ {{ unit(q) }}</small></span></span>
+        </a>
+      </li>{% endfor %}
+    </ol>
+    <div class="lq-axis" aria-hidden="true"><span>{{ t('lq_low') }}</span><i></i><span>{{ t('lq_best') }}</span></div>
+    <p class="lq-info" data-lq-info data-ask="{{ t('lq_ask') }}" aria-live="polite"></p>
   </div>
 </section>
 
 {# ===== TOOLS: groups from content/tools.json ===== #}
 <section class="sec paper" id="tools" aria-labelledby="tools-h">
   <div class="wrap">
-    <div class="sec-head"><h2 id="tools-h">{{ t('tools_head') }}</h2><p>{{ t('tools_line') }} <a class="more" href="{{ u('/tools.html') }}">{{ t('see_all') }}</a></p></div>
+    <div class="sec-head"><h2 id="tools-h">{{ t('tools_head') }}</h2><p><a class="more" href="{{ u('/tools.html') }}">{{ t('see_all') }}</a></p></div>
     {{ tools_block(tools) }}
   </div>
 </section>
@@ -133,26 +159,38 @@
 
 <section class="also-band"><div class="wrap"><p>{{ t('also_sell') }}</p><a class="btn" href="{{ wa() }}">{{ t('also_ask') }}</a></div></section>
 
-{# ===== FACTORY + TRUST: full-width factory photo behind the text (photo drops in from factory-photos/) ===== #}
-{% call bgband('stitching', 'bg-home') %}
-  <div class="bg-copy">
-    <p class="eyebrow">{{ t('fac_tag') }}</p>
-    <h2>{{ t('fac_head') }}</h2>
-    <p class="lead">{{ t('fac_line') }}</p>
-    <ul class="trust">
-      <li><b>{{ site.years_trading }}</b><span>{{ t('tr_years') }}</span></li>
-      <li><b>{{ site.brand_years }}</b><span>{{ t('tr_brand') }}</span></li>
-      <li><b dir="ltr">2–3</b><span>{{ t('tr_days') }}</span></li>
-      <li><b>3</b><span>{{ t('tr_steps') }}</span></li>
-    </ul>
-    <a class="btn btn-y" href="{{ u('/about.html') }}">{{ t('fac_more') }}</a>
+{# ===== HOW WE MAKE THEM (replaces the factory + trust band): six real photos, one per step, from leather to your site.
+   Scroll moves the story: the screen stays pinned, photos cross-fade with a slow zoom, a thin saffron line shows the step.
+   static/css/making.css + static/js/making.js. No JS, an old browser or reduced motion: the same six steps as still photos, one under the other.
+   Photos: docs/img/factory (from factory-photos/) and static/css/making-img/stock (factory-photos/graded/ink-bw/factory-warehouse.jpg). Words: mk_* in strings.json. Owner can swap any photo in Pages CMS (content/photos.json). ===== #}
+{% set mk_steps = [(mk_photo(1, fac('cutting')), t('fs_cutting')), (mk_photo(2, fac('stitching')), t('fs_stitching')), (mk_photo(3, fac('moulding')), t('fs_moulding')), (mk_photo(4, fac('quality')), t('fs_quality')), (mk_photo(5, fac('packing')), t('fs_packing')), (mk_photo(6, '/css/making-img/stock'), t('mk_alt6'))] %}
+<section class="mk" data-mk aria-labelledby="mk-h">
+  <div class="mk-stage">
+    <div class="mk-top">
+      <h2 class="mk-h" id="mk-h">{{ t('fac_head') }}</h2>
+      <div class="mk-bar" aria-hidden="true"><div class="mk-track"><i class="mk-fill"></i></div>
+        <ol class="mk-lbls">{% for n in range(1, 7) %}<li>{{ t('mk_l%d'|format(n)) }}</li>{% endfor %}</ol>
+      </div>
+    </div>
+    <div class="mk-shade" aria-hidden="true"></div>
+    {% for src, alt in mk_steps %}{% set n = loop.index %}
+    <div class="mk-ch" data-mk-ch>
+      <figure class="mk-ph{% if loop.first %} mk-first{% endif %}">{% if src %}<img src="{{ src }}-1600.webp" srcset="{{ src }}-960.webp 960w, {{ src }}-1600.webp 1600w" sizes="100vw" alt="{{ alt }}" width="1600" height="1073" loading="lazy" decoding="async">{% endif %}</figure>
+      <div class="mk-txt">
+        <p class="mk-n" dir="ltr">0{{ n }} <span>/ 06</span></p>
+        <h3 class="mk-w">{{ t('mk_w%d'|format(n)) }}</h3>
+        <p class="mk-t">{{ t('mk_t%d'|format(n)) }}</p>
+        {% if loop.last %}<a class="btn btn-y mk-more" href="{{ u('/about.html') }}">{{ t('fac_more') }}</a>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
   </div>
-{% endcall %}
+</section>
 
 {# ===== WHY ===== #}
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>{{ t('why_head') }}</h2><p>{{ t('brand_line') }}</p></div>
+    <div class="sec-head"><h2>{{ t('why_head') }}</h2></div>
     <div class="reasons">
       {% for r in site.reasons %}<article class="reason"><h3>{{ L(r.title) }}</h3><p>{{ L(r.text) }}</p></article>{% endfor %}
     </div>
@@ -194,8 +232,8 @@
     <div class="terms-side">
     <dl>
       {% for r in live %}<div><dt>{{ t('t_delivery') }}</dt><dd>{{ L(r.delivery) }}</dd></div>{% endfor %}
+      <div><dt>{{ t('free_del') }}</dt><dd>{{ t('free_del_from') }} {{ t('aed') }} {{ site.free_delivery_from|money }}</dd></div>
       <div><dt>{{ t('t_min') }}</dt><dd>{{ t('aed') }} {{ site.min_order|money }}, {{ t('t_min_v') }}</dd></div>
-      <div><dt>{{ t('t_vat') }}</dt><dd>{{ t('t_vat_v') }}</dd></div>
       <div><dt>{{ t('t_stock') }}</dt><dd>{{ t('t_stock_v') }}</dd></div>
       <div><dt>{{ t('t_printing') }}</dt><dd>{{ t('t_printing_v') }}</dd></div>
     </dl>
@@ -209,10 +247,24 @@
 
 {% if site.draft %}<section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>{{ t('certs_head') }}</h2><p>{{ t('certs_sub') }}</p></div>
+    <div class="sec-head"><h2>{{ t('certs_head') }}</h2></div>
     {% if site.draft %}<div class="certs">{% for c in ['cert_1','cert_2','cert_3','cert_4'] %}<div class="slot">{{ t('to_add') }}:<br>{{ t(c) }}</div>{% endfor %}</div>{% endif %}
   </div>
 </section>{% endif %}
+
+{# ===== SEND US YOUR LIST: second from the bottom ===== #}
+<section class="lq-quote" aria-labelledby="lq-q-h">
+  <div class="wrap">
+    <h2 id="lq-q-h">{{ t('lq_head1') }}<br><span>{{ t('lq_head2') }}</span></h2>
+    <ol class="lq-how">
+      <li><b>1</b><span>{{ t('lq_s1') }}</span></li>
+      <li><b>2</b><span>{{ t('lq_s2') }}</span></li>
+      <li><b>3</b><span>{{ t('lq_s3') }}</span></li>
+    </ol>
+    <a class="lq-wa" href="{{ wa() }}">{{ wa_icon() }}<span><small>{{ t('lq_wa') }}</small><b dir="ltr">{{ site.whatsapp.shown }}</b></span></a>
+    <p class="lq-meta">{{ t('lq_min') }} {{ t('aed') }} {{ site.min_order|money }} · {{ t('free_del') }} {{ t('free_del_from') }} {{ t('aed') }} {{ site.free_delivery_from|money }} · {{ t('lq_email') }} {% for em in site.emails[:1] %}<a dir="ltr" href="mailto:{{ em.address }}">{{ em.address }}</a>{% endfor %}</p>
+  </div>
+</section>
 
 <section class="sec tint">
   <div class="wrap">
@@ -220,4 +272,5 @@
     {% include "contact_cards.html" %}
   </div>
 </section>
+</div>
 {% endblock %}

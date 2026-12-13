@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "parts.html" import item, wa_icon, slot, price, kit_builder, bgband %}
+{% from "parts.html" import item, wa_icon, slot, price, kit_builder, bgband, ord_s %}
 {% block main %}
 <section class="ptitle wrap">
   <h1>{{ heading }}</h1>
@@ -11,67 +11,99 @@
 {% endif %}
 
 {% if kind == 'order' %}
-{# Checkout, laid out like a shop checkout: the order summary on the side (a fold-out bar at the top on phones),
-   then three short steps: contact, delivery, payment. run.js fills the list and totals and sends the order. #}
+{# Checkout, laid out like the price calculator (a site board): your items and three short steps on the left,
+   the order list (a receipt) with the totals beside it, sticky on laptops. On phones a total bar with the send
+   button slides up when the receipt is off screen (order.js). run.js fills the list and totals and sends the order. #}
 <section class="sec wrap pt0">
-  <div class="checkout" data-checkout>
-    <aside class="co-side on-paper" aria-label="{{ t('o_head') }}">
-      <button type="button" class="co-toggle" data-co-toggle aria-expanded="false" aria-controls="co-body"><span data-co-toggle-t>{{ t('co_show_sum') }}</span><b data-tot-top></b></button>
-      <div class="co-body" id="co-body">
-        <div class="co-list" data-co-list></div>
-        <div class="co-empty" data-co-empty hidden><p>{{ t('o_empty') }}</p><a class="btn" href="{{ u('/safety-shoes.html') }}">{{ t('o_browse') }}</a></div>
-        <dl class="co-sum" data-co-sum>
-          <div><dt>{{ t('o_subtotal') }}</dt><dd data-sub></dd></div>
-          <div><dt>{{ t('o_vat') }}</dt><dd data-vat></dd></div>
-          <div class="tot"><dt>{{ t('o_total') }}</dt><dd data-tot></dd></div>
-        </dl>
-        <p class="warn" data-min-warn hidden>{{ t('o_below_min') }}</p>
-      </div>
+  <div class="checkout ob-board" data-checkout {{ ord_s() }}>
+    <div class="ob-main co-main on-paper" data-co-main>
+      <div class="ob-step"><span class="ob-n" aria-hidden="true">1</span><h2>{{ t('ord_your_items') }}</h2></div>
+      <ul class="ob-items co-list" data-co-list aria-live="polite"></ul>
+      <div class="co-empty" data-co-empty hidden><p>{{ t('o_empty') }}</p><a class="btn" href="{{ u('/safety-shoes.html') }}">{{ t('o_browse') }}</a></div>
+      <form class="co-form" id="co-form" data-co-form novalidate>
+        <div class="co-prog" aria-hidden="true"><i data-co-prog></i></div>
+        <fieldset class="co-step">
+          <legend><span class="co-n ob-n" aria-hidden="true"><span>2</span><svg class="co-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>{{ t('co_contact') }}</legend>
+          <p class="co-acct" data-co-acct>{{ t('co_have_acct') }} <a href="{{ u('/login.html') }}?next={{ u('/order.html') }}">{{ t('nav_login') }}</a></p>
+          <label><span class="co-lt">{{ t('o_company') }} <span class="req">({{ t('o_required') }})</span></span><input name="company" required autocomplete="organization" maxlength="120"></label>
+          <label><span class="co-lt">{{ t('o_trn') }} <span class="req">({{ t('o_required') }})</span></span><input name="trn" required inputmode="numeric" maxlength="20" dir="ltr"><small>{{ t('o_trn_hint') }} <span class="cnt" data-trn-cnt dir="ltr" aria-hidden="true"></span></small></label>
+          <label><span class="co-lt">{{ t('o_phone') }} <span class="req">({{ t('o_required') }})</span></span><input name="phone" required type="tel" autocomplete="tel" maxlength="20" dir="ltr"></label>
+          <details class="co-more"><summary>{{ t('o_name') }}, {{ t('o_email') }}, {{ t('o_po') }}</summary>
+            <label>{{ t('o_name') }}<input name="name" autocomplete="name" maxlength="120"></label>
+            <label>{{ t('o_email') }}<input name="email" type="email" autocomplete="email" maxlength="120" dir="ltr"></label>
+            <label>{{ t('o_po') }}<input name="po" maxlength="120"></label>
+          </details>
+        </fieldset>
+        <fieldset class="co-step">
+          <legend><span class="co-n ob-n" aria-hidden="true"><span>3</span><svg class="co-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>{{ t('co_delivery') }}</legend>
+          <label><span class="co-lt">{{ t('o_location') }} <span class="req">({{ t('o_required') }})</span></span><select name="emirate" required><option value="">{{ t('o_choose') }}</option>{% for r in live %}{% for a in r.areas %}<option>{{ L(a) }}</option>{% endfor %}{% endfor %}</select></label>
+          <label>{{ t('o_area') }}<input name="area" maxlength="120"></label>
+          <label>{{ t('o_notes') }}<textarea name="notes" maxlength="1000"></textarea></label>
+        </fieldset>
+        <fieldset class="co-step">
+          <legend><span class="co-n ob-n" aria-hidden="true"><span>4</span><svg class="co-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>{{ t('pay_head') }}</legend>
+          <div class="pay">
+            <label class="pay-opt"><input type="radio" name="pay" value="cod" checked><span class="pay-t"><b>{{ t('pay_cod') }}</b><small>{{ t('pay_cod_sub') }}</small></span>
+              <svg class="pay-i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></label>
+            <label class="pay-opt" data-pay-inv><input type="radio" name="pay" value="invoice"><span class="pay-t"><b>{{ t('pay_inv') }}</b><small>{{ t('pay_inv_sub') }}</small>
+              <small class="pay-lock" data-inv-lock><a href="{{ u('/login.html') }}?next={{ u('/order.html') }}">{{ t('nav_login') }}</a> {{ t('pay_inv_lock') }}</small></span>
+              <svg class="pay-i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h9l4 4v15H6z"/><path d="M15 2.5v4h4M9 11h7M9 14.5h7M9 18h4"/></svg></label>
+            <label class="pay-opt"><input type="radio" name="pay" value="card"><span class="pay-t"><b>{{ t('pay_card') }}</b><small>{{ t('pay_card_sub') }}</small></span>
+              <svg class="pay-i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></label>
+          </div>
+        </fieldset>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-full btn-tag co-send" type="submit">{{ t('o_send') }}</button>
+        <p class="note">{{ t('o_send_hint') }}</p>
+      </form>
+    </div>
+    <aside class="ob-rcpt co-side" data-ord-rcpt data-co-side aria-labelledby="co-r-h">
+      <div class="ob-rhead"><h2 id="co-r-h">{{ t('o_head') }}</h2><span class="ob-rno" data-co-count></span></div>
+      <ol class="ob-lines" data-co-lines></ol>
+      <dl class="co-sum" data-co-sum>
+        <div><dt>{{ t('o_subtotal') }}</dt><dd data-sub></dd></div>
+        <div><dt>{{ t('o_vat') }}</dt><dd data-vat></dd></div>
+        <div class="tot"><dt>{{ t('o_total') }}</dt><dd><strong class="ob-tag" data-tot></strong></dd></div>
+      </dl>
+      <div class="ob-meter" data-co-meter><div class="ob-bar"><i></i></div><p></p></div>
+    {% if site.free_delivery_from %}<div class="ob-meter ob-free" data-free="{{ site.free_delivery_from }}"><p class="ob-goal">{{ t('free_del') }} {{ t('free_del_from') }} {{ t('aed') }} {{ site.free_delivery_from|money }}</p><div class="ob-bar"><i></i></div><p></p></div>{% endif %}
+      <button class="btn btn-full btn-tag co-send co-send-side" type="submit" form="co-form">{{ t('o_send') }}</button>
     </aside>
-    <form class="co-form on-paper" data-co-form novalidate>
-      <fieldset class="co-step">
-        <legend><span class="co-n" aria-hidden="true">1</span>{{ t('co_contact') }}</legend>
-        <p class="co-acct" data-co-acct>{{ t('co_have_acct') }} <a href="{{ u('/login.html') }}?next={{ u('/order.html') }}">{{ t('nav_login') }}</a></p>
-        <label>{{ t('o_company') }} <span class="req">({{ t('o_required') }})</span><input name="company" required autocomplete="organization" maxlength="120"></label>
-        <label>{{ t('o_trn') }} <span class="req">({{ t('o_required') }})</span><input name="trn" required inputmode="numeric" maxlength="20" dir="ltr"><small>{{ t('o_trn_hint') }}</small></label>
-        <label>{{ t('o_phone') }} <span class="req">({{ t('o_required') }})</span><input name="phone" required type="tel" autocomplete="tel" maxlength="20" dir="ltr"></label>
-        <details class="co-more"><summary>{{ t('o_name') }}, {{ t('o_email') }}, {{ t('o_po') }}</summary>
-          <label>{{ t('o_name') }}<input name="name" autocomplete="name" maxlength="120"></label>
-          <label>{{ t('o_email') }}<input name="email" type="email" autocomplete="email" maxlength="120" dir="ltr"></label>
-          <label>{{ t('o_po') }}<input name="po" maxlength="120"></label>
-        </details>
-      </fieldset>
-      <fieldset class="co-step">
-        <legend><span class="co-n" aria-hidden="true">2</span>{{ t('co_delivery') }}</legend>
-        <label>{{ t('o_location') }} <span class="req">({{ t('o_required') }})</span><select name="emirate" required><option value="">{{ t('o_choose') }}</option>{% for r in live %}{% for a in r.areas %}<option>{{ L(a) }}</option>{% endfor %}{% endfor %}</select></label>
-        <label>{{ t('o_area') }}<input name="area" maxlength="120"></label>
-        <label>{{ t('o_notes') }}<textarea name="notes" maxlength="1000"></textarea></label>
-      </fieldset>
-      <fieldset class="co-step">
-        <legend><span class="co-n" aria-hidden="true">3</span>{{ t('pay_head') }}</legend>
-        <div class="pay">
-          <label class="pay-opt"><input type="radio" name="pay" value="cod" checked><span class="pay-t"><b>{{ t('pay_cod') }}</b><small>{{ t('pay_cod_sub') }}</small></span>
-            <svg class="pay-i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></label>
-          <label class="pay-opt" data-pay-inv><input type="radio" name="pay" value="invoice"><span class="pay-t"><b>{{ t('pay_inv') }}</b><small>{{ t('pay_inv_sub') }}</small>
-            <small class="pay-lock" data-inv-lock><a href="{{ u('/login.html') }}?next={{ u('/order.html') }}">{{ t('nav_login') }}</a> {{ t('pay_inv_lock') }}</small></span>
-            <svg class="pay-i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h9l4 4v15H6z"/><path d="M15 2.5v4h4M9 11h7M9 14.5h7M9 18h4"/></svg></label>
-          <label class="pay-opt"><input type="radio" name="pay" value="card"><span class="pay-t"><b>{{ t('pay_card') }}</b><small>{{ t('pay_card_sub') }}</small></span>
-            <svg class="pay-i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></label>
-        </div>
-      </fieldset>
-      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <button class="btn btn-full btn-tag co-send" type="submit">{{ t('o_send') }}</button>
-      <p class="note">{{ t('o_send_hint') }} {{ t('vat_note') }}</p>
-    </form>
     <div class="co-done on-paper" data-co-done hidden tabindex="-1">
-      <svg class="co-tick" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h2>{{ t('o_thanks') }}</h2>
-      <p>{{ t('o_thanks_sub') }} <strong data-ref dir="ltr"></strong></p>
-      <p data-pay-done><span>{{ t('o_pay_label') }}:</span> <b data-pay-name></b></p>
-      <p data-inv-done hidden>{{ t('o_inv_sent') }} <b data-inv-email dir="ltr"></b></p>
-      <p class="note" data-card-later hidden>{{ t('pay_card_later') }}</p>
-      <a class="btn btn-full" data-card-now href="#" target="_blank" rel="noopener noreferrer" hidden>{{ t('pay_card_now') }}</a>
-      <a class="btn btn-tag btn-full" data-done-wa href="#">{{ wa_icon() }} {{ t('o_thanks_wa') }}</a>
+      {# order sent: a navy RUN shoe box closes over the first shoe (order.js); the text comes after #}
+      <div class="obx-wrap" data-ob-box aria-hidden="true">
+        <div class="obx">
+          <div class="obx-open"></div>
+          <div class="obx-well"><img class="obx-shoe" data-ob-shoe src="{{ img(by['sgr-34'], 1, 640) }}" width="640" height="640" alt=""></div>
+          <div class="obx-front">
+            <div class="obx-brand"><img src="/img/run-safety-logo-white.png" alt="" width="383" height="218"><span>Safety shoes</span></div>
+            <div class="obx-label">
+              <div class="obx-row"><b>ART.</b><strong data-ob-code dir="ltr">SGR 34</strong></div>
+              <div class="obx-row"><b>REF.</b><span data-ob-ref dir="ltr"></span></div>
+              <div class="obx-made">MADE IN INDIA</div>
+            </div>
+            <div class="obx-stripe"></div>
+          </div>
+          <div class="obx-lid" data-ob-lid>
+            <div class="obx-lidtop"><img src="/img/run-safety-logo-white.png" alt="" width="383" height="218"></div>
+            <div class="obx-lidband"><span>RUN · SAFETY SHOES</span></div>
+          </div>
+        </div>
+        <div class="obx-shadow"></div>
+      </div>
+      <div class="co-done-t" data-ob-text>
+        <h2>{{ t('o_thanks') }}</h2>
+        <p>{{ t('o_thanks_sub') }} <strong data-ref dir="ltr"></strong></p>
+        <p data-pay-done><span>{{ t('o_pay_label') }}:</span> <b data-pay-name></b></p>
+        <p data-inv-done hidden>{{ t('o_inv_sent') }} <b data-inv-email dir="ltr"></b></p>
+        <p class="note" data-card-later hidden>{{ t('pay_card_later') }}</p>
+        <a class="btn btn-full" data-card-now href="#" target="_blank" rel="noopener noreferrer" hidden>{{ t('pay_card_now') }}</a>
+        <a class="btn btn-tag btn-full" data-done-wa href="#">{{ wa_icon() }} {{ t('o_thanks_wa') }}</a>
+      </div>
+    </div>
+    <div class="ob-mbar" data-ord-bar aria-hidden="true">
+      <div class="ob-mbar-t"><small>{{ t('o_total') }}</small><b data-bar-tot></b></div>
+      <button type="submit" form="co-form" class="btn btn-tag" data-bar-go tabindex="-1">{{ t('o_send') }}</button>
     </div>
   </div>
 </section>
@@ -81,6 +113,7 @@
 {# Log in, sign up, Google, or go on as a guest. static/js/auth.js does the work (only when Firebase is set up in site.json). #}
 <section class="sec wrap pt0">
   <div class="auth on-paper" data-auth>
+    <div class="auth-bar" data-auth-bar aria-hidden="true"><i></i></div>
     <div data-auth-out>
       {% if fb_on %}
       <div class="seg auth-tabs" role="group" aria-label="{{ t('lg_head') }}">
@@ -93,7 +126,7 @@
       <form class="auth-form" data-auth-form novalidate>
         <label data-up-only hidden>{{ t('lg_name') }}<input name="name" autocomplete="name" maxlength="80"></label>
         <label>{{ t('lg_email') }}<input name="email" type="email" autocomplete="email" required maxlength="120" dir="ltr"></label>
-        <label>{{ t('lg_pass') }}<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" dir="ltr"><small data-up-only hidden>{{ t('lg_pass_hint') }}</small></label>
+        <label>{{ t('lg_pass') }}<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" dir="ltr"><small class="rule" data-up-only data-rule-min="8" hidden>{{ t('lg_pass_hint') }}</small></label>
         <p class="auth-msg" data-auth-msg role="alert"></p>
         <button class="btn btn-full btn-tag" type="submit" data-go>{{ t('lg_head') }}</button>
         <button type="button" class="auth-link" data-forgot>{{ t('lg_forgot') }}</button>
@@ -194,12 +227,12 @@
 {% endcall %}
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>{{ t('why_head') }}</h2><p>{{ t('brand_line') }}</p></div>
+    <div class="sec-head"><h2>{{ t('why_head') }}</h2></div>
     <div class="reasons">{% for r in site.reasons %}<article class="reason"><h3>{{ L(r.title) }}</h3><p>{{ L(r.text) }}</p></article>{% endfor %}</div>
   </div>
 </section>
 {% call bgband('hands', 'bg-short') %}
-  <div class="bg-copy"><h2>{{ t('ab_certs') }}</h2><p>{{ t('ab_certs_sub') }}</p>
+  <div class="bg-copy"><h2>{{ t('ab_certs') }}</h2>
   {% if site.draft %}<div class="certs">{% for c in ['cert_1','cert_2','cert_3','cert_4'] %}<div class="slot">{{ t('to_add') }}:<br>{{ t(c) }}</div>{% endfor %}</div>{% endif %}</div>
 {% endcall %}
 {% endif %}

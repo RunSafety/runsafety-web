@@ -73,17 +73,25 @@
     var max = function () { return rail.scrollWidth - rail.clientWidth; };
     var pos = function () { return Math.abs(rail.scrollLeft); };
     var setPos = function (p) { rail.scrollLeft = rtl ? -p : p; };
-    var target = null, raf = 0, lastIdx = 0, lastTick = 0;
+    var target = null, raf = 0, lastIdx = 0, lastTick = 0, over = 0, track = $('.rail-track', rail);
+    // no hard stop: a glide that was asked to go past the end runs on a little and springs back
+    function bounce(dir) {
+      if (reduce || !track || !track.animate) return;
+      var x = -dir * 16 * (rtl ? -1 : 1);
+      track.animate([{ transform: 'none' }, { transform: 'translate3d(' + x + 'px,0,0)', offset: 0.35 }, { transform: 'none' }],
+        { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
     function step() {
       var cur = pos(), d = target - cur;
-      if (Math.abs(d) < 1.5) { setPos(target); stop(); return; }
+      if (Math.abs(d) < 1.5) { setPos(target); var o = over; stop(); if (o) bounce(o); return; }
       setPos(cur + (d > 0 ? 1 : -1) * Math.max(1, Math.abs(d) * 0.2));  // at least 1px, so it always arrives
       raf = requestAnimationFrame(step);
     }
-    function stop() { if (raf) cancelAnimationFrame(raf); target = null; raf = 0; rail.classList.remove('dragging'); }
+    function stop() { if (raf) cancelAnimationFrame(raf); target = null; raf = 0; over = 0; rail.classList.remove('dragging'); }
     rail.addEventListener('pointerdown', stop);   // finger or mouse takes over: stop gliding
     rail.addEventListener('touchstart', stop, { passive: true });
     function go(to) {
+      over = to > max() + 1 ? 1 : to < -1 ? -1 : 0;
       target = Math.max(0, Math.min(max(), to));
       rail.classList.add('dragging');
       if (!raf) raf = requestAnimationFrame(step);
@@ -96,6 +104,13 @@
       if (e.deltaMode === 1) dy *= 16; else if (e.deltaMode === 2) dy *= rail.clientWidth;
       var base = target == null ? pos() : target;
       if ((dy > 0 && base >= m - 1) || (dy < 0 && base <= 1)) return;  // at the end: let the page carry on
+      // only once the whole strip is on screen and has reached the middle: until then the page keeps scrolling,
+      // so the strip never starts moving while half of it is still below the screen
+      if (target == null) {
+        var r = rail.getBoundingClientRect(), vh = window.innerHeight, mid = (r.top + r.bottom) / 2, head = 64;
+        if (r.top < head - 2 || r.bottom > vh + 2) return;
+        if (dy > 0 ? mid > vh * 0.6 : mid < vh * 0.4) return;
+      }
       e.preventDefault();
       go(base + dy * 1.2);
     }, { passive: false });
@@ -115,6 +130,25 @@
     rail.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
     window.addEventListener('resize', update);
     update();
+  });
+
+  /* ---------- sideways scrollers fade out at an edge that has more to swipe (CSS .fade-l / .fade-r) ---------- */
+  var edgeEls = $$('.rail, .ladder, .kb-cats, .kb-tiles, .thumbs, .util .wrap');
+  function edges(el) {
+    var m = el.scrollWidth - el.clientWidth;
+    el.classList.toggle('edge', m > 1);
+    if (m <= 1) { el.classList.remove('fade-l', 'fade-r'); return; }
+    var x = Math.abs(el.scrollLeft), atStart = x <= 1, atEnd = x >= m - 1;   // Arabic: start is on the right
+    el.classList.toggle('fade-l', rtl ? !atEnd : !atStart);
+    el.classList.toggle('fade-r', rtl ? !atStart : !atEnd);
+  }
+  edgeEls.forEach(function (el) {
+    var q = false;
+    var ask = function () { if (!q) { q = true; requestAnimationFrame(function () { q = false; edges(el); }); } };
+    el.addEventListener('scroll', ask, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(ask).observe(el); else window.addEventListener('resize', ask);
+    if (window.MutationObserver) new MutationObserver(ask).observe(el, { childList: true });   // the kit picker redraws its tiles
+    edges(el);
   });
 
   /* ---------- words rise in as headings scroll into view ---------- */
@@ -189,6 +223,30 @@
     $('.pop-x', pop).addEventListener('click', smaller);
     pill.addEventListener('click', function () { openCard(true); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !card.hidden) smaller(); });
+    // the small button sits over the page: when a button, switch or form field scrolls under it, step out of the way until it has passed
+    if ('IntersectionObserver' in window) {
+      var under = new Set(), io = null, tuck = function () {
+        var pr = pill.getBoundingClientRect(), hit = false;
+        under.forEach(function (t) { var r = t.getBoundingClientRect(); if (r.width && r.right > pr.left - 8 && r.left < pr.right + 8 && r.bottom > pr.top - 8 && r.top < pr.bottom + 8) hit = true; });
+        var a = document.activeElement;   // typing: the phone keyboard can push the field right next to the button
+        if (!hit && a && a.matches && a.matches('input, select, textarea')) { var ar = a.getBoundingClientRect(); if (ar.bottom > pr.top - 8 && ar.top < pr.bottom + 8) hit = true; }
+        pop.classList.toggle('pop-tuck', hit);
+      };
+      var watch = function () {
+        if (io) io.disconnect(); under.clear();
+        var wasHidden = pill.hidden; if (wasHidden) pill.hidden = false;   // measure where the button sits (same spot whether shown or not)
+        var pr = pill.getBoundingClientRect(); pill.hidden = wasHidden;
+        var top = Math.max(0, pr.top - 12), bot = Math.max(0, window.innerHeight - pr.bottom - 12);
+        io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); }); tuck(); },
+          { rootMargin: -top + 'px 0px ' + -bot + 'px 0px' });
+        $$('main .btn, main button, main .seg, main .cut-sw, main .twin, main input, main select, main textarea, main label').forEach(function (t) { if (!pop.contains(t)) io.observe(t); });
+      };
+      watch();
+      var rz, again = function () { clearTimeout(rz); rz = setTimeout(watch, 250); };
+      window.addEventListener('resize', again);
+      var main = $('main'); if (main && 'MutationObserver' in window) new MutationObserver(again).observe(main, { childList: true, subtree: true });   // cart lines, picker tiles: added after load
+      document.addEventListener('focusin', tuck); document.addEventListener('focusout', function () { setTimeout(tuck, 50); });
+    }
     var state = getS();
     if (state === 'min') pill.hidden = false;
     else if (state === 'open') card.hidden = false;
