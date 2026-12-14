@@ -169,7 +169,7 @@ def make_env(lang):
     }
     env.filters["money"] = money
     launch_bg = "/img/launch/launch-bg" if os.path.exists(os.path.join(OUT, "img", "launch", "launch-bg-1600.webp")) else ""
-    env.globals.update(mk_photo=mk_photo, launch_bg=launch_bg, asset_v=ASSET_V, site=site, t=t, L=L, u=u, unit=unit, label=label, wa=wa, img=img, fac=fac, nav=nav, nav_groups=nav_groups, lang=lang, pre=pre,
+    env.globals.update(certs=CERTS, mk_photo=mk_photo, launch_bg=launch_bg, asset_v=ASSET_V, site=site, t=t, L=L, u=u, unit=unit, label=label, wa=wa, img=img, fac=fac, nav=nav, nav_groups=nav_groups, lang=lang, pre=pre,
                        fb_on=FB_ON, ga=GA, firebase_v=FIREBASE_V, firebase_sri=FIREBASE_SRI,
                        dir=("rtl" if lang == "ar" else "ltr"), by=BY, cats=CATS, SPEC_LABEL=SPEC_LABEL, live=live, std=std, uses=cat["uses"],
                        run_data=Markup(json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")))  # no "<" inside the JSON <script>: "</script>" or "<!--" in a CMS text can never break out
@@ -352,6 +352,19 @@ def apply_photos():
     for p in P:
         if p["photos"]: apply_photo(want.get(p["slug"]), os.path.join(OUT, "img", "p", f"{p['slug']}-1"), (640, 1400), square=True)
     if STAMPS or os.path.exists(STAMPS_F): json.dump(STAMPS, open(STAMPS_F, "w", encoding="utf-8"), indent=1)
+CERTS_CFG = load("certificates.json") if os.path.exists(os.path.join(ROOT, "content", "certificates.json")) else {}
+CERTS = []   # filled by apply_certs(): [{title, text, thumb, big, big2}]
+def apply_certs():
+    """Certificates (content/certificates.json): each uploaded page becomes a small card picture and a big one to read."""
+    CERTS.clear()
+    for i, c in enumerate(CERTS_CFG.get("items") or [], 1):
+        src = upload_path(c.get("image"))
+        if not src: continue
+        base = os.path.join(OUT, "img", "certs", f"cert-{i}"); apply_photo(src, base, (480, 1300))
+        big2 = None; src2 = upload_path(c.get("image_2"))
+        if src2: apply_photo(src2, base + "b", (1300,)); big2 = f"/img/certs/cert-{i}b-1300.webp"
+        CERTS.append({"title": c.get("title") or {}, "text": c.get("text") or {}, "thumb": f"/img/certs/cert-{i}-480.webp", "big": f"/img/certs/cert-{i}-1300.webp", "big2": big2})
+    json.dump(STAMPS, open(STAMPS_F, "w", encoding="utf-8"), indent=1)
 def mk_photo(n, default):
     """Photo for step n of the making story: the uploaded one if there is one, else the built-in one."""
     return f"/img/making/step-{n}" if f"img/making/step-{n}" in STAMPS else default
@@ -372,7 +385,7 @@ def check(pages):
 def main():
     if "--images" in sys.argv or not os.path.isdir(os.path.join(OUT, "img", "p")): build_images()
     elif not os.path.exists(os.path.join(OUT, "img", "launch", "launch-bg-1600.webp")): build_launch()
-    apply_photos()
+    apply_photos(); apply_certs()
     for d in (OUT, os.path.join(OUT, "products")):  # clear old pages so removed pages don't linger (images are kept)
         for f in (os.listdir(d) if os.path.isdir(d) else []):
             if f.endswith(".html"): os.remove(os.path.join(d, f))

@@ -1,0 +1,9 @@
+{# certificate cards (content/certificates.json); the dashed "to add" boxes show only in draft #}
+{% if certs %}<div class="cert-list">{% for c in certs %}
+  <figure class="cert">
+    <a class="cert-pic" href="{{ c.big }}" target="_blank" rel="noopener"><img src="{{ c.thumb }}" width="480" height="679" loading="lazy" decoding="async" alt="{{ L(c.title) }}"></a>
+    <figcaption><h3>{{ L(c.title) }}</h3>{% if L(c.text) %}<p>{{ L(c.text) }}</p>{% endif %}
+      <a class="btn btn-y" href="{{ c.big }}" target="_blank" rel="noopener">{{ t('cert_see') }}</a>{% if c.big2 %} <a class="cert-more" href="{{ c.big2 }}" target="_blank" rel="noopener">{{ t('cert_page2') }}</a>{% endif %}
+    </figcaption>
+  </figure>{% endfor %}</div>{% endif %}
+{% if site.draft %}<div class="certs">{% for c in ['cert_1','cert_2','cert_3','cert_4'] %}<div class="slot">{{ t('to_add') }}:<br>{{ t(c) }}</div>{% endfor %}</div>{% endif %}

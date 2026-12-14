@@ -178,6 +178,33 @@ content:
           - { name: slug, label: Product, type: select, options: { values: [sgr-34, smb-48, srf-666, srf-692, sbf, ssr-23, ssr-22, sgb, smb, sgr-79, srd-66, srd-67, hd-pant-shirt, welding-coverall-royal-blue, welding-coverall-navy, welding-gloves, safety-jacket, safety-goggles, safety-helmet] } }
           - { name: image, label: "Photo (square looks best, plain light background)", type: image }
 
+  - name: certificates
+    label: Certificates (home page and About page)
+    type: file
+    path: content/certificates.json
+    format: json
+    fields:
+      - { name: _note, label: Note, type: text, readonly: true }
+      - name: items
+        label: Certificates
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Name
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: text
+            label: Short details (number, what it covers, valid until)
+            type: object
+            fields:
+              - { name: en, label: English, type: text }
+              - { name: ar, label: Arabic, type: text }
+          - { name: image, label: "Picture of page 1 (a scan or photo)", type: image }
+          - { name: image_2, label: "Picture of page 2 (optional)", type: image }
+
   - name: shoe_parts
     label: 3D shoes (part names and details)
     type: file

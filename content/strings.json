@@ -2400,6 +2400,16 @@
    "key": "mk_alt6",
    "en": "Boxed RUN shoes, stacked and ready to ship",
    "ar": "أحذية RUN في علبها، مرصوصة وجاهزة للشحن"
+  },
+  {
+   "key": "cert_see",
+   "en": "See the certificate",
+   "ar": "شاهد الشهادة"
+  },
+  {
+   "key": "cert_page2",
+   "en": "Page 2: the products",
+   "ar": "الصفحة 2: المنتجات"
   }
  ]
 }

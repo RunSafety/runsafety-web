@@ -1390,3 +1390,15 @@ html:not([lang="ar"]) h1,html:not([lang="ar"]) h2,html:not([lang="ar"]) h3{lette
   .chap:not([data-chap="4"]) > .chap-copy,.chap:not([data-chap="4"]) > .chap-pic{position:sticky;top:max(96px,calc(50svh - min(280px,26vw)))}
   .chap:not([data-chap="4"]) > .chap-copy{padding-top:min(120px,10svh)}
 }
+/* keep room for the scrollbar at all times, so nothing on the page shifts sideways if it ever hides */
+html{scrollbar-gutter:stable}
+/* certificates (home + About): picture of the paper beside its words */
+.cert-list{display:grid;gap:20px}
+.cert{margin:0;display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:24px;align-items:center;background:#fff;border:1px solid #E3E6EC;border-radius:6px;padding:18px}
+.cert-pic{display:block;border-radius:3px;overflow:hidden;box-shadow:0 6px 18px rgba(20,28,48,.12);transition:transform .25s ease}
+.cert-pic img{display:block;width:100%;height:auto}
+@media (hover:hover){.cert-pic:hover{transform:translateY(-3px)}}
+.cert h3{margin:0 0 8px;font-size:22px;line-height:1.2}
+.cert p{margin:0 0 16px;color:#4A5468;max-width:52ch}
+.cert-more{margin-inline-start:14px;font-weight:600;text-decoration:underline}
+@media (max-width:559px){.cert{grid-template-columns:1fr;text-align:start}.cert-pic{max-width:240px}}

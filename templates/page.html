@@ -231,10 +231,12 @@
     <div class="reasons">{% for r in site.reasons %}<article class="reason"><h3>{{ L(r.title) }}</h3><p>{{ L(r.text) }}</p></article>{% endfor %}</div>
   </div>
 </section>
-{% call bgband('hands', 'bg-short') %}
-  <div class="bg-copy"><h2>{{ t('ab_certs') }}</h2>
-  {% if site.draft %}<div class="certs">{% for c in ['cert_1','cert_2','cert_3','cert_4'] %}<div class="slot">{{ t('to_add') }}:<br>{{ t(c) }}</div>{% endfor %}</div>{% endif %}</div>
-{% endcall %}
+{% if certs or site.draft %}<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ t('ab_certs') }}</h2></div>
+    {% include "_certs.html" %}
+  </div>
+</section>{% endif %}
 {% endif %}
 
 {% if kind == 'contact' %}

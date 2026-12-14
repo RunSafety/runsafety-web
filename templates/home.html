@@ -245,10 +245,10 @@ setTimeout(function(){if(!window.runS3dReady)H.classList.add('s3d-late')},6000)}
   </div>
 </section>
 
-{% if site.draft %}<section class="sec">
+{% if certs or site.draft %}<section class="sec">
   <div class="wrap">
     <div class="sec-head"><h2>{{ t('certs_head') }}</h2></div>
-    {% if site.draft %}<div class="certs">{% for c in ['cert_1','cert_2','cert_3','cert_4'] %}<div class="slot">{{ t('to_add') }}:<br>{{ t(c) }}</div>{% endfor %}</div>{% endif %}
+    {% include "_certs.html" %}
   </div>
 </section>{% endif %}
 

@@ -1,0 +1,17 @@
+{
+ "_note": "Certificates shown on the home page and the About page. Upload a picture of each page (a photo or a scan). Leave the list empty to hide the section.",
+ "items": [
+  {
+   "title": {
+    "en": "RUN trademark, registered in the UAE",
+    "ar": "علامة RUN التجارية مسجلة في الإمارات"
+   },
+   "text": {
+    "en": "UAE Ministry of Economy, No. 434930. For safety shoes, gloves, helmets and face shields. Valid until 28 October 2034.",
+    "ar": "وزارة الاقتصاد الإماراتية، رقم 434930. لأحذية السلامة والقفازات والخوذ وواقيات الوجه. سارية حتى 28 أكتوبر 2034."
+   },
+   "image": "/img/uploads/run-trademark-434930-front.webp",
+   "image_2": "/img/uploads/run-trademark-434930-products.webp"
+  }
+ ]
+}

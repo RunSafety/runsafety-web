@@ -53,6 +53,7 @@ function init(D) {
   stage.classList.toggle('is-steps', mode === 'steps');
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: fast, alpha: true, powerPreference: 'high-performance' });
+  renderer.debug.checkShaderErrors = false;   // the check makes the page wait for the graphics card on the first frame (a scroll freeze)
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -453,8 +454,24 @@ function init(D) {
   const feedG = (d, timed) => { const n = performance.now(); if (timed && n - gT > 240) openGesture(); gT = n; target = clamp(target + d, gLo, gHi); request(); };
   let lastY = scrollY, holdUntil = 0;
   function snap(y) {      // stop the page exactly on the stage, and stop any fling that is still running
-    window.scrollTo(0, y); lastY = y; holdUntil = performance.now() + 260;
-    html.classList.add('s3d-hold'); setTimeout(() => html.classList.remove('s3d-hold'), 140);
+    window.scrollTo(0, y); lastY = y;
+    // touch only: a finger fling keeps going after the finger lifts, so hold the page for a moment. Not with a mouse: there the
+    // hold fought the browser's smooth scrolling (the page was pulled back every frame), and hiding the scrollbar made the
+    // whole page 15 px wider for a moment (everything shifted and the shoe was wiped by the resize).
+    if (coarse) { holdUntil = performance.now() + 260; html.classList.add('s3d-hold'); setTimeout(() => html.classList.remove('s3d-hold'), 140); }
+  }
+  // A wheel step that would carry the page past the stage glides it exactly onto the stage instead (no overshoot, no pull back).
+  let glideRaf = 0;
+  function glideTo(L) {
+    const from = scrollY, t0 = performance.now(), dur = reduced ? 0 : 240;
+    cancelAnimationFrame(glideRaf);
+    const stepG = now => {
+      const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
+      const y = L > from ? Math.max(Math.ceil(from), Math.round(from + (L - from) * e)) : Math.min(Math.floor(from), Math.round(from + (L - from) * e));   // never a pixel backwards
+      window.scrollTo(0, y); lastY = y;
+      if (k < 1) glideRaf = requestAnimationFrame(stepG); else glideRaf = 0;
+    };
+    glideRaf = requestAnimationFrame(stepG);
   }
   if (mode === 'scroll') {
     window.addEventListener('scroll', () => {
@@ -465,16 +482,27 @@ function init(D) {
       }
       lastY = y;
     }, { passive: true });
-    window.addEventListener('wheel', e => {
+    const onWheel = e => {
       if (e.ctrlKey) return;
       let d = e.deltaY; if (e.deltaMode === 1) d *= 32; else if (e.deltaMode === 2) d *= innerHeight;
+      if (live && !skipped && !away() && !atLock() && Math.abs(e.deltaX) <= Math.abs(d)) {
+        const L = lockY(), y = scrollY;
+        if ((d > 0 && y < L && y + d * 1.4 >= L && target < total) || (d < 0 && y > L && y + d * 1.4 <= L && target > 0)) { e.preventDefault(); glideTo(L); return; }
+      }
+      if (glideRaf) { e.preventDefault(); return; }                 // still gliding onto the stage: this step waits
       if (Math.abs(e.deltaX) > Math.abs(d) * 1.3) {                  // two fingers sideways on a trackpad turn the shoe
         if (live && !skipped && !away() && atLock()) { e.preventDefault(); spinV = 0; uyT += clamp(e.deltaX, -120, 120) * .004; request(); }
         return;
       }
       if (!d || !captures(d > 0 ? 1 : -1)) return;
       e.preventDefault(); inertia = 0; feedG(clamp(d, -260, 260), true);
-    }, { passive: false });
+    };
+    // Listen to the wheel only while the stage is near the screen. A wheel listener that can stop scrolling makes the browser wait
+    // for this page's code before every scroll step; anywhere else on the page that wait is not needed, so the page scrolls freely.
+    let wheelOn = false;
+    const wheelNear = on => { if (on === wheelOn) return; wheelOn = on; if (on) window.addEventListener('wheel', onWheel, { passive: false }); else window.removeEventListener('wheel', onWheel); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => wheelNear(es[0].isIntersecting), { rootMargin: '60% 0px 60% 0px' }).observe(stage);
+    else wheelNear(true);
     window.addEventListener('keydown', e => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       const t = e.target, tag = t && t.tagName; if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag || '')) return;
@@ -588,6 +616,18 @@ function init(D) {
   canvas.addEventListener('webglcontextlost', e => e.preventDefault());
   canvas.addEventListener('webglcontextrestored', request);
 
+  // Warm-up, in a quiet moment long before the visitor reaches the stage: prepare every shoe's shaders (in the background where
+  // the browser can) and send its pictures to the graphics card with one draw. Without this, that work lands on the first frame
+  // the stage is on screen and the page freezes mid-scroll. compile() skips hidden objects, so the shoes are shown for the call.
+  function warm(i) {
+    const o = shoes[i]; if (!o || !o.built) return;
+    const was = shoes.map(s => s.rig.visible), only = () => shoes.forEach((s, k) => { s.rig.visible = k === i; }), back = () => shoes.forEach((s, k) => { s.rig.visible = was[k]; });
+    const draw = () => { if (visible) return request(); only(); renderer.render(scene, camera); back(); request(); };   // on screen already: the normal frame does it
+    only();
+    const job = renderer.compileAsync ? renderer.compileAsync(scene, camera) : (renderer.compile(scene, camera), Promise.resolve());
+    back();
+    job.then(() => (window.requestIdleCallback || (f => setTimeout(f, 50)))(draw, { timeout: 1500 }), draw);
+  }
   // ---- start. The photo stays until the first shoe is built and its pictures have arrived; then the canvas takes its place.
   function start() {
     if (mode === 'steps') { target = shown = stops[0].p; }
@@ -599,7 +639,11 @@ function init(D) {
       live = true; stage.classList.add('is-3d'); lastY = scrollY; resize(); front(); uiKey = ''; request();
       // build the second shoe in a quiet moment, before the visitor reaches it
       const later = window.requestIdleCallback || (f => setTimeout(f, 600));
-      later(() => { for (let i = 1; i < shoes.length; i++) ensure(i); renderer.compile(scene, camera); request(); }, { timeout: 2500 });
+      // one small job per quiet moment (build a shoe, then warm each shoe), so no single job is long enough to stall the page
+      const jobs = []; for (let i = 1; i < shoes.length; i++) jobs.push(() => ensure(i));
+      shoes.forEach((_, i) => jobs.push(() => warm(i)));
+      const next = () => { const j = jobs.shift(); if (!j) return; j(); later(next, { timeout: 2500 }); };
+      later(next, { timeout: 2500 });
     };
     THREE.DefaultLoadingManager.onLoad = goLive; setTimeout(goLive, 3000);
   }
