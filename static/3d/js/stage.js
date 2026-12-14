@@ -319,7 +319,8 @@ function init(D) {
     updateCard(); updateUi(st);
     if (moving) request();
 
-    if (!fresh && moving) { slow = dt > .03 ? slow + 1 : Math.max(0, slow - 1); if (slow > 40 && dpr > 1) { dpr = dprLimit = Math.max(1, dpr - .25); slow = 0; renderer.setPixelRatio(dpr); renderer.setSize(size.w, size.h, false); } }
+    // still slow (under ~48 frames a second while it moves)? draw a little less sharp, step by step, down to 1 x
+    if (!fresh && moving) { slow = dt > .021 ? slow + 1 : Math.max(0, slow - 1); if (slow > 24 && dpr > 1) { dpr = dprLimit = Math.max(1, dpr - .25); slow = 0; renderer.setPixelRatio(dpr); renderer.setSize(size.w, size.h, false); } }
   }
 
   // ---- parts: pointing, tapping, the card and its line
@@ -451,7 +452,15 @@ function init(D) {
   const gates = stops.filter((_, k) => k % 3 !== 0).map(o => o.p);
   let gLo = 0, gHi = total, gT = 0;
   const openGesture = () => { gLo = 0; gHi = total; for (const g of gates) { if (g < target - 1) gLo = g; } for (let k = gates.length - 1; k >= 0; k--) if (gates[k] > target + 1) gHi = gates[k]; };
-  const feedG = (d, timed) => { const n = performance.now(); if (timed && n - gT > 240) openGesture(); gT = n; target = clamp(target + d, gLo, gHi); request(); };
+  // ...but if the visitor keeps scrolling, the resting point holds only half a second, then the next part plays (it never feels stuck)
+  let gateAt = 0;
+  const feedG = (d, timed) => {
+    const n = performance.now(); if (timed && n - gT > 240) openGesture(); gT = n;
+    const want = target + d, lo = Math.max(0, gLo), hi = Math.min(total, gHi);
+    if ((want > hi && hi < total) || (want < lo && lo > 0)) { if (!gateAt) gateAt = n; else if (n - gateAt > 500) { gateAt = 0; target = want > hi ? hi + 2 : lo - 2; openGesture(); } }
+    else gateAt = 0;
+    target = clamp(want, gLo, gHi); request();
+  };
   let lastY = scrollY, holdUntil = 0;
   function snap(y) {      // stop the page exactly on the stage, and stop any fling that is still running
     window.scrollTo(0, y); lastY = y;
@@ -485,11 +494,13 @@ function init(D) {
     const onWheel = e => {
       if (e.ctrlKey) return;
       let d = e.deltaY; if (e.deltaMode === 1) d *= 32; else if (e.deltaMode === 2) d *= innerHeight;
-      if (live && !skipped && !away() && !atLock() && Math.abs(e.deltaX) <= Math.abs(d)) {
-        const L = lockY(), y = scrollY;
-        if ((d > 0 && y < L && y + d * 1.4 >= L && target < total) || (d < 0 && y > L && y + d * 1.4 <= L && target > 0)) { e.preventDefault(); glideTo(L); return; }
+      // The stage is close (within about half a screen) and the visitor scrolls towards it: the page glides onto it and the same
+      // scroll already starts opening the shoe, so nobody has to stop the page exactly in place first.
+      if (live && !skipped && !away() && Math.abs(e.deltaX) <= Math.abs(d)) {
+        const L = lockY(), y = scrollY, near = innerHeight * .5;
+        const toward = (d > 0 && y < L - 2 && L - y < near && target < total) || (d < 0 && y > L + 2 && y - L < near && target > 0);
+        if (toward || (glideRaf && (d > 0 ? target < total : target > 0))) { e.preventDefault(); if (!glideRaf) glideTo(L); inertia = 0; feedG(clamp(d, -260, 260), true); return; }
       }
-      if (glideRaf) { e.preventDefault(); return; }                 // still gliding onto the stage: this step waits
       if (Math.abs(e.deltaX) > Math.abs(d) * 1.3) {                  // two fingers sideways on a trackpad turn the shoe
         if (live && !skipped && !away() && atLock()) { e.preventDefault(); spinV = 0; uyT += clamp(e.deltaX, -120, 120) * .004; request(); }
         return;
@@ -599,7 +610,8 @@ function init(D) {
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     size.w = w; size.h = h;
-    const cap = !fast ? 1 : (w < 820 || coarse) ? 1.5 : 2; dpr = Math.min(window.devicePixelRatio || 1, cap, dprLimit);
+    // at most 1.5 x sharp: at 2 x a laptop's built-in graphics took ~30 ms a frame (the shoe stuttered); 1.5 x looks the same
+    const cap = !fast ? 1 : 1.5; dpr = Math.min(window.devicePixelRatio || 1, cap, dprLimit);
     renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
     camera.aspect = w / h;
     readLayout();
