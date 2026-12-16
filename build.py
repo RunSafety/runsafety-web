@@ -239,7 +239,9 @@ def ld_business(lang, L):
             "description": S["home_desc"][lang].replace("{from}", str(shoe_from())),
             "telephone": site["phones"][0]["tel"], "email": site["emails"][0]["address"],
             "address": {"@type": "PostalAddress", "streetAddress": "Al Lewara 1, near Ajman Bus Stop", "addressLocality": "Ajman", "addressRegion": "Ajman", "addressCountry": "AE"},
-            "hasMap": sh.get("map") or None, "currenciesAccepted": "AED", "priceRange": "AED " + str(min(p["price"] for p in P if p["price"])) + "+",
+            "hasMap": sh.get("map") or None,
+            "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": o["days"], "opens": o["from"], "closes": o["to"]} for o in sh.get("open", [])],
+            "currenciesAccepted": "AED", "priceRange": "AED " + str(min(p["price"] for p in P if p["price"])) + "+",
             "areaServed": [{"@type": "AdministrativeArea", "name": a["en"]} for r in site["regions"] if r.get("live") for a in r["areas"]],
             "brand": {"@type": "Brand", "name": "RUN"},
             "knowsAbout": ["safety shoes", "steel toe safety shoes", "safety boots", "workwear", "coveralls", "welding gloves", "PPE"],
@@ -327,7 +329,7 @@ def write_llms():
     areas = ", ".join(a["en"] for r in site["regions"] if r.get("live") for a in r["areas"])
     out = ["# RUN Safety", "",
            f"> RUN Safety sells wholesale safety shoes, workwear, welding items and PPE to companies in the UAE. Steel toe safety shoes from AED {shoe_from()} a pair. "
-           f"Shop and stock in Ajman (Al Lewara 1, near Ajman Bus Stop). Delivery to all seven emirates in 2–3 days. Prices are on every product page, without VAT.", "",
+           f"Shop and stock in Ajman (Al Lewara 1, near Ajman Bus Stop). Shop hours: " + site["addresses"][0]["hours"]["en"] + " Delivery to all seven emirates in 2–3 days. Prices are on every product page, without VAT.", "",
            "RUN Safety is a brand of Sanaa Building Tools & Materials Trading LLC, Ajman, UAE. RUN shoes are made at the company's factory in Kanpur, India.", "",
            "## Key facts", "",
            f"- Areas served: {areas}",

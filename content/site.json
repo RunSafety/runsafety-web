@@ -82,9 +82,15 @@
    },
    "map": "https://www.google.com/maps/search/?api=1&query=Al%20Lewara%20Ajman%20Bus%20Stop%20Ajman",
    "hours": {
-    "en": "",
-    "ar": ""
-   }
+    "en": "Sat–Thu: 8:30 am–1:30 pm and 4:00–10:30 pm. Fri: 9:00 am–12:00 pm and 4:00–10:30 pm.",
+    "ar": "السبت–الخميس: 8:30 ص–1:30 م و4:00–10:30 م. الجمعة: 9:00 ص–12:00 م و4:00–10:30 م."
+   },
+   "open": [
+    {"days": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "from": "08:30", "to": "13:30"},
+    {"days": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "from": "16:00", "to": "22:30"},
+    {"days": ["Friday"], "from": "09:00", "to": "12:00"},
+    {"days": ["Friday"], "from": "16:00", "to": "22:30"}
+   ]
   },
   {
    "label": {
