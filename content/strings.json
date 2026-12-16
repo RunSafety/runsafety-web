@@ -193,13 +193,13 @@
   },
   {
    "key": "home_title",
-   "en": "RUN Safety | Wholesale safety shoes & workwear, UAE",
-   "ar": "RUN Safety | أحذية السلامة وملابس العمل بالجملة في الإمارات"
+   "en": "Safety Shoes UAE | Wholesale Safety Shoes & Workwear | RUN Safety",
+   "ar": "أحذية سلامة الإمارات | أحذية سلامة وملابس عمل بالجملة | RUN Safety"
   },
   {
    "key": "home_desc",
-   "en": "Wholesale safety shoes, coveralls and welding items for companies in the UAE. Prices on every product. Stock in Ajman. Delivery in 2–3 days.",
-   "ar": "أحذية سلامة وأفرولات ومستلزمات لحام بالجملة للشركات في الإمارات. الأسعار على كل منتج. المخزون في عجمان. التوصيل خلال 2–3 أيام."
+   "en": "Wholesale safety shoes in the UAE from AED {from} a pair. Steel toe, high and low ankle. Coveralls and workwear too. Stock in Ajman. Delivery to Dubai, Sharjah and Abu Dhabi in 2–3 days.",
+   "ar": "أحذية سلامة بالجملة في الإمارات من {from} درهم للزوج. مقدمة فولاذية، رقبة مرتفعة ومنخفضة. أفرولات وملابس عمل أيضًا. المخزون في عجمان. التوصيل إلى دبي والشارقة وأبوظبي خلال 2–3 أيام."
   },
   {
    "key": "launch_kicker",
@@ -1583,8 +1583,8 @@
   },
   {
    "key": "tools_title",
-   "en": "Building tools | RUN Safety",
-   "ar": "عدد وأدوات البناء | RUN Safety"
+   "en": "Building Tools in UAE | Wholesale | RUN Safety",
+   "ar": "أدوات البناء في الإمارات | بالجملة | RUN Safety"
   },
   {
    "key": "tools_intro",
@@ -2410,6 +2410,131 @@
    "key": "cert_page2",
    "en": "Page 2: the products",
    "ar": "الصفحة 2: المنتجات"
+  },
+  {
+   "key": "seo_safety-shoes_title",
+   "en": "Safety Shoes in UAE | Steel Toe, High & Low Ankle | RUN Safety",
+   "ar": "أحذية سلامة في الإمارات | مقدمة فولاذية، رقبة مرتفعة ومنخفضة | RUN Safety"
+  },
+  {
+   "key": "seo_safety-shoes_desc",
+   "en": "Steel toe safety shoes at wholesale prices in the UAE, from AED {from} a pair. High ankle and low ankle leather safety shoes. Delivery to Dubai, Sharjah, Ajman and Abu Dhabi.",
+   "ar": "أحذية سلامة بمقدمة فولاذية بأسعار الجملة في الإمارات، من {from} درهم للزوج. أحذية سلامة جلد برقبة مرتفعة ومنخفضة. التوصيل إلى دبي والشارقة وعجمان وأبوظبي."
+  },
+  {
+   "key": "seo_workwear_title",
+   "en": "Workwear & Coveralls in UAE | Wholesale Uniforms | RUN Safety",
+   "ar": "ملابس عمل وأفرولات في الإمارات | يونيفورم بالجملة | RUN Safety"
+  },
+  {
+   "key": "seo_workwear_desc",
+   "en": "Coveralls, pant and shirt sets and work uniforms at wholesale prices in the UAE. Your company logo on request. Delivery to all seven emirates.",
+   "ar": "أفرولات وأطقم بنطلون وقميص ويونيفورم عمل بأسعار الجملة في الإمارات. شعار شركتك عند الطلب. التوصيل إلى جميع الإمارات السبع."
+  },
+  {
+   "key": "seo_welding_title",
+   "en": "Welding Shoes, Gloves & Coveralls in UAE | RUN Safety",
+   "ar": "أحذية وقفازات وأفرولات لحام في الإمارات | RUN Safety"
+  },
+  {
+   "key": "seo_welding_desc",
+   "en": "Welding safety shoes, leather welding gloves and welding coveralls at wholesale prices in the UAE. Delivery to Dubai, Sharjah, Ajman and Abu Dhabi.",
+   "ar": "أحذية سلامة للحام وقفازات لحام جلد وأفرولات لحام بأسعار الجملة في الإمارات. التوصيل إلى دبي والشارقة وعجمان وأبوظبي."
+  },
+  {
+   "key": "seo_ppe_title",
+   "en": "Safety Helmets, Jackets & Goggles in UAE | PPE | RUN Safety",
+   "ar": "خوذ وسترات ونظارات سلامة في الإمارات | معدات الوقاية | RUN Safety"
+  },
+  {
+   "key": "seo_ppe_desc",
+   "en": "Safety helmets, reflective safety jackets, safety goggles and welding gloves at wholesale prices in the UAE. Delivery to all seven emirates.",
+   "ar": "خوذ سلامة وسترات سلامة عاكسة ونظارات سلامة وقفازات لحام بأسعار الجملة في الإمارات. التوصيل إلى جميع الإمارات السبع."
+  },
+  {
+   "key": "prod_desc_price",
+   "en": "Wholesale price AED {price} per {unit}, without VAT.",
+   "ar": "سعر الجملة {price} درهم لكل {unit}، بدون ضريبة."
+  },
+  {
+   "key": "prod_desc_del",
+   "en": "Delivery to Dubai, Sharjah, Ajman, Abu Dhabi and all of the UAE.",
+   "ar": "التوصيل إلى دبي والشارقة وعجمان وأبوظبي وكل الإمارات."
+  },
+  {
+   "key": "faq_head",
+   "en": "Questions buyers ask",
+   "ar": "أسئلة يسألها المشترون"
+  },
+  {
+   "key": "faq_q1",
+   "en": "Where can I buy safety shoes in the UAE?",
+   "ar": "أين أشتري أحذية سلامة في الإمارات؟"
+  },
+  {
+   "key": "faq_a1",
+   "en": "From RUN Safety. Our shop is in Ajman, near Ajman Bus Stop. We deliver to all seven emirates: Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.",
+   "ar": "من RUN Safety. محلنا في عجمان، بالقرب من محطة حافلات عجمان. نوصل إلى جميع الإمارات السبع: دبي وأبوظبي والشارقة وعجمان وأم القيوين ورأس الخيمة والفجيرة."
+  },
+  {
+   "key": "faq_q2",
+   "en": "What is the price of safety shoes?",
+   "ar": "كم سعر أحذية السلامة؟"
+  },
+  {
+   "key": "faq_a2",
+   "en": "Our safety shoes start at AED {from} a pair, without VAT. Every price is on this website. For big quantities, ask us on WhatsApp for a better price.",
+   "ar": "تبدأ أحذية السلامة لدينا من {from} درهم للزوج، بدون ضريبة. كل الأسعار على هذا الموقع. للكميات الكبيرة، اسألنا على واتساب عن سعر أفضل."
+  },
+  {
+   "key": "faq_q3",
+   "en": "Do you sell wholesale to companies?",
+   "ar": "هل تبيعون بالجملة للشركات؟"
+  },
+  {
+   "key": "faq_a3",
+   "en": "Yes. We sell to companies, contractors and shops. The minimum order is AED {min}. Delivery is free from AED {free}.",
+   "ar": "نعم. نبيع للشركات والمقاولين والمحلات. الحد الأدنى للطلب {min} درهم. التوصيل مجاني من {free} درهم."
+  },
+  {
+   "key": "faq_q4",
+   "en": "Do your safety shoes have a steel toe?",
+   "ar": "هل أحذية السلامة لديكم بمقدمة فولاذية؟"
+  },
+  {
+   "key": "faq_a4",
+   "en": "Yes. Every RUN safety shoe has a steel toe cap (200 J). Most of them also have a steel plate in the sole.",
+   "ar": "نعم. كل أحذية سلامة RUN بمقدمة فولاذية (200 جول). ومعظمها فيه أيضًا صفيحة فولاذية في النعل."
+  },
+  {
+   "key": "faq_q5",
+   "en": "How fast is delivery?",
+   "ar": "كم يستغرق التوصيل؟"
+  },
+  {
+   "key": "faq_a5",
+   "en": "2–3 days to all seven emirates. Our stock is in Ajman.",
+   "ar": "من 2 إلى 3 أيام إلى جميع الإمارات السبع. مخزوننا في عجمان."
+  },
+  {
+   "key": "faq_q6",
+   "en": "Can you put my company logo on workwear?",
+   "ar": "هل تضعون شعار شركتي على ملابس العمل؟"
+  },
+  {
+   "key": "faq_a6",
+   "en": "Yes. We print your company name and logo on coveralls, pant-shirts and safety jackets.",
+   "ar": "نعم. نطبع اسم شركتك وشعارها على الأفرولات وأطقم البنطلون والقميص وسترات السلامة."
+  },
+  {
+   "key": "faq_q7",
+   "en": "Who makes RUN safety shoes?",
+   "ar": "من يصنع أحذية سلامة RUN؟"
+  },
+  {
+   "key": "faq_a7",
+   "en": "RUN Safety is a brand of Sanaa Building Tools & Materials Trading LLC, Ajman. Every RUN shoe is made at our factory in Kanpur, India.",
+   "ar": "RUN Safety علامة تجارية لشركة صنعاء لتجارة أدوات ومواد البناء ذ.م.م، عجمان. كل حذاء RUN يُصنع في مصنعنا في كانبور، الهند."
   }
  ]
 }

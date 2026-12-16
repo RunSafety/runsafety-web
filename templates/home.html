@@ -266,6 +266,16 @@ setTimeout(function(){if(!window.runS3dReady)H.classList.add('s3d-late')},6000)}
   </div>
 </section>
 
+{# ===== QUESTIONS: plain answers for buyers, Google and AI search ===== #}
+<section class="sec faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="faq-h">{{ t('faq_head') }}</h2></div>
+    <div class="faq-list">
+    {% for f in faq %}<details class="faq-q"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+    {% endfor %}</div>
+  </div>
+</section>
+
 <section class="sec tint">
   <div class="wrap">
     <div class="sec-head"><h2>{{ t('contact_head') }}</h2><p>{{ t('contact_sub') }}</p></div>

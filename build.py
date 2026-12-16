@@ -216,7 +216,8 @@ def add_csp(html, auth=False):
 def render(env, lang, tpl, path, **ctx):
     ctx.setdefault("sticky", False); ctx.setdefault("fable", ""); ctx.setdefault("og_image", ""); ctx.setdefault("current", ""); ctx.setdefault("pop", True)
     other = ("/ar" + path) if lang == "en" else path
-    ctx.setdefault("kind", ""); ctx.setdefault("noindex", False)
+    ctx.setdefault("kind", ""); ctx.setdefault("noindex", False); ctx.setdefault("ld", [])
+    ctx["ld"] = [Markup(json.dumps(b, ensure_ascii=False).replace("</", "<\\/")) for b in ctx["ld"]]
     html = add_csp(env.get_template(tpl).render(path=path, other_url=other, **ctx), auth=ctx["kind"] in ("login", "order"))
     rel = ("" if lang == "en" else "ar/") + ("index.html" if path == "/" else path.lstrip("/"))
     dest = os.path.join(OUT, rel); os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -224,6 +225,48 @@ def render(env, lang, tpl, path, **ctx):
     return rel
 
 def in_cat(slug): return [p for p in P if p["cat"] == slug or slug in p["also"]]
+
+# ---- search engines and AI search: structured data (JSON-LD), so Google/ChatGPT/Perplexity read who we are, what we sell and the prices
+BIZ_ID = site["domain"] + "/#business"
+def shoe_from(): return min(p["price"] for p in in_cat("safety-shoes") if p["price"])
+
+def ld_business(lang, L):
+    sh = site["addresses"][0]
+    return {"@context": "https://schema.org", "@type": "Store", "@id": BIZ_ID, "name": "RUN Safety",
+            "alternateName": ["RUN Safety Shoes", "RUN Safety UAE", "runsafety"],
+            "legalName": "Sanaa Building Tools & Materials Trading LLC", "url": site["domain"] + "/",
+            "logo": site["domain"] + "/img/run-safety-logo-512.png", "image": site["domain"] + "/css/share/run-safety-share.jpg",
+            "description": S["home_desc"][lang].replace("{from}", str(shoe_from())),
+            "telephone": site["phones"][0]["tel"], "email": site["emails"][0]["address"],
+            "address": {"@type": "PostalAddress", "streetAddress": "Al Lewara 1, near Ajman Bus Stop", "addressLocality": "Ajman", "addressRegion": "Ajman", "addressCountry": "AE"},
+            "hasMap": sh.get("map") or None, "currenciesAccepted": "AED", "priceRange": "AED " + str(min(p["price"] for p in P if p["price"])) + "+",
+            "areaServed": [{"@type": "AdministrativeArea", "name": a["en"]} for r in site["regions"] if r.get("live") for a in r["areas"]],
+            "brand": {"@type": "Brand", "name": "RUN"},
+            "knowsAbout": ["safety shoes", "steel toe safety shoes", "safety boots", "workwear", "coveralls", "welding gloves", "PPE"],
+            "contactPoint": [{"@type": "ContactPoint", "telephone": ph["tel"], "contactType": "sales", "areaServed": "AE", "availableLanguage": ["English", "Arabic"]} for ph in site["phones"] if ph["tel"]]}
+
+def ld_website(lang):
+    return {"@context": "https://schema.org", "@type": "WebSite", "@id": site["domain"] + "/#website", "url": site["domain"] + "/", "name": "RUN Safety",
+            "inLanguage": "ar-AE" if lang == "ar" else "en-AE", "publisher": {"@id": BIZ_ID}}
+
+def ld_crumbs(lang, items):  # items: [(name, path)]
+    pre = "" if lang == "en" else "/ar"
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": site["domain"] + pre + pth} for i, (n, pth) in enumerate(items, 1)]}
+
+def ld_product(lang, env, p, c, desc):
+    g = env.globals; L = g["L"]; pre = "" if lang == "en" else "/ar"
+    url = site["domain"] + pre + f"/products/{p['slug']}.html"
+    d = {"@context": "https://schema.org", "@type": "Product", "name": g["label"](p), "description": desc, "url": url,
+         "brand": {"@type": "Brand", "name": p.get("brand") or "RUN"}, "category": L(c["name"])}
+    if p["code"]: d["sku"] = d["mpn"] = p["code"].replace(" ", "")
+    if p["photos"]: d["image"] = [site["domain"] + g["img"](p, 1, 1400)]
+    if not p.get("brand"): d["manufacturer"] = {"@id": BIZ_ID}
+    if p["price"]:
+        d["offers"] = {"@type": "Offer", "url": url, "priceCurrency": "AED", "price": p["price"], "availability": "https://schema.org/InStock",
+                       "itemCondition": "https://schema.org/NewCondition", "seller": {"@id": BIZ_ID}, "areaServed": "AE",
+                       "priceSpecification": {"@type": "UnitPriceSpecification", "price": p["price"], "priceCurrency": "AED", "valueAddedTaxIncluded": False, "unitText": g["unit"](p)}}
+    return d
 
 def build_lang(lang):
     env = make_env(lang); t = env.globals["t"]; L = env.globals["L"]; pages = []
@@ -236,16 +279,24 @@ def build_lang(lang):
     dmap = Markup(geo.svg(site["regions"], L, t))
     sell = [{"slug": s_, "name": L(CATS[s_]["name"]), "line": L(CATS[s_]["line"]), "p": BY[ph],
              "from": min([p["price"] for p in in_cat(s_) if p["price"]] or [None])} for s_, ph in (("safety-shoes", "sgr-34"), ("workwear", "srd-66"), ("welding", "sgr-79"))]
-    pages.append(render(env, lang, "tools.html", "/tools.html", title=t("tools_title"), desc=t("tools_intro"), tools=tools, current=env.globals["u"]("/tools.html")))
-    pages.append(render(env, lang, "home.html", "/", title=t("home_title"), desc=t("home_desc"), heroes=heroes, ladder=ladder, rails=rails, tools=tools, sell=sell, dmap=dmap, fable="intro", s3d=s3d_data(lang)))
+    sf = str(shoe_from()); home = t("home")
+    faq = [{"q": t(f"faq_q{i}"), "a": t(f"faq_a{i}").replace("{from}", sf).replace("{min}", money(site["min_order"])).replace("{free}", money(site["free_delivery_from"]))} for i in range(1, 8)]
+    pages.append(render(env, lang, "tools.html", "/tools.html", title=t("tools_title"), desc=t("tools_intro"), tools=tools, current=env.globals["u"]("/tools.html"),
+                        ld=[ld_crumbs(lang, [(home, "/"), (t("nav_tools"), "/tools.html")])]))
+    pages.append(render(env, lang, "home.html", "/", title=t("home_title"), desc=t("home_desc").replace("{from}", sf), heroes=heroes, ladder=ladder, rails=rails, tools=tools, sell=sell, dmap=dmap, fable="intro", s3d=s3d_data(lang),
+                        faq=faq, ld=[ld_business(lang, L), ld_website(lang)]))
     for c in cat["categories"]:
         items = in_cat(c["slug"])
         filters = []
         if c["slug"] == "safety-shoes":
             items = sorted(items, key=shoe_key)
             filters = [("all", t("all")), ("high", t("f_high")), ("low", t("f_low"))] + [(k, L(v)) for k, v in cat["uses"].items()]
-        pages.append(render(env, lang, "category.html", f"/{c['slug']}.html", title=f"{L(c['name'])} | RUN Safety", desc=L(c["line"]) + " " + t("cat_price_note"),
-                            c=c, items=items, filters=filters, current=env.globals["u"](f"/{c['slug']}.html")))
+        sk = f"seo_{c['slug']}_"
+        ctitle = t(sk + "title") if sk + "title" in S else f"{L(c['name'])} | RUN Safety"
+        cdesc = t(sk + "desc").replace("{from}", sf) if sk + "desc" in S else L(c["line"]) + " " + t("cat_price_note")
+        pages.append(render(env, lang, "category.html", f"/{c['slug']}.html", title=ctitle, desc=cdesc,
+                            c=c, items=items, filters=filters, current=env.globals["u"](f"/{c['slug']}.html"),
+                            ld=[ld_crumbs(lang, [(home, "/"), (L(c["name"]), f"/{c['slug']}.html")])]))
     for p in P:
         c = CATS[p["cat"]]
         row = ladder if any(p["slug"] in (r["high"]["slug"], r["low"]["slug"] if r["low"] else "") for r in ladder) else None
@@ -253,7 +304,11 @@ def build_lang(lang):
         if p["price"] and p["unit"] != "dozen": default_qty = max(1, -(-MIN // p["price"]))
         if p["unit"] == "dozen" and p["price"]: default_qty = max(1, -(-MIN // p["price"]))
         title = f"{env.globals['label'](p)} | {t('aed')} {p['price']} / {env.globals['unit'](p)}" if p["price"] else f"{env.globals['label'](p)} | RUN Safety"
-        pages.append(render(env, lang, "product.html", f"/products/{p['slug']}.html", title=title, desc=env.globals["label"](p) + ". " + ", ".join(L(p["features"])[:3]) + ".",
+        pdesc = env.globals["label"](p) + ". " + ("، " if lang == "ar" else ", ").join(L(p["features"])[:3]) + ". "
+        if p["price"]: pdesc += t("prod_desc_price").replace("{price}", str(p["price"])).replace("{unit}", env.globals["unit"](p)) + " "
+        pdesc += t("prod_desc_del")
+        pages.append(render(env, lang, "product.html", f"/products/{p['slug']}.html", title=title, desc=pdesc,
+                            ld=[ld_product(lang, env, p, c, pdesc), ld_crumbs(lang, [(home, "/"), (L(c["name"]), f"/{c['slug']}.html"), (env.globals["label"](p), f"/products/{p['slug']}.html")])],
                             p=p, c=c, twin=BY.get(p["twin"] or ""), ladder_row=row, pairs=[BY[s] for s in p["pairs_with"]], sticky=True,
                             current=env.globals["u"](f"/{c['slug']}.html"), default_qty=default_qty, og_image=env.globals["img"](p, 1, 1400) if p["photos"] else ""))
     simple = [("kit", "/kit.html", "kit_title", "nav_kit", "kit_intro"), ("order", "/order.html", "o_title", "o_head", "o_intro"),
@@ -265,6 +320,33 @@ def build_lang(lang):
         pages.append(render(env, lang, "page.html", path, kind=kind, heading=t(hk), intro=t(ik) if ik else "", title=t(tk), desc=t(ik) if ik else t(hk),
                             current=env.globals["u"](path), pop=kind not in ("order", "404", "login", "terms", "privacy"), noindex=kind in ("login", "404"), legal=LEGAL))
     return pages
+
+def write_llms():
+    """llms.txt: a plain summary of the business for AI search (ChatGPT, Claude, Perplexity, Gemini), with prices and page links."""
+    D = site["domain"]; en = lambda v: v["en"] if isinstance(v, dict) else v
+    areas = ", ".join(a["en"] for r in site["regions"] if r.get("live") for a in r["areas"])
+    out = ["# RUN Safety", "",
+           f"> RUN Safety sells wholesale safety shoes, workwear, welding items and PPE to companies in the UAE. Steel toe safety shoes from AED {shoe_from()} a pair. "
+           f"Shop and stock in Ajman (Al Lewara 1, near Ajman Bus Stop). Delivery to all seven emirates in 2–3 days. Prices are on every product page, without VAT.", "",
+           "RUN Safety is a brand of Sanaa Building Tools & Materials Trading LLC, Ajman, UAE. RUN shoes are made at the company's factory in Kanpur, India.", "",
+           "## Key facts", "",
+           f"- Areas served: {areas}",
+           f"- Minimum order: AED {money(site['min_order'])}. Free delivery from AED {money(site['free_delivery_from'])}.",
+           "- Every RUN safety shoe has a steel toe cap (200 J). High ankle and low ankle models.",
+           "- Company logo printing on coveralls, pant-shirts and safety jackets.",
+           f"- WhatsApp / phone: {site['whatsapp']['shown']}. Email: {site['emails'][0]['address']}",
+           "- Website in English and Arabic (Arabic pages under /ar/).", ""]
+    for c in cat["categories"]:
+        out += [f"## {en(c['name'])}", "", f"{D}/{c['slug']}.html", ""]
+        for p in in_cat(c["slug"]):
+            if p["cat"] != c["slug"]: continue
+            name = f"{p.get('brand') or 'RUN'} {p['code']} {en(p['name'])}" if p["code"] else f"{p.get('brand') or 'RUN'} {en(p['name'])}"
+            price = f"AED {p['price']} per {p['unit']}" if p["price"] else "price on request"
+            out.append(f"- [{name}]({D}/products/{p['slug']}.html): {price}. {', '.join(en(p['features'])[:3])}.")
+        out.append("")
+    out += ["## More pages", "", f"- [Building tools]({D}/tools.html)", f"- [Logo printing]({D}/printing.html)", f"- [Safety standards]({D}/standards.html)",
+            f"- [About RUN Safety]({D}/about.html)", f"- [Contact]({D}/contact.html)", ""]
+    open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8", newline="\n").write("\n".join(out))
 
 def build_images():
     from PIL import Image
@@ -397,8 +479,18 @@ def main():
     # price list for the order inbox (orders/Code.gs): the invoice is worked out from these prices, never from prices sent by a browser
     json.dump({"vat": site["vat_rate"], "products": {p["slug"]: {"code": p["code"], "name": p["name"]["en"], "price": p["price"], "unit": p["unit"]} for p in P}},
               open(os.path.join(OUT, "prices.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{site['domain']}{x}</loc></url>\n" for x in urls) + "</urlset>\n")
-    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\n" + ("Disallow: /\n" if site["draft"] else "Allow: /\n") + f"Sitemap: {site['domain']}/sitemap.xml\n")
+    D = site["domain"]
+    def alts(x):  # each page names its English and Arabic version, so Google shows the right language
+        en = x[3:] if x.startswith("/ar/") else x
+        return (f'<xhtml:link rel="alternate" hreflang="en" href="{D}{en}"/><xhtml:link rel="alternate" hreflang="ar" href="{D}/ar{en}"/>'
+                f'<xhtml:link rel="alternate" hreflang="x-default" href="{D}{en}"/>')
+    open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                                                      + "".join(f"<url><loc>{D}{x}</loc>{alts(x)}</url>\n" for x in urls) + "</urlset>\n")
+    # search engines and AI assistants (ChatGPT, Claude, Perplexity, Gemini) may all read the site
+    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended"]
+    rule = "Disallow: /\n" if site["draft"] else "Allow: /\nDisallow: /login.html\nDisallow: /ar/login.html\n"
+    open(os.path.join(OUT, "robots.txt"), "w").write("".join(f"User-agent: {b}\n" for b in ["*"] + bots) + rule + f"\nSitemap: {D}/sitemap.xml\n")
+    write_llms()
     open(os.path.join(OUT, "CNAME"), "w").write("runsafety.ae\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     check(pages)

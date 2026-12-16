@@ -41,7 +41,8 @@ if(self===top){var g=document.getElementById('frame-guard');g.parentNode.removeC
 <link rel="stylesheet" href="/css/making.css?v={{ asset_v }}"><link rel="stylesheet" href="/css/quick.css?v={{ asset_v }}"><link rel="stylesheet" href="/css/order.css?v={{ asset_v }}">
 {% if fable == 'intro' %}<script>/* opening: once per browser session; never with reduced motion or on a link to a #section. motion.js plays it and takes it out of the page. */
 try{if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('run-opening')){sessionStorage.setItem('run-opening','1');document.documentElement.classList.add('opening');window.runOpenAt=performance.now()}}catch(e){}</script>{% endif %}
-{% block head %}{% endblock %}
+{% for b in ld %}<script type="application/ld+json">{{ b }}</script>
+{% endfor %}{% block head %}{% endblock %}
 </head>
 <body{% if sticky %} class="has-sticky"{% endif %}{% if fable %} data-fable="{{ fable }}"{% endif %}>
 {% if fable == 'intro' %}<div class="opn" aria-hidden="true"><i class="opn-tag"><i class="opn-hole"></i></i><i class="opn-mark"></i></div>{% endif %}

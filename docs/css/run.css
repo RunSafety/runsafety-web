@@ -1402,3 +1402,13 @@ html{scrollbar-gutter:stable}
 .cert p{margin:0 0 16px;color:#4A5468;max-width:52ch}
 .cert-more{margin-inline-start:14px;font-weight:600;text-decoration:underline}
 @media (max-width:559px){.cert{grid-template-columns:1fr;text-align:start}.cert-pic{max-width:240px}}
+
+/* ===== questions buyers ask (home): plain answers for buyers, Google and AI search ===== */
+.faq-list{max-width:860px;border-top:1px solid var(--rule)}
+.faq-q{border-bottom:1px solid var(--rule)}
+.faq-q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:18px;line-height:1.35;color:var(--navy);min-height:44px}
+.faq-q summary::-webkit-details-marker{display:none}
+.faq-q summary::after{content:"+";flex:none;font-size:24px;font-weight:400;color:var(--steel);transition:transform .25s var(--e-out)}
+.faq-q[open] summary::after{transform:rotate(45deg)}
+.faq-q p{margin:0 0 18px;color:#4A5468;max-width:68ch;line-height:1.6}
+@media (max-width:559px){.faq-q summary{font-size:16px;padding:16px 0}}
