@@ -484,6 +484,7 @@ function init(D) {
   }
   if (mode === 'scroll') {
     window.addEventListener('scroll', () => {
+      if (!wheelOn && !glideRaf) { lastY = scrollY; return; }   // far from the stage (see wheelNear below): no measuring while the page scrolls
       const y = scrollY, L = lockY();
       if (!skipped) {
         if (performance.now() < holdUntil) { if (Math.abs(y - L) > 1) window.scrollTo(0, L); lastY = L; return; }
@@ -623,7 +624,8 @@ function init(D) {
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) request(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } }, { threshold: 0 }).observe(stage);
   document.addEventListener('visibilitychange', request);
   // html.s3d-front while the stage fills the screen: the site's "Which shoe?" pop-up waits (it would cover the shoe and its buttons)
-  const front = () => { const r = stage.getBoundingClientRect(); html.classList.toggle('s3d-front', live && r.top < innerHeight * .45 && r.bottom > innerHeight * .55); };
+  // far from the stage: nothing to measure
+  const front = () => { if (!visible && !html.classList.contains('s3d-front')) return; const r = stage.getBoundingClientRect(); html.classList.toggle('s3d-front', live && r.top < innerHeight * .45 && r.bottom > innerHeight * .55); };
   window.addEventListener('scroll', front, { passive: true });
   canvas.addEventListener('webglcontextlost', e => e.preventDefault());
   canvas.addEventListener('webglcontextrestored', request);

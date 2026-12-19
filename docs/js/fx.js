@@ -196,14 +196,22 @@
       });
     }, { threshold: [0, 0.45] });
     chaps.forEach(function (c) { io2.observe(c); });
-    var queued = false;
+    // Speed: the gauge moves with transform only (no layout while scrolling), and only while the story is near the screen
+    var queued = false, near = true, gh = 0, lastP = -1;
+    var fill = scale && $('.g-fill', scale), mark = scale && $('.g-mark', scale);
     function prog() {
-      queued = false;
+      queued = false; if (!scale) return;
       var r = list.getBoundingClientRect(), vh = window.innerHeight;
-      var p = (vh * 0.55 - r.top) / Math.max(1, r.height - vh * 0.45);
-      if (scale) scale.style.setProperty('--prog', Math.max(0, Math.min(1, p)).toFixed(3));
+      var p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / Math.max(1, r.height - vh * 0.45)));
+      if (!gh) gh = scale.offsetHeight;
+      if (Math.abs(p - lastP) < 0.001) return; lastP = p;
+      if (fill) fill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+      if (mark) mark.style.transform = 'translateY(' + (p * gh).toFixed(1) + 'px)';
     }
-    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(prog); } }, { passive: true });
+    new IntersectionObserver(function (es) { near = es[0].isIntersecting; if (near) prog(); }, { rootMargin: '50% 0px 50% 0px' }).observe(list);
+    window.addEventListener('scroll', function () { if (near && !queued) { queued = true; requestAnimationFrame(prog); } }, { passive: true });
+    window.addEventListener('resize', function () { gh = 0; lastP = -1; prog(); });
+    if (window.ResizeObserver && scale) new ResizeObserver(function () { gh = 0; lastP = -1; prog(); }).observe(scale);
     prog();
   }
 

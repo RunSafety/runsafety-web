@@ -476,8 +476,8 @@ html[lang="ar"] .story-tag{letter-spacing:0}
 }
 .g-lbl{display:block;font:700 12px/1 var(--body);color:var(--steel);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
 .g-scale{position:relative;height:calc(100% - 30px);border-inline-start:1px solid var(--rule);margin-inline-start:6px}
-.g-fill{position:absolute;inset-inline-start:-2px;top:0;width:3px;height:calc(var(--prog,0) * 100%);background:var(--navy)}
-.g-mark{position:absolute;inset-inline-start:-8px;top:calc(var(--prog,0) * 100%);width:15px;height:3px;margin-top:-1px;background:var(--navy)}
+.g-fill{position:absolute;inset-inline-start:-2px;top:0;width:3px;height:100%;transform:scaleY(0);transform-origin:50% 0;background:var(--navy)}
+.g-mark{position:absolute;inset-inline-start:-8px;top:0;width:15px;height:3px;margin-top:-1px;background:var(--navy)}
 .g-tick{position:absolute;inset-inline-start:14px;top:calc(var(--p) * 100%);transform:translateY(-50%);font:600 13px/1.1 var(--body);color:var(--steel);transition:color .3s}
 .g-tick::before{content:"";position:absolute;inset-inline-start:-14px;top:50%;width:8px;height:1px;background:var(--steel)}
 .g-tick.on{color:var(--navy);font-weight:700}
@@ -1076,7 +1076,9 @@ html[lang="ar"] .chips i{letter-spacing:0;text-transform:none;font-size:12px}
 .hp{position:absolute!important;inset-inline-start:0;top:0;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
 /* Fixed backboard: the photo stays still in the window and the page slides over it like a front board.
    clip-path keeps the fixed photo inside its own band (works on iPhone, where background-attachment:fixed does not). */
-@media (prefers-reduced-motion: no-preference){
+/* Speed: laptops and desktops with a mouse only. On phones a fixed photo inside a clipped band is redrawn on every frame of the
+   scroll (with the soft text shadows on top of it), which was a main cause of the lag; there the photo simply scrolls with its band. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine){
   .bg{clip-path:inset(0)}
   .bg-img{position:fixed;inset:0;width:100%;height:100vh;height:100lvh}
 }
@@ -1271,6 +1273,9 @@ html[lang="ar"] .launch-tag{letter-spacing:0;text-transform:none;font-size:17px}
 .launch-tag{text-shadow:0 1px 2px rgba(0,0,0,.6),0 2px 14px rgba(0,0,0,.55)}
 /* the first screen stays still; the rest of the page is a sheet that slides up over it */
 .launch{position:sticky;top:var(--launch-top,64px);z-index:0}
+/* Speed: once the sheet covers the first screen (fog.js sets html.launch-off) it stops being sticky and is not drawn, so the
+   browser does not keep it, and the whole sheet above it, as extra layers for the rest of the page */
+html.launch-off .launch{position:relative;top:auto;visibility:hidden}
 .over{position:relative;z-index:1;background:var(--sweep);border-radius:22px 22px 0 0;box-shadow:0 -14px 36px rgba(9,20,28,.28);margin-top:-22px}
 @media (min-width:760px){.over{border-radius:28px 28px 0 0;margin-top:-28px}}
 .launch-more{bottom:46px}

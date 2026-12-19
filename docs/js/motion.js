@@ -263,12 +263,20 @@
     };
   }).filter(function (s) { return PLAY[s.kind]; });
 
+  // Speed: whether the drawing is pinned, and where, is read once (and again on resize), not on every frame of the scroll:
+  // asking the browser for computed styles while scrolling made it redo its style work each frame.
+  function readPin(s) {
+    var cs = s.pic && s.chap ? getComputedStyle(s.pic) : null;
+    s.pin = cs && cs.position === 'sticky' ? (parseFloat(cs.top) || 0) : null;
+    s.picH = s.pic ? s.pic.offsetHeight : 0;
+  }
   function draw(s) {
     var r = s.svg.getBoundingClientRect(), vh = win.innerHeight, p;
-    if (s.pic && s.chap && getComputedStyle(s.pic).position === 'sticky') {
+    if (s.pin === undefined) readPin(s);
+    if (s.pin !== null) {
       // laptop: the drawing stays pinned while its chapter scrolls by (run.css), and plays over most of that scroll, slowly
-      var c = s.chap.getBoundingClientRect(), stick = parseFloat(getComputedStyle(s.pic).top) || 0, lead = vh * 0.15;
-      var pinned = Math.max(1, c.height - s.pic.offsetHeight);           // how long the drawing stays pinned
+      var c = s.chap.getBoundingClientRect(), stick = s.pin, lead = vh * 0.15;
+      var pinned = Math.max(1, c.height - s.picH);                       // how long the drawing stays pinned
       p = clamp((stick + lead - c.top) / (pinned * 0.9 + lead));        // starts just before it pins, ends just before it leaves
     } else p = clamp((vh * 1.0 - (r.top + r.height / 2)) / (vh * 0.62));     // phone: 0 as it comes on screen, 1 near the middle
     if (p === s.p) return;
@@ -297,7 +305,9 @@
     }, { rootMargin: '15% 0px 15% 0px' });
     scenes.forEach(function (s) { draw(s); sceneIO.observe(s.svg); });
     win.addEventListener('scroll', ask, { passive: true });
-    win.addEventListener('resize', ask);
+    var repin = function () { scenes.forEach(readPin); ask(); };
+    win.addEventListener('resize', repin); win.addEventListener('load', repin);
+    if (win.ResizeObserver) new ResizeObserver(repin).observe(doc.body);
   }
 
   /* ================= 4. High/Low switch on a shoe card, and the hero's model switch =================

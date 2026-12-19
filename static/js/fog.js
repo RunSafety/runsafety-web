@@ -5,6 +5,15 @@
 (function () {
   'use strict';
   var sec = document.querySelector('[data-launch]'), cv = sec && sec.querySelector('.launch-fog');
+  // Speed: the first screen is sticky, so without this it stays under the whole page (24 000 px) as a layer of its own and the
+  // browser has to keep the full page sheet as one more giant layer above it, all the way down. Once the sheet covers the first
+  // screen, html.launch-off takes it out of the picture (run.css); scrolling back up brings it back before it shows.
+  if (sec && sec.nextElementSibling) (function () {
+    var sheet = sec.nextElementSibling, root = document.documentElement, off = false, q = false;
+    var check = function () { q = false; var o = sheet.getBoundingClientRect().top < -40; if (o !== off) { off = o; root.classList.toggle('launch-off', o); } };
+    window.addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(check); } }, { passive: true });
+    window.addEventListener('resize', check); check();
+  })();
   if (!cv || !cv.getContext) return;
   var g = cv.getContext('2d'); if (!g) return;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,7 +61,7 @@
     var r = sec.getBoundingClientRect(), x = (e.clientX - r.left) * scale, y = (e.clientY - r.top) * scale;
     if (last) { var dx = x - last.x, dy = y - last.y, n = Math.min(8, Math.ceil(Math.hypot(dx, dy) / (W * .05))); for (var s = 1; s <= n; s++) stamp(last.x + dx * s / n, last.y + dy * s / n); }
     else stamp(x, y);
-    last = { x: x, y: y }; wake();
+    last = { x: x, y: y }; busyUntil = performance.now() + 4500; wake();
   }
 
   var t0 = 0, raf = 0, on = true, lastT = 0;
@@ -71,10 +80,14 @@
     g.globalCompositeOperation = 'destination-out'; g.drawImage(mc, 0, 0);
     g.globalCompositeOperation = 'source-over';
   }
+  // Phones: no endless drift (a full-screen layer redrawn every frame competes with the finger's scroll). The fog moves only
+  // while a finger has just cleared a patch, until that patch has come back; otherwise it stands still and costs nothing.
+  var touch = window.matchMedia('(hover: none), (pointer: coarse)').matches, busyUntil = 0, scrolledAt = 0;
+  window.addEventListener('scroll', function () { scrolledAt = performance.now(); }, { passive: true });
   function frame(t) {
     raf = 0; if (!on || document.hidden) return;
-    draw(t - t0);
-    raf = requestAnimationFrame(frame);
+    if (t - scrolledAt > 120) draw(t - t0);          // the page is moving: skip the fog for that moment, scrolling comes first
+    if (!touch || t < busyUntil || t - scrolledAt <= 120) raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf && on && !document.hidden && !reduced) raf = requestAnimationFrame(frame); }
 
